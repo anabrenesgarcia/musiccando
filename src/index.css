@@ -1,0 +1,164 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fredoka', ui-rounded, system-ui, sans-serif;
+
+  --text-3xl--line-height: 1.2;
+
+  --color-brand: #a8323a;
+  --color-brand-dark: #8a2730;
+  --color-coral: #e8553d;
+  --color-ink: #1f1f1f;
+  --color-ink-soft: #5b5b5b;
+  --color-cream: #fbf6f1;
+  --color-blush: #f8edec;
+  --color-sun: #f4b942;
+  --color-ok: #22c55e;
+  --color-ok-dark: #16a34a;
+  --color-bad: #ef4444;
+
+  --animate-pop: pop 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+  --animate-bob: bob 1.6s ease-in-out infinite;
+  --animate-shake: shake 0.4s ease-in-out;
+
+  @keyframes pop {
+    0% {
+      opacity: 0;
+      transform: scale(0.85);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes bob {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+  @keyframes shake {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    25% {
+      transform: translateX(-6px);
+    }
+    75% {
+      transform: translateX(6px);
+    }
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  background: #eceef2;
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-coral);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ---- Botones y chips -------------------------------------------------- */
+
+@utility btn-base {
+  @apply inline-flex w-full items-center justify-center gap-2 rounded-2xl px-5 py-3.5 font-display text-[17px] font-semibold tracking-wide uppercase transition active:translate-y-1;
+}
+
+@utility btn-3d {
+  box-shadow: 0 4px 0 var(--shadow, rgb(0 0 0 / 0.2));
+}
+
+@utility btn-brand {
+  @apply btn-base btn-3d bg-brand text-white;
+  --shadow: var(--color-brand-dark);
+}
+
+@utility btn-ok {
+  @apply btn-base btn-3d bg-ok text-white;
+  --shadow: var(--color-ok-dark);
+}
+
+@utility btn-bad {
+  @apply btn-base btn-3d bg-bad text-white;
+  --shadow: #b91c1c;
+}
+
+@utility btn-ghost {
+  @apply btn-base btn-3d border-2 border-black/10 bg-white text-ink;
+  --shadow: rgb(0 0 0 / 0.1);
+}
+
+@utility btn-off {
+  @apply btn-base btn-3d bg-black/10 text-black/35;
+  --shadow: transparent;
+}
+
+@utility chip {
+  @apply rounded-2xl border-2 border-black/10 bg-white px-4 py-3 text-left font-medium shadow-[0_3px_0_rgb(0_0_0/0.08)] transition active:translate-y-0.5;
+}
+
+/* Clases que la versión original también generaba. */
+@source inline("blur drop-shadow ease-in ease-out ease-in-out inline resize table visible filter!");
+@source not inline("container");
+
+/* Solo en la app de iPhone: sin menú de "copiar" al mantener pulsado, sin resaltado gris al tocar y sin rebote de la página. */
+.native-app body {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+.native-app input,
+.native-app textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}

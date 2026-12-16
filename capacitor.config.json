@@ -1,0 +1,20 @@
+{
+  "appId": "com.musiccando.app",
+  "appName": "Musiccando",
+  "webDir": "dist",
+  "backgroundColor": "#FBF6F1",
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": false,
+    "allowsLinkPreview": false
+  },
+  "plugins": {
+    "Keyboard": {
+      "resize": "none",
+      "resizeOnFullScreen": true
+    },
+    "StatusBar": {
+      "overlaysWebView": true
+    }
+  }
+}
