@@ -1,5 +1,5 @@
 import { ListenButtons } from '../../components/ListenButtons.jsx';
-import { EXERCISE_PROMPTS } from '../../lib/exercises.js';
+import { useT } from '../../lib/i18n.js';
 import { sfx } from '../../lib/sounds.js';
 import { BuildExercise } from './BuildExercise.jsx';
 import { PairsExercise } from './PairsExercise.jsx';
@@ -20,10 +20,11 @@ function OptionButton({ text, selected, onClick, locked, spanish = false }) {
 }
 
 export function Exercise({ ex, value, setValue, locked, order }) {
+  const t = useT();
   return (
     <div className="flex flex-1 flex-col">
       <h2 className="text-[22px] leading-tight font-semibold">
-        {ex.kind === 'question' ? ex.label : EXERCISE_PROMPTS[ex.kind]}
+        {ex.label ?? t(ex.labelKey ?? `exercise.${ex.kind}`)}
       </h2>
       <div className="mt-5 flex flex-1 flex-col">
         {ex.kind === 'meaning' && (

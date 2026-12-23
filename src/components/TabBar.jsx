@@ -7,44 +7,41 @@ import {
 } from 'lucide-react';
 import { sfx } from '../lib/sounds.js';
 import { useUI } from '../store/useUI.js';
+import { useT } from '../lib/i18n.js';
 
 const TABS = [
   {
     id: 'home',
-    label: 'Inicio',
     icon: HouseIcon,
   },
   {
     id: 'songs',
-    label: 'Canciones',
     icon: EighthNotesIcon,
   },
   {
     id: 'map',
-    label: 'Mapa',
     icon: MapIcon,
   },
   {
     id: 'league',
-    label: 'Liga',
     icon: TrophyIcon,
   },
   {
     id: 'profile',
-    label: 'Perfil',
     icon: UserIcon,
   },
 ];
 
 export function TabBar() {
+  const t = useT();
   const tab = useUI((s) => s.tab);
   const go = useUI((s) => s.go);
   return (
     <nav
       className="relative z-30 grid shrink-0 grid-cols-5 border-t border-black/5 bg-white pt-2 pb-[max(10px,env(safe-area-inset-bottom))]"
-      aria-label="Principal"
+      aria-label={t('tabs.nav')}
     >
-      {TABS.map(({ id, label, icon: Icon }) => {
+      {TABS.map(({ id, icon: Icon }) => {
         const d = tab === id;
         return (
           <button
@@ -57,7 +54,7 @@ export function TabBar() {
             className={`flex flex-col items-center gap-1 py-1 text-[12px] font-semibold transition ${d ? 'text-brand' : 'text-black/40 hover:text-black/60'}`}
           >
             <Icon className={`size-6 ${d ? 'stroke-[2.4]' : ''}`} />
-            {label}
+            {t(`tabs.${id}`)}
           </button>
         );
       })}

@@ -14,8 +14,12 @@ import { SONGS } from '../data/songs.js';
 import { lastSevenDays } from '../lib/dates.js';
 import { unlockedInstruments, useProgress } from '../store/useProgress.js';
 import { useUI } from '../store/useUI.js';
+import { LanguagePicker } from '../components/LanguagePicker.jsx';
+import { useLocale, useT } from '../lib/i18n.js';
 
 export function Profile({ onRetest }) {
+  const t = useT();
+  const locale = useLocale();
   const state = useProgress();
   const open = useUI((s) => s.open);
   const [confirmReset, setConfirmReset] = useState(false);
@@ -28,102 +32,104 @@ export function Profile({ onRetest }) {
   const achievements = [
     {
       emoji: '🎵',
-      title: 'Primera canción',
-      desc: 'Complete your first song',
+      title: t('achievement.first.title'),
+      desc: t('achievement.first.desc'),
       ok: songsLearned >= 1,
     },
     {
       emoji: '🔥',
-      title: 'En racha',
-      desc: 'Reach a 3-day streak',
+      title: t('achievement.streak3.title'),
+      desc: t('achievement.streak3.desc'),
       ok: state.bestStreak >= 3,
     },
     {
       emoji: '🗓️',
-      title: 'Una semana',
-      desc: 'Reach a 7-day streak',
+      title: t('achievement.streak7.title'),
+      desc: t('achievement.streak7.desc'),
       ok: state.bestStreak >= 7,
     },
     {
       emoji: '🐣',
-      title: 'Nivel A1 completo',
-      desc: 'Finish every A1 song',
+      title: t('achievement.a1.title'),
+      desc: t('achievement.a1.desc'),
       ok: SONGS.filter((song) => song.level === 'A1').every((S) => state.progress[S.id]),
     },
     {
       emoji: '⭐',
-      title: 'Perfección',
-      desc: 'Get 3 stars on a song',
+      title: t('achievement.perfect.title'),
+      desc: t('achievement.perfect.desc'),
       ok: hasPerfectSong,
     },
     {
       emoji: '🎤',
-      title: 'Estrella del karaoke',
-      desc: 'Score 85%+ singing',
+      title: t('achievement.karaoke.title'),
+      desc: t('achievement.karaoke.desc'),
       ok: hasKaraokeStar,
     },
     {
       emoji: '📚',
-      title: '50 palabras',
-      desc: 'Discover 50 words',
+      title: t('achievement.words.title'),
+      desc: t('achievement.words.desc'),
       ok: wordsFound >= 50,
     },
     {
       emoji: '🎸',
-      title: 'Coleccionista',
-      desc: 'Unlock 8 instruments',
+      title: t('achievement.instruments.title'),
+      desc: t('achievement.instruments.desc'),
       ok: unlockedInstruments(state.xp).length >= 8,
     },
     {
       emoji: '🌎',
-      title: 'Trotamundos',
-      desc: 'Pass 5 instrument quizzes',
+      title: t('achievement.quizzes.title'),
+      desc: t('achievement.quizzes.desc'),
       ok: state.instrumentQuiz.length >= 5,
     },
   ];
   return (
     <>
       <Header
-        title={state.name || 'Perfil'}
-        subtitle={`Learning since ${new Date(state.joinedAt).toLocaleDateString('es-ES', {
-          month: 'long',
-          year: 'numeric',
-        })}`}
+        title={state.name || t('tabs.profile')}
+        subtitle={t('profile.since', {
+          date: new Date(state.joinedAt).toLocaleDateString(locale, {
+            month: 'long',
+            year: 'numeric',
+          }),
+        })}
       />
       <div className="no-scrollbar min-h-0 flex-1 overflow-y-auto px-4 pt-4 pb-10">
         <div className="grid grid-cols-2 gap-2.5">
           <StatCard
             icon={<FlameIcon className="size-6 fill-orange-400 text-orange-500" />}
             value={state.streak}
-            label={`Day streak (best ${state.bestStreak})`}
+            label={t('profile.streak', { best: state.bestStreak })}
           />
           <StatCard
             icon={<ZapIcon className="size-6 fill-sun text-amber-500" />}
             value={state.xp}
-            label="Total XP"
+            label={t('profile.xp')}
           />
           <StatCard
             icon={<TrophyIcon className="size-6 text-amber-500" />}
-            value={LEAGUES[state.tier].name}
-            label="Current league"
+            value={t(LEAGUES[state.tier].nameKey)}
+            label={t('profile.league')}
           />
           <StatCard
             icon={<EighthNotesIcon className="size-6 text-brand" />}
             value={`${songsLearned}/${SONGS.length}`}
-            label="Songs learned"
+            label={t('profile.songs')}
           />
           <StatCard
             icon={<BookOpenIcon className="size-6 text-sky-500" />}
             value={wordsFound}
-            label="Words found"
+            label={t('profile.words')}
           />
           <StatCard
             icon={<span className="text-2xl">🎸</span>}
             value={`${unlockedInstruments(state.xp).length}/${INSTRUMENTS.length}`}
-            label="Instruments"
+            label={t('profile.instruments')}
           />
         </div>
-        <h3 className="mt-6 mb-2 text-lg font-semibold">This week</h3>
+        <h3 className="mt-6 mb-2 text-lg font-semibold">{t('profile.week')}</h3>
         <div className="flex h-36 items-end gap-2 rounded-3xl bg-white p-4">
           {week.map((S) => {
             const T = state.xpByDay[S] ?? 0;
@@ -139,7 +145,7 @@ export function Profile({ onRetest }) {
                 />
                 <span className="text-[11px] font-semibold text-ink-soft">
                   {new Date(S + 'T12:00')
-                    .toLocaleDateString('es-ES', {
+                    .toLocaleDateString(locale, {
                       weekday: 'short',
                     })
                     .slice(0, 2)}
@@ -148,7 +154,7 @@ export function Profile({ onRetest }) {
             );
           })}
         </div>
-        <h3 className="mt-6 mb-2 text-lg font-semibold">Logros</h3>
+        <h3 className="mt-6 mb-2 text-lg font-semibold">{t('profile.achievements')}</h3>
         <ul className="grid grid-cols-3 gap-2.5">
           {achievements.map((achievement) => (
             <li
@@ -170,9 +176,12 @@ export function Profile({ onRetest }) {
             </li>
           ))}
         </ul>
-        <h3 className="mt-6 mb-2 text-lg font-semibold">Settings</h3>
+        <h3 className="mt-6 mb-2 text-lg font-semibold">{t('profile.settings')}</h3>
         <div className="divide-y divide-black/5 rounded-3xl bg-white">
-          <SettingRow label="Daily goal">
+          <SettingRow label={t('language.label')}>
+            <LanguagePicker />
+          </SettingRow>
+          <SettingRow label={t('profile.goal')}>
             <select
               value={state.dailyGoal}
               onChange={(S) =>
@@ -190,7 +199,7 @@ export function Profile({ onRetest }) {
               ))}
             </select>
           </SettingRow>
-          <SettingRow label="Sound effects">
+          <SettingRow label={t('profile.sound')}>
             <button
               onClick={() =>
                 state.set({
@@ -205,7 +214,7 @@ export function Profile({ onRetest }) {
               />
             </button>
           </SettingRow>
-          <SettingRow label="Voice speed">
+          <SettingRow label={t('profile.voice')}>
             <select
               value={state.ttsRate}
               onChange={(S) =>
@@ -215,20 +224,20 @@ export function Profile({ onRetest }) {
               }
               className="rounded-xl bg-cream px-3 py-2 font-semibold"
             >
-              <option value={0.65}>Slow</option>
-              <option value={0.85}>Normal</option>
-              <option value={1}>Native</option>
+              <option value={0.65}>{t('profile.slow')}</option>
+              <option value={0.85}>{t('profile.normal')}</option>
+              <option value={1}>{t('profile.native')}</option>
             </select>
           </SettingRow>
-          <SettingRow label={`Level: ${state.level}`}>
+          <SettingRow label={t('profile.level', { level: state.level })}>
             <button
               onClick={onRetest}
               className="rounded-xl bg-blush px-3 py-2 text-sm font-bold text-brand"
             >
-              Retake test
+              {t('profile.retest')}
             </button>
           </SettingRow>
-          <SettingRow label="Shop">
+          <SettingRow label={t('profile.shop')}>
             <button
               onClick={() =>
                 open({
@@ -244,19 +253,19 @@ export function Profile({ onRetest }) {
         <div className="mt-6 text-center">
           {confirmReset ? (
             <div className="rounded-2xl bg-red-50 p-4">
-              <p className="font-semibold text-bad">Delete all progress on this device?</p>
+              <p className="font-semibold text-bad">{t('profile.confirm')}</p>
               <div className="mt-3 flex justify-center gap-3">
                 <button
                   onClick={() => setConfirmReset(false)}
                   className="rounded-xl bg-white px-4 py-2 font-semibold"
                 >
-                  Cancel
+                  {t('profile.cancel')}
                 </button>
                 <button
                   onClick={() => state.reset()}
                   className="rounded-xl bg-bad px-4 py-2 font-semibold text-white"
                 >
-                  Reset
+                  {t('profile.reset')}
                 </button>
               </div>
             </div>
@@ -265,11 +274,11 @@ export function Profile({ onRetest }) {
               onClick={() => setConfirmReset(true)}
               className="text-sm font-semibold text-ink-soft underline"
             >
-              Reset progress
+              {t('profile.resetAll')}
             </button>
           )}
           <p className="mt-4 text-xs text-ink-soft">
-            Progress is saved on this device. Musiccando · Dra. Ana Brenes
+            {t('profile.saved')}
           </p>
         </div>
       </div>
