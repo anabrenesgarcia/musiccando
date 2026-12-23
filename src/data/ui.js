@@ -539,8 +539,8 @@ export const UI = {
     en: 'Intermediate — Mexican classics with real-life grammar.',
   },
   'level.B2': {
-    es: 'Intermedio alto: poesía hecha música de Venezuela y Cuba.',
-    en: 'Upper-intermediate — poetry in music from Venezuela and Cuba.',
+    es: 'Intermedio alto: poesía hecha música de México y España.',
+    en: 'Upper-intermediate — poetry in music from Mexico and Spain.',
   },
   'listen.slow': {
     es: 'Escuchar despacio',
@@ -667,8 +667,8 @@ export const UI = {
     en: 'Poetry and music',
   },
   'playlist.poetry.sub': {
-    es: 'Martí, los llanos…',
-    en: 'Martí, the plains…',
+    es: 'Lorca, el exilio…',
+    en: 'Lorca, exile…',
   },
   'playlist.favourites.title': {
     es: 'Mis canciones',
