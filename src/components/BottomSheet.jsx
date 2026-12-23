@@ -1,13 +1,15 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { X as XIcon } from 'lucide-react';
+import { useT } from '../lib/i18n.js';
 
 export function BottomSheet({ open, onClose, children, title, tall = false }) {
+  const t = useT();
   return (
     <AnimatePresence>
       {open && (
         <div className="absolute inset-0 z-[70]">
           <motion.button
-            aria-label="Cerrar"
+            aria-label={t('common.close')}
             className="absolute inset-0 bg-black/40"
             initial={{
               opacity: 0,
@@ -56,7 +58,7 @@ export function BottomSheet({ open, onClose, children, title, tall = false }) {
               {title ? <h2 className="text-xl font-semibold">{title}</h2> : <span />}
               <button
                 onClick={onClose}
-                aria-label="Cerrar"
+                aria-label={t('common.close')}
                 className="grid size-9 place-items-center rounded-full bg-black/5"
               >
                 <XIcon className="size-5" />

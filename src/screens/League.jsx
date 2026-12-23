@@ -12,14 +12,17 @@ import { formatAgo, timeUntilWeekEnds } from '../lib/dates.js';
 import { botXpSoFar, communityFeed, friendFromCode } from '../lib/league.js';
 import { useProgress } from '../store/useProgress.js';
 import { useUI } from '../store/useUI.js';
+import { useT } from '../lib/i18n.js';
 
 export function League() {
+  const t = useT();
   const state = useProgress();
   const notify = useUI((s) => s.notify);
   const open = useUI((s) => s.open);
   const [view, setView] = useState('league');
   const [code, setCode] = useState('');
   const league = LEAGUES[state.tier];
+  const weekLeft = timeUntilWeekEnds();
   const ranking = useMemo(() => {
     const g = BOTS.map((bot) => ({
       name: bot.name,
@@ -29,20 +32,20 @@ export function League() {
       me: false,
     }));
     g.push({
-      name: state.name || 'Tú',
+      name: state.name || t('league.you'),
       avatar: '🎵',
       country: '',
       xp: state.weekXp,
       me: true,
     });
     return g.sort((v, S) => S.xp - v.xp);
-  }, [state.tier, state.weekXp, state.name]);
+  }, [state.tier, state.weekXp, state.name, t('league.you')]);
   const feed = useMemo(() => communityFeed(SONGS.map((song) => song.title)), []);
   return (
     <>
       <Header
-        title={`Liga ${league.name}`}
-        subtitle={`Top 3 move up · ends in ${timeUntilWeekEnds()}`}
+        title={t('league.title', { name: t(league.nameKey) })}
+        subtitle={t('league.subtitle', { time: t(`time.${weekLeft.unit}`, weekLeft) })}
       />
       <div className="mx-4 -mt-3 grid grid-cols-2 rounded-2xl bg-white p-1 shadow-[0_6px_20px_-8px_rgb(0_0_0/0.2)]">
         {['league', 'friends'].map((g) => (
@@ -51,7 +54,7 @@ export function League() {
             onClick={() => setView(g)}
             className={`rounded-xl py-2.5 text-sm font-bold ${view === g ? 'bg-brand text-white' : 'text-ink-soft'}`}
           >
-            {g === 'league' ? '🏆 Clasificación' : '💬 Comunidad'}
+            {t(g === 'league' ? 'league.ranking' : 'league.community')}
           </button>
         ))}
       </div>
@@ -61,7 +64,7 @@ export function League() {
             <div className="no-scrollbar flex justify-between gap-1 pb-4">
               {LEAGUES.map((g, v) => (
                 <div
-                  key={g.name}
+                  key={g.nameKey}
                   className={`flex flex-col items-center ${v === state.tier ? '' : 'opacity-35 grayscale'}`}
                 >
                   <span
@@ -72,7 +75,7 @@ export function League() {
                   >
                     {v <= state.tier ? g.emoji : '🔒'}
                   </span>
-                  <span className="mt-1 text-[10px] font-bold">{g.name}</span>
+                  <span className="mt-1 text-[10px] font-bold">{t(g.nameKey)}</span>
                 </div>
               ))}
             </div>
@@ -92,7 +95,7 @@ export function League() {
                   </span>
                   <span className={`flex-1 font-semibold ${g.me ? 'text-brand' : ''}`}>
                     {g.name} {g.country}
-                    {g.me && ' (tú)'}
+                    {g.me && ` ${t('league.me')}`}
                   </span>
                   <span className="font-display font-semibold text-ink-soft">
                     {g.xp}
@@ -102,18 +105,18 @@ export function League() {
               ))}
             </ol>
             <p className="mt-3 text-center text-xs text-ink-soft">
-              Earn XP by learning songs. Promotion zone: top 3 (green line).
+              {t('league.help')}
             </p>
           </>
         ) : (
           <>
             <div className="rounded-3xl bg-white p-4">
-              <p className="font-semibold">Your friend code</p>
+              <p className="font-semibold">{t('league.code')}</p>
               <button
                 onClick={async () => {
                   try {
                     await navigator.clipboard.writeText(state.friendCode);
-                    notify('Code copied 📋');
+                    notify(t('league.copied'));
                   } catch {
                     notify(state.friendCode);
                   }
@@ -127,24 +130,24 @@ export function League() {
                 onSubmit={(g) => {
                   g.preventDefault();
                   if (code.trim().length < 4) {
-                    return notify('Codes have 6 characters');
+                    return notify(t('league.codeLength'));
                   }
                   const v = friendFromCode(code.trim());
                   state.addFriend(v);
                   setCode('');
-                  notify(`${v.avatar} ${v.name} added!`);
+                  notify(t('league.added', { friend: `${v.avatar} ${v.name}` }));
                 }}
               >
                 <input
                   value={code}
                   onChange={(g) => setCode(g.target.value.toUpperCase())}
                   maxLength={6}
-                  placeholder="Friend's code"
+                  placeholder={t('league.friendCode')}
                   className="min-w-0 flex-1 rounded-2xl border-2 border-black/10 px-4 py-2.5 font-display tracking-widest uppercase outline-none focus:border-sky-400"
                 />
                 <button
                   className="grid w-12 place-items-center rounded-2xl bg-brand text-white"
-                  aria-label="Añadir amigo"
+                  aria-label={t('league.add')}
                 >
                   <UserPlusIcon className="size-5" />
                 </button>
@@ -162,15 +165,14 @@ export function League() {
                 </div>
               )}
             </div>
-            <h3 className="mt-6 mb-2 text-lg font-semibold">Activity</h3>
+            <h3 className="mt-6 mb-2 text-lg font-semibold">{t('league.activity')}</h3>
             <ul className="space-y-2.5">
               {state.shares.map((share) => {
                 const v = findSong(share.songId);
                 return (
                   <li key={share.at} className="rounded-2xl border-2 border-brand/20 bg-white p-4">
                     <p className="text-sm">
-                      <strong>🎵 You</strong>
-                      {' shared '}
+                      <strong>🎵 {t('league.youShared')}</strong>{' '}
                       <button
                         onClick={() =>
                           open({
@@ -184,8 +186,9 @@ export function League() {
                       </button>
                     </p>
                     <p className="mt-1 text-xs text-ink-soft">
-                      {formatAgo(Math.max(1, Math.round((Date.now() - share.at) / 60000)))}
-                      {' ago'}
+                      {t('time.ago', {
+                        time: formatAgo(Math.max(1, Math.round((Date.now() - share.at) / 60000))),
+                      })}
                     </p>
                   </li>
                 );
@@ -200,11 +203,11 @@ export function League() {
                     </span>
                     <div className="flex-1">
                       <p className="text-sm">
-                        <strong>{g.who.name}</strong> {g.who.country} {g.text}
+                        <strong>{g.who.name}</strong> {g.who.country}{' '}
+                        {t(g.textKey, { song: g.song })}
                       </p>
                       <p className="mt-1 text-xs text-ink-soft">
-                        {formatAgo(g.minutesAgo)}
-                        {' ago'}
+                        {t('time.ago', { time: formatAgo(g.minutesAgo) })}
                       </p>
                     </div>
                     <button
@@ -221,9 +224,7 @@ export function League() {
             </ul>
             <div className="mt-4 flex items-center gap-2 rounded-2xl bg-sun/15 p-3 text-xs text-ink-soft">
               <Share2Icon className="size-4 shrink-0" />
-              {
-                ' Demo: other learners are simulated until accounts launch. Sharing a song creates a real link your friends can open.'
-              }
+              {t('league.demo')}
             </div>
           </>
         )}

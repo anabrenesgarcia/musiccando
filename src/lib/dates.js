@@ -18,14 +18,12 @@ export function daysBetween(from, to) {
   return Math.round((Date.UTC(d, f - 1, m) - Date.UTC(l, o - 1, c)) / 86400000);
 }
 
-export const todayLabel = () => {
-  const label = new Date().toLocaleDateString('es-ES', {
+export const todayLabel = (locale) =>
+  new Date().toLocaleDateString(locale, {
     weekday: 'long',
     day: 'numeric',
     month: 'long',
   });
-  return 'Hoy, ' + label.charAt(0).toLowerCase() + label.slice(1);
-};
 
 export function lastSevenDays() {
   return Array.from(
@@ -45,6 +43,7 @@ export function clockTime() {
   return `${now.getHours()}:${String(now.getMinutes()).padStart(2, '0')}`;
 }
 
+// Tiempo que queda de semana, en días si faltan más de 24 horas.
 export function timeUntilWeekEnds() {
   const now = new Date();
   const nextMonday = new Date(now);
@@ -52,9 +51,10 @@ export function timeUntilWeekEnds() {
   nextMonday.setHours(0, 0, 0, 0);
   const hours = Math.max(0, Math.round((nextMonday.getTime() - now.getTime()) / 3600000));
   if (hours > 24) {
-    return `${Math.floor(hours / 24)} days`;
+    const days = Math.floor(hours / 24);
+    return { unit: days === 1 ? 'day' : 'days', count: days };
   } else {
-    return `${hours} h`;
+    return { unit: 'hours', count: hours };
   }
 }
 

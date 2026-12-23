@@ -10,8 +10,10 @@ import { TappableText } from '../../components/TappableText.jsx';
 import { sfx } from '../../lib/sounds.js';
 import { canRecognize, listen, markSungWords, scoreSinging, speak } from '../../lib/speech.js';
 import { useProgress } from '../../store/useProgress.js';
+import { useT } from '../../lib/i18n.js';
 
 export function Karaoke({ lines, onDone }) {
+  const t = useT();
   const [lineIndex, setLineIndex] = useState(0);
   const [phase, setPhase] = useState('idle');
   const [heard, setHeard] = useState('');
@@ -47,9 +49,9 @@ export function Karaoke({ lines, onDone }) {
       setError(
         U
           ? Capacitor.isNativePlatform()
-            ? 'Microphone unavailable — allow it in Settings › Musiccando, or tap “I sang it”.'
-            : 'Microphone unavailable — allow it in your browser, or tap “I sang it”.'
-          : "Couldn't hear you. Try again.",
+            ? t('karaoke.micApp')
+            : t('karaoke.micWeb')
+          : t('karaoke.notHeard'),
       );
     }
   };
@@ -67,13 +69,13 @@ export function Karaoke({ lines, onDone }) {
   return (
     <div className="flex flex-1 flex-col">
       <div className="flex items-center justify-between">
-        <h2 className="text-[22px] font-semibold">Sing along! 🎤</h2>
+        <h2 className="text-[22px] font-semibold">{t('karaoke.title')}</h2>
         <span className="rounded-full bg-blush px-3 py-1 text-sm font-bold text-brand">
           {lineIndex + 1}/{lines.length}
         </span>
       </div>
       <p className="mt-1 text-[15px] text-ink-soft">
-        Listen to the line, then tap the mic and sing (or say) it.
+        {t('karaoke.help')}
       </p>
       <div className="relative mt-6 overflow-hidden rounded-3xl bg-gradient-to-br from-brand to-coral p-6 text-white shadow-lg">
         <span className="pointer-events-none absolute -top-4 -right-2 text-7xl opacity-20">♫</span>
@@ -100,12 +102,12 @@ export function Karaoke({ lines, onDone }) {
           className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/20 px-4 py-2 text-sm font-semibold"
         >
           <Volume2Icon className="size-4" />
-          {' Listen'}
+          {t('common.listen')}
         </button>
       </div>
       <div className="mt-6 flex min-h-12 items-center justify-center text-center">
         {phase === 'listening' && (
-          <p className="text-lg text-ink-soft italic">{heard || 'Listening…'}</p>
+          <p className="text-lg text-ink-soft italic">{heard || t('karaoke.listening')}</p>
         )}
         {phase === 'scored' && (
           <div className="animate-pop">
@@ -118,10 +120,10 @@ export function Karaoke({ lines, onDone }) {
               {score >= 80
                 ? '¡Perfecto! 🌟'
                 : score >= 50
-                  ? '¡Muy bien! Almost there'
+                  ? t('karaoke.almost')
                   : heard
-                    ? 'Keep practising!'
-                    : "I didn't hear anything"}
+                    ? t('karaoke.keep')
+                    : t('karaoke.nothing')}
             </p>
           </div>
         )}
@@ -132,7 +134,7 @@ export function Karaoke({ lines, onDone }) {
           <button
             onClick={() => (phase === 'listening' ? stopRef.current() : startListening())}
             className={`grid size-24 place-items-center rounded-full text-white shadow-xl transition ${phase === 'listening' ? 'animate-pulse bg-bad' : 'bg-brand hover:scale-105'}`}
-            aria-label={phase === 'listening' ? 'Parar' : 'Cantar'}
+            aria-label={t(phase === 'listening' ? 'karaoke.stop' : 'karaoke.sing')}
           >
             {phase === 'listening' ? (
               <SquareIcon className="size-9 fill-white" />
@@ -146,12 +148,12 @@ export function Karaoke({ lines, onDone }) {
             <button
               onClick={startListening}
               className="btn-ghost w-auto px-4"
-              aria-label="Otra vez"
+              aria-label={t('karaoke.again')}
             >
               <RotateCcwIcon className="size-5" />
             </button>
             <button onClick={() => nextLine(score)} className="btn-ok">
-              Continue
+              {t('common.continue')}
             </button>
           </div>
         )}
@@ -159,12 +161,11 @@ export function Karaoke({ lines, onDone }) {
           <>
             {!canSing && (
               <p className="text-center text-sm text-ink-soft">
-                Your browser can't check singing (try Chrome or Safari). Listen, sing out loud, then
-                continue.
+                {t('karaoke.unsupported')}
               </p>
             )}
             <button onClick={() => nextLine(70)} className="btn-ok">
-              I sang it! 🎶
+              {t('karaoke.sang')}
             </button>
           </>
         )}
@@ -173,7 +174,7 @@ export function Karaoke({ lines, onDone }) {
             onClick={() => nextLine(0)}
             className="text-sm font-semibold text-ink-soft underline"
           >
-            Can't sing right now — skip
+            {t('karaoke.skip')}
           </button>
         )}
       </div>

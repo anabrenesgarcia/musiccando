@@ -26,8 +26,10 @@ import { Karaoke } from './Karaoke.jsx';
 import { LessonComplete } from './LessonComplete.jsx';
 import { PRICES, useProgress } from '../../store/useProgress.js';
 import { useUI } from '../../store/useUI.js';
+import { useT } from '../../lib/i18n.js';
 
 export function Lesson({ songId, practice = false }) {
+  const t = useT();
   const song = songId ? findSong(songId) : undefined;
   const close = useUI((s) => s.close);
   const state = useProgress();
@@ -146,7 +148,7 @@ export function Lesson({ songId, practice = false }) {
         <div className="flex items-center gap-3 px-4 pt-3 pb-2">
           <button
             onClick={() => setConfirmQuit(true)}
-            aria-label="Salir"
+            aria-label={t('lesson.exit')}
             className="grid size-10 place-items-center rounded-full text-black/40 hover:bg-black/5"
           >
             <XIcon className="size-7" />
@@ -198,7 +200,7 @@ export function Lesson({ songId, practice = false }) {
               <Lyrics lines={song.lines} />
               <div className="mt-5 rounded-2xl border-2 border-dashed border-brand/30 bg-white p-4">
                 <p className="text-xs font-bold tracking-wide text-brand uppercase">
-                  Grammar spotlight
+                  {t('lesson.grammar')}
                 </p>
                 <p className="mt-1 font-display text-lg font-semibold">{song.grammar.title}</p>
                 <p className="mt-1 text-[15px] text-ink-soft">{song.grammar.explain}</p>
@@ -230,7 +232,7 @@ export function Lesson({ songId, practice = false }) {
               className="flex flex-1 flex-col"
             >
               {mistakes.has(index) && index >= baseCount && (
-                <p className="mb-2 text-sm font-bold text-coral">↻ Previous mistake</p>
+                <p className="mb-2 text-sm font-bold text-coral">{t('lesson.mistake')}</p>
               )}
               <Exercise
                 ex={ex}
@@ -262,7 +264,7 @@ export function Lesson({ songId, practice = false }) {
                   >
                     {verdict
                       ? pickRandom(['¡Excelente!', '¡Muy bien!', '¡Genial!', '¡Perfecto!'])
-                      : 'Correct answer:'}
+                      : t('lesson.answer')}
                   </p>
                   {!verdict && <p className="font-medium text-red-700">{correctAnswerText(ex)}</p>}
                   {ex.kind === 'question' && (
@@ -275,19 +277,19 @@ export function Lesson({ songId, practice = false }) {
             )}
             {phase === 'intro' && (
               <button className="btn-brand" onClick={() => setPhase('lyrics')}>
-                Read the lyrics
+                {t('lyrics.title')}
               </button>
             )}
             {phase === 'lyrics' && (
               <button className="btn-brand" onClick={() => setPhase('exercises')}>
-                Start exercises
+                {t('lesson.start')}
               </button>
             )}
             {phase === 'exercises' &&
               (verdict === null ? (
                 ex?.kind === 'pairs' ? (
                   <button className="btn-off" disabled>
-                    Match all the pairs
+                    {t('lesson.pairs')}
                   </button>
                 ) : (
                   <button
@@ -295,43 +297,43 @@ export function Lesson({ songId, practice = false }) {
                     disabled={answer === null}
                     onClick={check}
                   >
-                    Check
+                    {t('common.check')}
                   </button>
                 )
               ) : (
                 <button className={verdict ? 'btn-ok' : 'btn-bad'} onClick={next}>
-                  Continue
+                  {t('common.continue')}
                 </button>
               ))}
           </div>
         )}
         <Popup open={outOfHearts}>
           <p className="text-6xl">💔</p>
-          <h3 className="mt-3 text-2xl font-bold">You ran out of hearts</h3>
+          <h3 className="mt-3 text-2xl font-bold">{t('lesson.noHearts')}</h3>
           <p className="mt-2 text-ink-soft">
-            Hearts come back over time (1 every 30 min), or refill them now.
+            {t('lesson.noHeartsInfo')}
           </p>
           <button
             className={state.gems >= PRICES.refill ? 'btn-brand mt-5' : 'btn-off mt-5'}
             disabled={state.gems < PRICES.refill}
             onClick={() => state.refillHearts()}
           >
-            {'Refill for '}
+            {t('lesson.refill')}{' '}
             <GemIcon className="size-5 fill-sky-300 text-sky-200" /> {PRICES.refill}
           </button>
           <button className="btn-ghost mt-3" onClick={close}>
-            Quit lesson
+            {t('lesson.quit')}
           </button>
         </Popup>
         <Popup open={confirmQuit}>
           <p className="text-6xl">🎶</p>
-          <h3 className="mt-3 text-2xl font-bold">Wait, don't go!</h3>
-          <p className="mt-2 text-ink-soft">You'll lose your progress in this lesson.</p>
+          <h3 className="mt-3 text-2xl font-bold">{t('lesson.wait')}</h3>
+          <p className="mt-2 text-ink-soft">{t('lesson.lose')}</p>
           <button className="btn-brand mt-5" onClick={() => setConfirmQuit(false)}>
-            Keep learning
+            {t('lesson.keep')}
           </button>
           <button className="mt-4 font-display font-semibold text-bad uppercase" onClick={close}>
-            End lesson
+            {t('lesson.end')}
           </button>
         </Popup>
       </div>

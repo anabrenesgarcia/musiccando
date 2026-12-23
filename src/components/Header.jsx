@@ -7,6 +7,7 @@ import {
 import { todayLabel } from '../lib/dates.js';
 import { isStreakActive, useProgress } from '../store/useProgress.js';
 import { useUI } from '../store/useUI.js';
+import { useLocale, useT } from '../lib/i18n.js';
 
 function HeaderPattern() {
   const shapes = [
@@ -50,6 +51,8 @@ function HeaderPattern() {
 }
 
 export function Header({ title, subtitle }) {
+  const t = useT();
+  const locale = useLocale();
   const state = useProgress();
   const open = useUI((s) => s.open);
   const go = useUI((s) => s.go);
@@ -61,7 +64,7 @@ export function Header({ title, subtitle }) {
         <button
           onClick={() => go('profile')}
           className="flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 text-sm font-bold"
-          aria-label={`Nivel ${state.level}`}
+          aria-label={t('header.level', { level: state.level })}
         >
           {'🇪🇸 '}
           {state.level}
@@ -69,7 +72,7 @@ export function Header({ title, subtitle }) {
         <div className="flex items-center gap-3 font-display text-[17px] font-semibold">
           <span
             className={`flex items-center gap-1 ${streakActive ? '' : 'opacity-60'}`}
-            title="Racha"
+            title={t('header.streak')}
           >
             <FlameIcon className={`size-5 ${streakActive ? 'fill-sun text-sun' : ''}`} />{' '}
             {state.streak}
@@ -82,7 +85,7 @@ export function Header({ title, subtitle }) {
               })
             }
             className="flex items-center gap-1"
-            title="Gemas"
+            title={t('header.gems')}
           >
             <GemIcon className="size-5 fill-sky-300 text-sky-200" /> {state.gems}
           </button>
@@ -93,7 +96,7 @@ export function Header({ title, subtitle }) {
               })
             }
             className="flex items-center gap-1"
-            title="Vidas"
+            title={t('header.hearts')}
           >
             <HeartIcon className="size-5 fill-[#ff6b6b] text-[#ff6b6b]" /> {state.hearts}
           </button>
@@ -103,7 +106,7 @@ export function Header({ title, subtitle }) {
         <h1 className="text-[28px] leading-tight font-bold tracking-tight">
           {title ?? 'musiccando'}
         </h1>
-        <p className="mt-0.5 text-[15px] font-medium text-white/85">{subtitle ?? todayLabel()}</p>
+        <p className="mt-0.5 text-[15px] font-medium text-white/85">{subtitle ?? t('header.today', { date: todayLabel(locale) })}</p>
       </div>
     </header>
   );

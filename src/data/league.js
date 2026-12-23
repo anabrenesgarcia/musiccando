@@ -2,32 +2,32 @@
 
 export const LEAGUES = [
   {
-    name: 'Bronce',
+    nameKey: 'league.bronze',
     color: '#CD7F32',
     emoji: '🥉',
   },
   {
-    name: 'Plata',
+    nameKey: 'league.silver',
     color: '#9CA3AF',
     emoji: '🥈',
   },
   {
-    name: 'Oro',
+    nameKey: 'league.gold',
     color: '#F4B942',
     emoji: '🥇',
   },
   {
-    name: 'Zafiro',
+    nameKey: 'league.sapphire',
     color: '#2563EB',
     emoji: '💎',
   },
   {
-    name: 'Rubí',
+    nameKey: 'league.ruby',
     color: '#DC2626',
     emoji: '❤️‍🔥',
   },
   {
-    name: 'Diamante',
+    nameKey: 'league.diamond',
     color: '#06B6D4',
     emoji: '👑',
   },
@@ -96,8 +96,4 @@ export const BOTS = [
   },
 ];
 
-export const FEED_TEMPLATES = [
-  (a) => `learned «${a}»`,
-  (a) => `sang «${a}» with 3 stars ⭐⭐⭐`,
-  (a) => `finished karaoke of «${a}» 🎤`,
-];
+export const FEED_TEMPLATES = ['feed.learned', 'feed.stars', 'feed.karaoke'];

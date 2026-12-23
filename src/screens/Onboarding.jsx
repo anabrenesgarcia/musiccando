@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import { ArrowLeft as ArrowLeftIcon, Check as CheckIcon } from 'lucide-react';
 import {
   DAILY_GOALS,
-  LEVEL_DESCRIPTIONS,
   PLACEMENT_QUESTIONS,
   REASONS,
   levelFromScore,
@@ -13,8 +12,11 @@ import { sfx } from '../lib/sounds.js';
 import { speak } from '../lib/speech.js';
 import { shuffle } from '../lib/text.js';
 import { useProgress } from '../store/useProgress.js';
+import { LanguagePicker } from '../components/LanguagePicker.jsx';
+import { useT } from '../lib/i18n.js';
 
 export function Onboarding({ retest = false, onDone }) {
+  const t = useT();
   const finishOnboarding = useProgress((s) => s.finishOnboarding);
   const state = useProgress();
   const [step, setStep] = useState(retest ? 'test' : 'welcome');
@@ -91,7 +93,7 @@ export function Onboarding({ retest = false, onDone }) {
           <button
             onClick={() => BACK_TO[step] && setStep(BACK_TO[step])}
             className={`grid size-10 place-items-center rounded-full ${BACK_TO[step] ? 'text-black/50' : 'invisible'}`}
-            aria-label="Atrás"
+            aria-label={t('common.back')}
           >
             <ArrowLeftIcon className="size-6" />
           </button>
@@ -108,6 +110,9 @@ export function Onboarding({ retest = false, onDone }) {
       <div className="no-scrollbar flex min-h-0 flex-1 flex-col overflow-y-auto px-6 pt-6 pb-6">
         {step === 'welcome' && (
           <div className="flex flex-1 flex-col items-center justify-center text-center">
+            <div className="mb-8">
+              <LanguagePicker />
+            </div>
             <motion.div
               initial={{
                 scale: 0.6,
@@ -128,28 +133,28 @@ export function Onboarding({ retest = false, onDone }) {
               mu<span className="text-coral">s</span>iccando
             </h1>
             <p className="mt-4 max-w-xs text-lg text-ink-soft">
-              Learn Spanish the fun way: through the songs of Spain and Latin America.
+              {t('welcome.text')}
             </p>
             <ul className="mt-6 space-y-2 text-left text-[15px]">
               {[
-                '🎧 Songs matched to your level',
-                '👆 Tap any word to understand it',
-                '🎤 Sing along and get scored',
-                '🔥 Streaks, XP and leagues',
+                'welcome.point1',
+                'welcome.point2',
+                'welcome.point3',
+                'welcome.point4',
               ].map((te) => (
-                <li key={te}>{te}</li>
+                <li key={te}>{t(te)}</li>
               ))}
             </ul>
           </div>
         )}
         {step === 'name' && (
-          <TeacherBubble text="¡Hola! I'm Ana, your Spanish teacher. What should I call you?">
+          <TeacherBubble text={t('onboarding.name')}>
             <input
               autoFocus
               value={name}
               onChange={(te) => setName(te.target.value)}
               onKeyDown={(te) => te.key === 'Enter' && name.trim() && setStep('reason')}
-              placeholder="Your name"
+              placeholder={t('onboarding.namePlaceholder')}
               maxLength={24}
               className="mt-6 w-full rounded-2xl border-2 border-black/10 bg-white px-4 py-4 text-lg outline-none focus:border-sky-400"
             />
@@ -157,7 +162,7 @@ export function Onboarding({ retest = false, onDone }) {
         )}
         {step === 'reason' && (
           <TeacherBubble
-            text={`Nice to meet you, ${name.trim() || 'amigo'}! Why are you learning Spanish?`}
+            text={t('onboarding.reason', { name: name.trim() || 'amigo' })}
           >
             <div className="mt-6 grid gap-3">
               {REASONS.map((te) => (
@@ -166,14 +171,14 @@ export function Onboarding({ retest = false, onDone }) {
                   onClick={() => setReason(te.id)}
                   className={`chip flex items-center gap-3 ${reason === te.id ? 'border-sky-400 bg-sky-50' : ''}`}
                 >
-                  <span className="text-2xl">{te.emoji}</span> {te.label}
+                  <span className="text-2xl">{te.emoji}</span> {t(`reason.${te.id}`)}
                 </button>
               ))}
             </div>
           </TeacherBubble>
         )}
         {step === 'goal' && (
-          <TeacherBubble text="Pick a daily goal. You can change it later.">
+          <TeacherBubble text={t('onboarding.goal')}>
             <div className="mt-6 grid gap-3">
               {DAILY_GOALS.map((te) => (
                 <button
@@ -182,12 +187,11 @@ export function Onboarding({ retest = false, onDone }) {
                   className={`chip flex items-center justify-between ${dailyGoal === te.xp ? 'border-sky-400 bg-sky-50' : ''}`}
                 >
                   <span>
-                    <strong className="font-display text-lg">{te.label}</strong>
-                    <span className="block text-sm text-ink-soft">{te.sub}</span>
+                    <strong className="font-display text-lg">{t(`goal.${te.xp}`)}</strong>
+                    <span className="block text-sm text-ink-soft">{t('goal.minutes', { minutes: te.minutes })}</span>
                   </span>
                   <span className="font-semibold text-ink-soft">
-                    {te.xp}
-                    {' XP / day'}
+                    {t('goal.xpPerDay', { xp: te.xp })}
                   </span>
                 </button>
               ))}
@@ -195,7 +199,7 @@ export function Onboarding({ retest = false, onDone }) {
           </TeacherBubble>
         )}
         {step === 'know' && (
-          <TeacherBubble text="How much Spanish do you know?">
+          <TeacherBubble text={t('onboarding.know')}>
             <div className="mt-6 grid gap-3">
               <button
                 className="chip flex items-center gap-4"
@@ -206,15 +210,15 @@ export function Onboarding({ retest = false, onDone }) {
               >
                 <span className="text-4xl">🌱</span>
                 <span>
-                  <strong className="font-display text-lg">I'm new to Spanish</strong>
-                  <span className="block text-sm text-ink-soft">Start from the very beginning</span>
+                  <strong className="font-display text-lg">{t('onboarding.new')}</strong>
+                  <span className="block text-sm text-ink-soft">{t('onboarding.newSub')}</span>
                 </span>
               </button>
               <button className="chip flex items-center gap-4" onClick={() => setStep('test')}>
                 <span className="text-4xl">🧭</span>
                 <span>
-                  <strong className="font-display text-lg">Find my level</strong>
-                  <span className="block text-sm text-ink-soft">Take a quick 10-question test</span>
+                  <strong className="font-display text-lg">{t('onboarding.find')}</strong>
+                  <span className="block text-sm text-ink-soft">{t('onboarding.findSub')}</span>
                 </span>
               </button>
             </div>
@@ -223,10 +227,10 @@ export function Onboarding({ retest = false, onDone }) {
         {step === 'test' && (
           <div key={questionIndex} className="flex flex-1 flex-col">
             <p className="text-sm font-bold tracking-wide text-coral uppercase">
-              {'Placement test · '}
+              {t('test.title')}{' · '}
               {questionIndex + 1}/{PLACEMENT_QUESTIONS.length}
             </p>
-            <h2 className="mt-2 text-2xl font-semibold">{question.q}</h2>
+            <h2 className="mt-2 text-2xl font-semibold">{t(question.qKey)}</h2>
             {question.prompt && (
               <button
                 onClick={() => speak(question.prompt.replace('___', '…'))}
@@ -267,7 +271,7 @@ export function Onboarding({ retest = false, onDone }) {
               }}
               className="mt-6 self-center text-sm font-semibold text-ink-soft underline"
             >
-              I don't know — stop here
+              {t('test.stop')}
             </button>
           </div>
         )}
@@ -288,18 +292,16 @@ export function Onboarding({ retest = false, onDone }) {
               {level}
             </motion.div>
             <h2 className="mt-8 text-3xl font-bold">
-              {retest ? 'Your new level' : '¡Todo listo!'}
+              {t(retest ? 'result.new' : 'result.ready')}
             </h2>
-            <p className="mt-3 max-w-xs text-lg text-ink-soft">{LEVEL_DESCRIPTIONS[level]}</p>
+            <p className="mt-3 max-w-xs text-lg text-ink-soft">{t(`level.${level}`)}</p>
             <p className="mt-6 rounded-2xl bg-white px-4 py-3 text-[15px] shadow">
               {'🎶 '}
               <strong>
-                {SONGS.filter((song) => song.level === level).length}
-                {' songs'}
-              </strong>
-              {' are waiting for you at '}
-              {level}
-              {level !== 'A1' && ', and earlier levels are unlocked too'}.
+                {t('songs.many', { count: SONGS.filter((song) => song.level === level).length })}
+              </strong>{' '}
+              {t('result.waiting', { level })}
+              {level !== 'A1' && t('result.unlocked')}.
             </p>
           </div>
         )}
@@ -307,7 +309,7 @@ export function Onboarding({ retest = false, onDone }) {
       <div className="shrink-0 px-6 pt-2 pb-[max(24px,env(safe-area-inset-bottom))]">
         {step === 'welcome' && (
           <button className="btn-brand" onClick={() => setStep('name')}>
-            Get started
+            {t('onboarding.start')}
           </button>
         )}
         {step === 'name' && (
@@ -316,7 +318,7 @@ export function Onboarding({ retest = false, onDone }) {
             disabled={!name.trim()}
             onClick={() => setStep('reason')}
           >
-            Continue
+            {t('common.continue')}
           </button>
         )}
         {step === 'reason' && (
@@ -325,12 +327,12 @@ export function Onboarding({ retest = false, onDone }) {
             disabled={!reason}
             onClick={() => setStep('goal')}
           >
-            Continue
+            {t('common.continue')}
           </button>
         )}
         {step === 'goal' && (
           <button className="btn-brand" onClick={() => setStep('know')}>
-            Continue
+            {t('common.continue')}
           </button>
         )}
         {step === 'test' && (
@@ -339,12 +341,12 @@ export function Onboarding({ retest = false, onDone }) {
             disabled={selected === null}
             onClick={check}
           >
-            {checked ? 'Continue' : 'Check'}
+            {t(checked ? 'common.continue' : 'common.check')}
           </button>
         )}
         {step === 'result' && (
           <button className="btn-ok" onClick={finish}>
-            Start learning
+            {t('onboarding.finish')}
           </button>
         )}
       </div>

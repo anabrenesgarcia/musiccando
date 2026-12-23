@@ -12,8 +12,10 @@ import { findInstrument } from '../../data/instruments.js';
 import { shareSong } from '../../lib/share.js';
 import { useProgress } from '../../store/useProgress.js';
 import { useUI } from '../../store/useUI.js';
+import { useT } from '../../lib/i18n.js';
 
 export function LessonComplete({ song, result, accuracy, karaoke, onClose, practice }) {
+  const t = useT();
   const streak = useProgress((s) => s.streak);
   const notify = useUI((s) => s.notify);
   return (
@@ -71,14 +73,14 @@ export function LessonComplete({ song, result, accuracy, karaoke, onClose, pract
         {practice ? (
           <ResultStat
             color="#ff4b4b"
-            label="Heart"
+            label={t('complete.heart')}
             value="+1"
             icon={<HeartIcon className="size-5 fill-current" />}
           />
         ) : (
           <ResultStat
             color="#22c55e"
-            label="Accuracy"
+            label={t('complete.accuracy')}
             value={`${accuracy}%`}
             icon={<CheckIcon className="size-5" />}
           />
@@ -86,14 +88,14 @@ export function LessonComplete({ song, result, accuracy, karaoke, onClose, pract
         {practice ? (
           <ResultStat
             color="#38bdf8"
-            label="Gems"
+            label={t('complete.gems')}
             value="+0"
             icon={<GemIcon className="size-5" />}
           />
         ) : (
           <ResultStat
             color="#E8553D"
-            label="Singing"
+            label={t('complete.singing')}
             value={`${karaoke}%`}
             icon={<span>🎤</span>}
           />
@@ -102,15 +104,12 @@ export function LessonComplete({ song, result, accuracy, karaoke, onClose, pract
       {!practice && (
         <p className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-sky-100 px-4 py-2 font-semibold text-sky-700">
           <GemIcon className="size-4" />
-          {' +'}
-          {result.gems}
-          {' gems'}
+          {t('complete.gemsWon', { count: result.gems })}
         </p>
       )}
       {result.streakUp && (
         <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-orange-100 px-4 py-2 font-bold text-orange-600">
-          <FlameIcon className="size-5 fill-orange-500" /> {streak}
-          {' day streak!'}
+          <FlameIcon className="size-5 fill-orange-500" /> {t('complete.streak', { count: streak })}
         </p>
       )}
       {result.newInstruments.map((newInstrument) => {
@@ -121,9 +120,7 @@ export function LessonComplete({ song, result, accuracy, karaoke, onClose, pract
               key={newInstrument}
               className="mt-3 rounded-2xl bg-white px-4 py-3 font-semibold shadow"
             >
-              {x.emoji}
-              {' New instrument unlocked: '}
-              {x.name}
+              {x.emoji} {t('complete.instrument', { name: x.name })}
             </p>
           );
         } else {
@@ -140,11 +137,11 @@ export function LessonComplete({ song, result, accuracy, karaoke, onClose, pract
             }}
           >
             <Share2Icon className="size-5" />
-            {' Share with friends'}
+            {t('complete.share')}
           </button>
         )}
         <button className="btn-ok" onClick={onClose}>
-          Continue
+          {t('common.continue')}
         </button>
       </div>
     </div>
