@@ -122,17 +122,12 @@ export function Onboarding({ retest = false, onDone }) {
                 scale: 1,
                 opacity: 1,
               }}
-              className="relative grid size-36 place-items-center rounded-[2.5rem] bg-brand text-7xl shadow-[0_10px_0_var(--color-brand-dark)]"
             >
-              🎸<span className="absolute -top-3 -right-3 animate-bob text-4xl">🎵</span>
-              <span className="absolute -bottom-2 -left-4 animate-bob text-3xl [animation-delay:0.5s]">
-                🪇
-              </span>
+              <h1>
+                <img src="/logo.svg" alt="musiccando" width="926" height="642" className="h-auto w-64" />
+              </h1>
             </motion.div>
-            <h1 className="mt-10 font-display text-[40px] leading-none font-bold">
-              mu<span className="text-coral">s</span>iccando
-            </h1>
-            <p className="mt-4 max-w-xs text-lg text-ink-soft">
+            <p className="mt-8 max-w-xs text-lg text-ink-soft">
               {t('welcome.text')}
             </p>
             <ul className="mt-6 space-y-2 text-left text-[15px]">
