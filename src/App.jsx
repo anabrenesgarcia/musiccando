@@ -3,12 +3,14 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { PhoneFrame } from './components/PhoneFrame.jsx';
 import { TabBar } from './components/TabBar.jsx';
 import { WordSheet } from './components/WordSheet.jsx';
+import { findMethod } from './data/methods.js';
 import { findSong } from './data/songs.js';
 import { CountrySheet } from './screens/CountrySheet.jsx';
 import { Home } from './screens/Home.jsx';
 import { InstrumentSheet } from './screens/InstrumentSheet.jsx';
 import { League } from './screens/League.jsx';
 import { Lesson } from './screens/lesson/Lesson.jsx';
+import { MethodLesson } from './screens/lesson/MethodLesson.jsx';
 import { MapScreen } from './screens/MapScreen.jsx';
 import { Onboarding } from './screens/Onboarding.jsx';
 import { Profile } from './screens/Profile.jsx';
@@ -20,16 +22,12 @@ import { useUI } from './store/useUI.js';
 
 export function App() {
   const onboarded = useProgress((s) => s.onboarded);
-  const tickHearts = useProgress((s) => s.tickHearts);
   const syncWeek = useProgress((s) => s.syncWeek);
   const { tab, overlay, toast, open, close } = useUI();
   const [retesting, setRetesting] = useState(false);
   useEffect(() => {
-    tickHearts();
     syncWeek();
-    const g = setInterval(tickHearts, 30000);
-    return () => clearInterval(g);
-  }, [tickHearts, syncWeek]);
+  }, [syncWeek]);
   useEffect(() => {
     if (!onboarded) {
       useUI.getState().go('home');
@@ -71,8 +69,17 @@ export function App() {
           </div>
           <TabBar />
           {overlay?.type === 'song' && <SongDetail key={overlay.songId} songId={overlay.songId} />}
-          {overlay?.type === 'lesson' && <Lesson key={overlay.songId} songId={overlay.songId} />}
-          {overlay?.type === 'practice' && <Lesson practice />}
+          {overlay?.type === 'lesson' &&
+            (findMethod(overlay.songId) ? (
+              <MethodLesson
+                key={overlay.songId}
+                song={findSong(overlay.songId)}
+                method={findMethod(overlay.songId)}
+              />
+            ) : (
+              <Lesson key={overlay.songId} songId={overlay.songId} />
+            ))}
+          {overlay?.type === 'practice' && <Lesson />}
           {overlay?.type === 'country' && <CountrySheet id={overlay.id} onClose={close} />}
           {overlay?.type === 'instrument' && (
             <InstrumentSheet key={overlay.id} id={overlay.id} onClose={close} />
