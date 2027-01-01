@@ -1439,12 +1439,12 @@ export const SONGS = [
   {
     id: 'la-golondrina',
     title: 'La golondrina',
-    performer: 'Mariachi Vargas de Tecalitlán',
+    performer: 'Nana Mouskouri',
     origin: 'Narciso Serradell (Mexico, 1862)',
     country: 'mexico',
     genre: 'Canción mexicana de despedida',
     level: 'B2',
-    youtubeId: 'gKzcFSkvWFc',
+    youtubeId: 'ry-ASaOavdo',
     emoji: '🐦',
     color: '#B7950B',
     intro:
