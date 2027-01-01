@@ -87,7 +87,39 @@ function GuitarraEspanola() {
   );
 }
 
-const DRAWINGS = { guitarra: GuitarraEspanola, vihuela: Vihuela };
+// Cajón de percusión: caja de madera con boca redonda y tornillos.
+function Cajon() {
+  return (
+    <Drawing>
+      <g strokeLinejoin="round">
+        <path d="M12 14l8-8h32l-8 8z" fill="#E9BC7C" stroke="#6B3A17" strokeWidth="1.6" />
+        <path d="M44 14l8-8v44l-8 9z" fill="#A9642B" stroke="#6B3A17" strokeWidth="1.6" />
+        <path d="M12 14h32v45H12z" fill="#D2924A" stroke="#6B3A17" strokeWidth="1.6" />
+        <path
+          d="M17 16c1.5 13-1.500 27 0 41M23 16c-1 9 1 14 0 19M23 50v7M33 16c1 8-1 12 0 18M33 50v7M39 16c-1.500 14 1.500 27 0 41"
+          fill="none"
+          stroke="#B87533"
+          strokeWidth="1"
+          strokeLinecap="round"
+        />
+        <circle cx="28" cy="31" r="7.500" fill="#2F190C" stroke="#8A4B1F" strokeWidth="1.800" />
+        <g fill="#F3E6CF" stroke="#6B3A17" strokeWidth="0.4">
+          <circle cx="14.800" cy="17" r="1.200" />
+          <circle cx="28" cy="17" r="1.200" />
+          <circle cx="41.200" cy="17" r="1.200" />
+          <circle cx="14.800" cy="36.500" r="1.200" />
+          <circle cx="41.200" cy="36.500" r="1.200" />
+          <circle cx="14.800" cy="56" r="1.200" />
+          <circle cx="28" cy="56" r="1.200" />
+          <circle cx="41.200" cy="56" r="1.200" />
+        </g>
+        <path d="M14 60h5v2.500h-5zM37 60h5v2.500h-5z" fill="#2F190C" />
+      </g>
+    </Drawing>
+  );
+}
+
+const DRAWINGS = { cajon: Cajon, guitarra: GuitarraEspanola, vihuela: Vihuela };
 
 export function InstrumentIcon({ instrument }) {
   const Art = DRAWINGS[instrument.id];
