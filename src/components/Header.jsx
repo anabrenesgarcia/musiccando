@@ -1,7 +1,6 @@
 import {
   Flame as FlameIcon,
   Gem as GemIcon,
-  Heart as HeartIcon,
   Snowflake as SnowflakeIcon,
 } from 'lucide-react';
 import { todayLabel } from '../lib/dates.js';
@@ -88,17 +87,6 @@ export function Header({ title, subtitle }) {
             title={t('header.gems')}
           >
             <GemIcon className="size-5 fill-sky-300 text-sky-200" /> {state.gems}
-          </button>
-          <button
-            onClick={() =>
-              open({
-                type: 'shop',
-              })
-            }
-            className="flex items-center gap-1"
-            title={t('header.hearts')}
-          >
-            <HeartIcon className="size-5 fill-[#ff6b6b] text-[#ff6b6b]" /> {state.hearts}
           </button>
         </div>
       </div>

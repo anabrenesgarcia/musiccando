@@ -1,7 +1,6 @@
-import { useEffect, useState } from 'react';
-import { Gem as GemIcon, Heart as HeartIcon, Snowflake as SnowflakeIcon } from 'lucide-react';
+import { Gem as GemIcon, Snowflake as SnowflakeIcon } from 'lucide-react';
 import { BottomSheet } from '../components/BottomSheet.jsx';
-import { HEART_REFILL_MS, MAX_HEARTS, PRICES, useProgress } from '../store/useProgress.js';
+import { PRICES, useProgress } from '../store/useProgress.js';
 import { useUI } from '../store/useUI.js';
 import { useT } from '../lib/i18n.js';
 
@@ -9,52 +8,12 @@ export function Shop({ onClose }) {
   const t = useT();
   const state = useProgress();
   const notify = useUI((s) => s.notify);
-  const [, setTick] = useState(0);
-  useEffect(() => {
-    const m = setInterval(() => setTick((y) => y + 1), 1000);
-    return () => clearInterval(m);
-  }, []);
-  const msLeft = state.hearts >= MAX_HEARTS ? 0 : HEART_REFILL_MS - (Date.now() - state.heartsAt);
-  const minutes = Math.max(0, Math.floor(msLeft / 60000));
-  const seconds = Math.max(0, Math.floor((msLeft % 60000) / 1000));
   return (
     <BottomSheet open onClose={onClose} title={t('shop.title')}>
       <p className="flex items-center gap-2 font-display text-2xl font-bold text-sky-600">
         <GemIcon className="size-7 fill-sky-300" /> {t('shop.gems', { count: state.gems })}
       </p>
       <div className="mt-4 rounded-3xl border-2 border-black/5 p-4">
-        <div className="flex items-center gap-1">
-          {Array.from(
-            {
-              length: MAX_HEARTS,
-            },
-            (m, y) => (
-              <HeartIcon
-                key={y}
-                className={`size-7 ${y < state.hearts ? 'fill-[#ff4b4b] text-[#ff4b4b]' : 'text-black/15'}`}
-              />
-            ),
-          )}
-        </div>
-        <p className="mt-2 text-sm text-ink-soft">
-          {state.hearts >= MAX_HEARTS
-            ? t('shop.full')
-            : t('shop.next', { time: `${minutes}:${String(seconds).padStart(2, '0')}` })}
-        </p>
-        <button
-          className={
-            state.hearts < MAX_HEARTS && state.gems >= PRICES.refill
-              ? 'btn-brand mt-3'
-              : 'btn-off mt-3'
-          }
-          disabled={state.hearts >= MAX_HEARTS || state.gems < PRICES.refill}
-          onClick={() => state.refillHearts() && notify(t('shop.refilled'))}
-        >
-          {t('shop.refill')}{' · '}
-          <GemIcon className="size-4" /> {PRICES.refill}
-        </button>
-      </div>
-      <div className="mt-3 rounded-3xl border-2 border-black/5 p-4">
         <p className="flex items-center gap-2 font-display text-lg font-semibold">
           <SnowflakeIcon className="size-6 text-sky-500" />
           {t('shop.freeze', { count: state.freezes })}

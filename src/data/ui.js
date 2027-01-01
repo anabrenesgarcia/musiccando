@@ -94,17 +94,9 @@ export const UI = {
     es: 'Cerrar',
     en: 'Close',
   },
-  'complete.heart': {
-    es: 'Vida',
-    en: 'Heart',
-  },
   'complete.accuracy': {
     es: 'Aciertos',
     en: 'Accuracy',
-  },
-  'complete.gems': {
-    es: 'Gemas',
-    en: 'Gems',
   },
   'complete.singing': {
     es: 'Canto',
@@ -217,10 +209,6 @@ export const UI = {
   'header.gems': {
     es: 'Gemas',
     en: 'Gems',
-  },
-  'header.hearts': {
-    es: 'Vidas',
-    en: 'Hearts',
   },
   'header.today': {
     es: 'Hoy, {date}',
@@ -541,22 +529,6 @@ export const UI = {
   'lesson.pairs': {
     es: 'Une todas las parejas',
     en: 'Match all the pairs',
-  },
-  'lesson.noHearts': {
-    es: 'Te has quedado sin vidas',
-    en: 'You ran out of hearts',
-  },
-  'lesson.noHeartsInfo': {
-    es: 'Las vidas vuelven con el tiempo (1 cada 30 min), o recárgalas ahora.',
-    en: 'Hearts come back over time (1 every 30 min), or refill them now.',
-  },
-  'lesson.refill': {
-    es: 'Recargar por',
-    en: 'Refill for',
-  },
-  'lesson.quit': {
-    es: 'Dejar la lección',
-    en: 'Quit lesson',
   },
   'lesson.wait': {
     es: '¡Espera, no te vayas!',
@@ -890,22 +862,6 @@ export const UI = {
     es: '{count} gemas',
     en: '{count} gems',
   },
-  'shop.full': {
-    es: 'Tienes todas las vidas.',
-    en: 'Your hearts are full.',
-  },
-  'shop.next': {
-    es: 'Próxima vida en {time}',
-    en: 'Next heart in {time}',
-  },
-  'shop.refilled': {
-    es: 'Vidas recargadas ❤️',
-    en: 'Hearts refilled ❤️',
-  },
-  'shop.refill': {
-    es: 'Recargar vidas',
-    en: 'Refill hearts',
-  },
   'shop.freeze': {
     es: 'Protector de racha ({count}/2)',
     en: 'Streak freeze ({count}/2)',
@@ -923,8 +879,8 @@ export const UI = {
     en: 'Buy',
   },
   'shop.help': {
-    es: 'Gana gemas terminando canciones, abriendo cofres y con los quizzes de instrumentos. Practicar palabras recupera 1 vida.',
-    en: 'Earn gems by finishing songs, opening unit chests and instrument quizzes. Practising words refills 1 heart.',
+    es: 'Gana gemas terminando canciones, abriendo cofres y con los quizzes de instrumentos.',
+    en: 'Earn gems by finishing songs, opening unit chests and instrument quizzes.',
   },
   'song.share': {
     es: 'Compartir',
@@ -1117,5 +1073,161 @@ export const UI = {
   'word.saved': {
     es: 'Guardada en tus palabras · vista {count}×',
     en: 'Saved to your words · seen {count}×',
+  },
+  'lesson.almost': {
+    es: '¡Casi! Inténtalo otra vez',
+    en: 'Almost! Try again',
+  },
+  'lesson.retry': {
+    es: 'Otra vez',
+    en: 'Try again',
+  },
+  'hint.think': {
+    es: 'Piénsalo con calma: tienes otro intento.',
+    en: 'Take your time: you have another go.',
+  },
+  'hint.meaning': {
+    es: 'Aparece en este verso: «{line}»',
+    en: 'It appears in this line: “{line}”',
+  },
+  'hint.listen': {
+    es: 'Pulsa el caracol 🐌 para escuchar más despacio.',
+    en: 'Tap the snail 🐌 to hear it more slowly.',
+  },
+  'hint.missing': {
+    es: 'Empieza por «{letter}».',
+    en: 'It starts with “{letter}”.',
+  },
+  'hint.order': {
+    es: 'El primer verso termina en «{start}».',
+    en: 'The first line ends with “{start}”.',
+  },
+  'exercise.order': {
+    es: 'Tercera escucha: toca los versos en el orden en que los oyes',
+    en: 'Third listening: tap the lines in the order you hear them',
+  },
+  'method.phase.before': {
+    es: 'Antes de escuchar',
+    en: 'Before listening',
+  },
+  'method.phase.listen': {
+    es: 'Escuchamos',
+    en: 'Listening',
+  },
+  'method.phase.culture': {
+    es: 'Cultura',
+    en: 'Culture',
+  },
+  'method.phase.grammar': {
+    es: 'Gramática en contexto',
+    en: 'Grammar in context',
+  },
+  'method.phase.pronunciation': {
+    es: 'Pronunciación',
+    en: 'Pronunciation',
+  },
+  'method.phase.after': {
+    es: 'Después de escuchar',
+    en: 'After listening',
+  },
+  'method.noWrong': {
+    es: 'No hay respuestas incorrectas. Puedes elegir varias.',
+    en: 'There are no wrong answers. You can choose several.',
+  },
+  'method.cards': {
+    es: 'Palabras para entender la canción',
+    en: 'Words to understand the song',
+  },
+  'method.cardsHelp': {
+    es: 'Escucha cada palabra y su ejemplo.',
+    en: 'Listen to each word and its example.',
+  },
+  'method.predict': {
+    es: '¿Qué te dice el título?',
+    en: 'What does the title tell you?',
+  },
+  'method.predictNote': {
+    es: 'Es una predicción: luego veremos si has acertado.',
+    en: "It's a prediction: we'll check it later.",
+  },
+  'method.listen1': {
+    es: 'Primera escucha: solo siente',
+    en: 'First listening: just feel it',
+  },
+  'method.feel': {
+    es: 'Escucha la canción sin mirar la letra. ¿Qué te transmite?',
+    en: 'Listen without looking at the lyrics. How does it make you feel?',
+  },
+  'method.listen2': {
+    es: 'Segunda escucha: ¿qué cuenta la canción?',
+    en: 'Second listening: what is the song about?',
+  },
+  'method.youSaid': {
+    es: 'Antes has dicho:',
+    en: 'You said:',
+  },
+  'method.culture': {
+    es: 'La historia de la canción',
+    en: 'The story behind the song',
+  },
+  'method.think': {
+    es: 'Para pensar',
+    en: 'Something to think about',
+  },
+  'method.tip': {
+    es: 'Cómo suena',
+    en: 'How it sounds',
+  },
+  'method.finish': {
+    es: 'Terminar',
+    en: 'Finish',
+  },
+  'write.title': {
+    es: 'Ahora escribes tú',
+    en: 'Your turn to write',
+  },
+  'write.placeholder': {
+    es: 'Escribe aquí en español…',
+    en: 'Write here in Spanish…',
+  },
+  'write.copy': {
+    es: 'Copiar para mi profe',
+    en: 'Copy for my teacher',
+  },
+  'write.copied': {
+    es: 'Texto copiado 📋',
+    en: 'Text copied 📋',
+  },
+  'write.select': {
+    es: 'Texto seleccionado: cópialo desde el menú',
+    en: 'Text selected: copy it from the menu',
+  },
+  'write.saved': {
+    es: 'Tu texto se guarda en este dispositivo. No puntúa.',
+    en: 'Your text is saved on this device. It is not graded.',
+  },
+  'speak.title': {
+    es: 'Ahora hablas tú',
+    en: 'Your turn to speak',
+  },
+  'speak.record': {
+    es: 'Toca para grabarte',
+    en: 'Tap to record yourself',
+  },
+  'speak.recording': {
+    es: 'Grabando… toca para terminar',
+    en: 'Recording… tap to finish',
+  },
+  'speak.again': {
+    es: 'Escúchate o graba otra vez',
+    en: 'Listen to yourself or record again',
+  },
+  'speak.private': {
+    es: 'La grabación no se guarda ni se envía.',
+    en: 'The recording is not saved or sent.',
+  },
+  'speak.noMic': {
+    es: 'No se puede usar el micrófono aquí. Dilo en voz alta y, si quieres, grábate con tu móvil.',
+    en: "The microphone isn't available here. Say it out loud and, if you like, record yourself on your phone.",
   },
 };

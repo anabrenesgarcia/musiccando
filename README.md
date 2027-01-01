@@ -38,6 +38,14 @@ La app se puede usar en español o en inglés. La primera vez usa el idioma del 
 - Para añadir un idioma: agregarlo en `src/store/useLanguage.js` y completar cada texto de `ui.js`.
 - El contenido de las lecciones (traducciones, gramática y cultura) sigue solo en inglés.
 
+## Lecciones con el método Musiccando
+
+Una canción con ficha en `src/data/methods.js` usa la lección por fases (antes, escucha, cultura, gramática, pronunciación y después). Las demás usan la lección normal. Para pasar otra canción al método, basta con añadir su ficha con la misma estructura que `de-colores`.
+
+No hay vidas: tras el primer fallo se da una pista y otro intento; tras el segundo se enseña la respuesta. En «Escribe esto en español» los intentos no tienen límite: se marcan las palabras correctas, se completan los huecos y, tras tres fallos, se puede ver la respuesta.
+
+Antes de cantar se puede elegir «Saltar», sin perder estrellas. En «¿Qué línea escuchas?» las opciones falsas de cada verso están en `similar` (`src/data/songs.js`).
+
 ## Adaptaciones para iPhone
 
 La misma app funciona en la web y en iOS. Lo que cambia en el iPhone vive en `src/lib/native.js`:

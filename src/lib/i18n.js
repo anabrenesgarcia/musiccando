@@ -16,6 +16,12 @@ export function useT() {
   return (key, params) => translate(language, key, params);
 }
 
+// Para contenido con sus propias traducciones: { es: '…', en: '…' }. Un texto suelto se deja igual.
+export function useTr() {
+  const language = useLanguage((s) => s.language);
+  return (value) => (typeof value === 'string' ? value : (value?.[language] ?? value?.es ?? ''));
+}
+
 export function useLocale() {
   const language = useLanguage((s) => s.language);
   return LANGUAGES.find((l) => l.id === language)?.locale ?? 'en-GB';

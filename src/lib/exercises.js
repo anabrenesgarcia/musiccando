@@ -218,6 +218,14 @@ export function isCorrect(ex, value, order) {
       }
     case 'pairs':
       return value === 'done';
+    case 'order':
+      return Array.isArray(value) && value.join('\n') === ex.lines.join('\n');
+    case 'mark':
+      return (
+        Array.isArray(value) &&
+        value.length === ex.answers.length &&
+        ex.answers.every((word) => value.includes(word))
+      );
   }
 }
 
@@ -264,7 +272,32 @@ export function correctAnswerText(ex) {
       return ex.line;
     case 'question':
       return ex.q.options[ex.q.answer];
+    case 'order':
+      return ex.lines.map((line, i) => `${i + 1}. ${line}`).join('\n');
     case 'pairs':
+    case 'mark':
       return '';
+  }
+}
+
+// Pista que se da tras el primer fallo, antes de enseñar la respuesta.
+export function exerciseHint(ex, t) {
+  switch (ex.kind) {
+    case 'meaning': {
+      const line = SONGS.flatMap((song) => song.lines).find((l) =>
+        wordsOf(l.es).some((word) => normalizeWord(word) === ex.word),
+      );
+      return line ? t('hint.meaning', { line: line.es }) : t('hint.think');
+    }
+    case 'listen':
+      return t('hint.listen');
+    case 'missing':
+      return t('hint.missing', { letter: ex.answer[0] });
+    case 'order':
+      return t('hint.order', { start: ex.lines[0].split(' ').slice(-3).join(' ') });
+    case 'question':
+      return ex.q.hint ?? t('hint.think');
+    default:
+      return ex.hint ?? t('hint.think');
   }
 }

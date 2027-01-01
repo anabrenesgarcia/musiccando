@@ -2,6 +2,8 @@ import { ListenButtons } from '../../components/ListenButtons.jsx';
 import { useT } from '../../lib/i18n.js';
 import { sfx } from '../../lib/sounds.js';
 import { BuildExercise } from './BuildExercise.jsx';
+import { MarkExercise } from './MarkExercise.jsx';
+import { OrderExercise } from './OrderExercise.jsx';
 import { PairsExercise } from './PairsExercise.jsx';
 
 function OptionButton({ text, selected, onClick, locked, spanish = false }) {
@@ -23,9 +25,11 @@ export function Exercise({ ex, value, setValue, locked, order, retry }) {
   const t = useT();
   return (
     <div className="flex flex-1 flex-col">
-      <h2 className="text-[22px] leading-tight font-semibold">
-        {ex.label ?? t(ex.labelKey ?? `exercise.${ex.kind}`)}
-      </h2>
+      {(ex.label || ex.labelKey || ex.kind !== 'question') && (
+        <h2 className="text-[22px] leading-tight font-semibold">
+          {ex.label ?? t(ex.labelKey ?? `exercise.${ex.kind}`)}
+        </h2>
+      )}
       <div className="mt-5 flex flex-1 flex-col">
         {ex.kind === 'meaning' && (
           <>
@@ -114,6 +118,10 @@ export function Exercise({ ex, value, setValue, locked, order, retry }) {
         )}
         {ex.kind === 'build' && (
           <BuildExercise ex={ex} setValue={setValue} locked={locked} retry={retry} />
+        )}
+        {ex.kind === 'order' && <OrderExercise ex={ex} setValue={setValue} locked={locked} />}
+        {ex.kind === 'mark' && (
+          <MarkExercise ex={ex} value={value} setValue={setValue} locked={locked} />
         )}
         {ex.kind === 'pairs' && <PairsExercise ex={ex} setValue={setValue} />}
       </div>
