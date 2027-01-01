@@ -1518,6 +1518,26 @@ export const SONGS = [
           '¡oh, cielo santo!, y sin querer volar.',
         ],
       },
+      {
+        es: 'Dejé también mi patria idolatrada,',
+        en: 'I also left my beloved homeland,',
+        similar: ['Dejé también mi tierra idolatrada,', 'Perdí también mi patria idolatrada,'],
+      },
+      {
+        es: 'esa mansión que me vio nacer.',
+        en: 'that mansion that saw me born.',
+        similar: ['esa mansión que me vio crecer.', 'esa ciudad que me vio nacer.'],
+      },
+      {
+        es: 'Mi vida es hoy errante y angustiada',
+        en: 'My life today is wandering and full of anguish',
+        similar: ['Mi vida es hoy errante y solitaria', 'Mi alma es hoy errante y angustiada'],
+      },
+      {
+        es: 'y ya no puedo a mi mansión volver.',
+        en: 'and I can no longer return to my mansion.',
+        similar: ['y ya no quiero a mi mansión volver.', 'y ya no puedo a mi país volver.'],
+      },
     ],
     grammar: {
       title: 'Future for wondering: ¿Adónde irá?',
