@@ -119,64 +119,54 @@ function Cajon() {
   );
 }
 
-// Dos pares de castañuelas de madera con su cordón.
+// Un par de castañuelas abiertas: por fuera, por dentro y el cordón que las une.
 function Castanuelas() {
   return (
     <Drawing>
-      <g strokeLinejoin="round">
+      <g strokeLinejoin="round" strokeLinecap="round">
+        <g transform="translate(46 39) rotate(24) scale(0.92)">
+          <path
+            d="M-9 -17c-1-5 5-7 7-3 1 2 3 2 4 0 2-4 8-2 7 3 0 3 7 7 7 17C16 10 9 17 0 17S-16 10-16 0c0-10 7-14 7-17z"
+            fill="#A8582B"
+            stroke="#2F140A"
+            strokeWidth="1.800"
+          />
+          <ellipse cx="0" cy="2" rx="10.500" ry="10" fill="#3A1A0B" />
+          <path
+            d="M-6.500 7.500c3.500 3.500 9.500 3.500 13 0"
+            fill="none"
+            stroke="#6E3418"
+            strokeWidth="1.800"
+          />
+        </g>
+        <g transform="translate(18 39) rotate(-24) scale(0.92)">
+          <path
+            d="M-9 -17c-1-5 5-7 7-3 1 2 3 2 4 0 2-4 8-2 7 3 0 3 7 7 7 17C16 10 9 17 0 17S-16 10-16 0c0-10 7-14 7-17z"
+            fill="#7A3418"
+            stroke="#2F140A"
+            strokeWidth="1.800"
+          />
+          <path
+            d="M-10.500 3c-0.500-5 2-8.500 5.500-10.500"
+            fill="none"
+            stroke="#C98458"
+            strokeWidth="2.200"
+          />
+          <path d="M-11 8c4 6 18 6 22 0" fill="none" stroke="#5A2410" strokeWidth="1.400" />
+        </g>
         <path
-          d="M17 17C14 3 30 1 28.5 13M44 28C42 13 59 14 56.5 31"
+          d="M7.500 23C11 16 20 17 32 20 44 17 53 16 56.500 23"
           fill="none"
-          stroke="#E0392B"
-          strokeWidth="2"
-          strokeLinecap="round"
+          stroke="#D62F22"
+          strokeWidth="2.400"
         />
-        <g transform="translate(20 29) rotate(-14)">
-          <path
-            d="M-7 -11c0-4 3-5 4.500-3 1 1.500 4 1.500 5 0 1.500-2 4.500-1 4.500 3 0 2 7 5 7 13C14 11 8 17 0 17S-14 11-14 2c0-8 7-11 7-13z"
-            transform="translate(4 -1.500) rotate(12)"
-            fill="#4A2410"
-            stroke="#2F140A"
-            strokeWidth="1.400"
-          />
-          <path
-            d="M-7 -11c0-4 3-5 4.500-3 1 1.500 4 1.500 5 0 1.500-2 4.500-1 4.500 3 0 2 7 5 7 13C14 11 8 17 0 17S-14 11-14 2c0-8 7-11 7-13z"
-            fill="#8E3B1F"
-            stroke="#2F140A"
-            strokeWidth="1.400"
-          />
-          <path
-            d="M-9 3c0-4 2.500-7 6-8"
-            fill="none"
-            stroke="#D08A5E"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-          <path d="M-5 -10.500h10" stroke="#E0392B" strokeWidth="2" strokeLinecap="round" />
-        </g>
-        <g transform="translate(43 42) rotate(14)">
-          <path
-            d="M-7 -11c0-4 3-5 4.500-3 1 1.500 4 1.500 5 0 1.500-2 4.500-1 4.500 3 0 2 7 5 7 13C14 11 8 17 0 17S-14 11-14 2c0-8 7-11 7-13z"
-            transform="translate(4 -1.500) rotate(12)"
-            fill="#4A2410"
-            stroke="#2F140A"
-            strokeWidth="1.400"
-          />
-          <path
-            d="M-7 -11c0-4 3-5 4.500-3 1 1.500 4 1.500 5 0 1.500-2 4.500-1 4.500 3 0 2 7 5 7 13C14 11 8 17 0 17S-14 11-14 2c0-8 7-11 7-13z"
-            fill="#8E3B1F"
-            stroke="#2F140A"
-            strokeWidth="1.400"
-          />
-          <path
-            d="M-9 3c0-4 2.500-7 6-8"
-            fill="none"
-            stroke="#D08A5E"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-          <path d="M-5 -10.500h10" stroke="#E0392B" strokeWidth="2" strokeLinecap="round" />
-        </g>
+        <path
+          d="M32 20C22 4 20 14 32 20 44 4 42 14 32 20M32 20l-3.500 11M32 20l3.500 11"
+          fill="none"
+          stroke="#D62F22"
+          strokeWidth="2.200"
+        />
+        <circle cx="32" cy="20" r="2.200" fill="#A82018" />
       </g>
     </Drawing>
   );
