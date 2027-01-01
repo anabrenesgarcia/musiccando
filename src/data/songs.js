@@ -2057,12 +2057,12 @@ export const SONGS = [
   {
     id: 'la-paloma',
     title: 'La paloma',
-    performer: 'Sara Montiel',
+    performer: 'Plácido Domingo',
     origin: 'Sebastián Iradier (Spain / Cuba, c. 1860)',
     country: 'cuba',
     genre: 'Habanera',
     level: 'B1',
-    youtubeId: '5Jf2sXiOy00',
+    youtubeId: '5X1Q9rfoy-w',
     emoji: '🕊️',
     color: '#3A86A8',
     intro:
