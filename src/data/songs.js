@@ -265,7 +265,7 @@ export const SONGS = [
     origin: 'Traditional (Mexico)',
     country: 'mexico',
     genre: 'Corrido',
-    level: 'A1',
+    level: 'A2',
     youtubeId: 'Gp_7aieGEMQ',
     emoji: '🪳',
     color: '#8B5E3C',
