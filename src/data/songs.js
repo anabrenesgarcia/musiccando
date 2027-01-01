@@ -1017,12 +1017,12 @@ export const SONGS = [
   {
     id: 'de-colores',
     title: 'De colores',
-    performer: 'Joan Baez',
+    performer: 'Magdalena Fleitas',
     origin: 'Traditional (Spain / Mexico)',
     country: 'mexico',
     genre: 'Canción folclórica',
     level: 'A2',
-    youtubeId: '48vNfKUHWRw',
+    youtubeId: 'cWRDu-qwvgA',
     emoji: '🌈',
     color: '#3BA6E0',
     intro:
@@ -1439,12 +1439,12 @@ export const SONGS = [
   {
     id: 'la-golondrina',
     title: 'La golondrina',
-    performer: 'Nana Mouskouri',
+    performer: 'Guadalupe Pineda',
     origin: 'Narciso Serradell (Mexico, 1862)',
     country: 'mexico',
     genre: 'Canción mexicana de despedida',
     level: 'B2',
-    youtubeId: 'ry-ASaOavdo',
+    youtubeId: 'IU_8XFBuNHU',
     emoji: '🐦',
     color: '#B7950B',
     intro:
