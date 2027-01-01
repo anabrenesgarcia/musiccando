@@ -1480,27 +1480,43 @@ export const SONGS = [
         similar: ['la golondrina que de aquí se marcha?', 'la paloma que de aquí se va?'],
       },
       {
-        es: '¡Oh, si en el viento se hallará extraviada',
-        en: 'Oh, I wonder if it will find itself lost in the wind',
+        es: '¿O si en el viento se hallará extraviada',
+        en: 'Or will it find itself lost in the wind',
         similar: [
-          '¡Oh, si en el aire se hallará extraviada',
-          '¡Oh, si en el viento se hallará perdida',
+          '¿O si en el aire se hallará extraviada',
+          '¿O si en el viento se hallará perdida',
         ],
       },
       {
-        es: 'buscando abrigo y no lo encontrará!',
-        en: 'looking for shelter and not finding it!',
-        similar: ['buscando refugio y no lo encontrará!', 'buscando abrigo y no lo hallará!'],
+        es: 'buscando abrigo y no lo encontrará?',
+        en: 'looking for shelter and not finding it?',
+        similar: ['buscando refugio y no lo encontrará?', 'buscando abrigo y no lo hallará?'],
       },
       {
-        es: 'Ave querida, amada peregrina,',
-        en: 'Dear bird, beloved pilgrim,',
-        similar: ['Ave adorada, amada peregrina,', 'Ave querida, amada viajera,'],
+        es: 'Junto a mi lecho le pondré su nido',
+        en: 'Beside my bed I will put its nest',
+        similar: ['Junto a mi puerta le pondré su nido', 'Junto a mi lecho le haré su nido'],
       },
       {
-        es: 'recordaré mi patria y lloraré',
-        en: 'I will remember my homeland and I will cry',
-        similar: ['recordaré mi tierra y lloraré', 'recordaré mi patria y sufriré'],
+        es: 'adonde pueda la estación pasar.',
+        en: 'where it can spend the season.',
+        similar: ['adonde pueda el invierno pasar.', 'adonde quiera la estación pasar.'],
+      },
+      {
+        es: 'También yo estoy en la región perdido,',
+        en: 'I too am lost in this region,',
+        similar: [
+          'También yo estoy en la ciudad perdido,',
+          'También yo vivo en la región perdido,',
+        ],
+      },
+      {
+        es: '¡oh, cielo santo!, y sin poder volar.',
+        en: 'oh, good heavens!, and unable to fly.',
+        similar: [
+          '¡oh, cielo santo!, y sin poder andar.',
+          '¡oh, cielo santo!, y sin querer volar.',
+        ],
       },
     ],
     grammar: {
@@ -1536,10 +1552,11 @@ export const SONGS = [
         explain: "'Buscando abrigo y no lo encontrará' = looking for shelter and not finding it.",
       },
       {
-        q: 'What will make the singer cry?',
-        options: ['Remembering the homeland', 'The strong wind', 'A lost letter'],
+        q: "Where will the singer put the swallow's nest?",
+        options: ['Beside the bed', 'In a tree', 'On the roof'],
         answer: 0,
-        explain: "'Recordaré mi patria y lloraré'.",
+        explain:
+          "'Junto a mi lecho le pondré su nido': junto a = beside; lecho is a poetic word for bed.",
       },
     ],
   },
