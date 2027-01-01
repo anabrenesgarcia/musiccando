@@ -332,6 +332,604 @@ export const SONGS = [
     ],
   },
   {
+    id: 'un-elefante',
+    title: 'Un elefante se balanceaba',
+    performer: 'Mundo Canticuentos',
+    origin: 'Traditional (Latin America)',
+    country: 'mexico',
+    genre: 'Canción infantil',
+    level: 'A1',
+    youtubeId: 'r2TveS99S1w',
+    emoji: '🐘',
+    color: '#7D8CA3',
+    intro:
+      'A counting song that never has to end: each time the web holds, one more elephant joins in. Perfect for practising numbers.',
+    culture:
+      "Children all over the Spanish-speaking world sing it and keep adding elephants for as long as they can. In some versions the elephant 'se columpiaba' instead of 'se balanceaba': both mean it was swinging.",
+    lines: [
+      {
+        es: 'Un elefante se balanceaba',
+        en: 'One elephant was swinging',
+        similar: ['Un elefante se columpiaba', 'Un elefante se bamboleaba'],
+      },
+      {
+        es: 'sobre la tela de una araña',
+        en: "on a spider's web",
+        similar: ['sobre la red de una araña', 'sobre el hilo de una araña'],
+      },
+      {
+        es: 'Como veía que resistía',
+        en: 'As it saw that the web was holding',
+        similar: ['Como creía que resistía', 'Como notaba que resistía'],
+      },
+      {
+        es: 'fueron a llamar a otro elefante',
+        en: 'they went to call another elephant',
+        similar: ['fueron a buscar a otro elefante', 'fueron a invitar a otro elefante'],
+      },
+      {
+        es: 'Dos elefantes se balanceaban',
+        en: 'Two elephants were swinging',
+        similar: ['Dos elefantes se columpiaban', 'Doce elefantes se balanceaban'],
+      },
+      {
+        es: 'Tres elefantes se balanceaban',
+        en: 'Three elephants were swinging',
+        similar: ['Tres elefantes se columpiaban', 'Trece elefantes se balanceaban'],
+      },
+    ],
+    grammar: {
+      title: 'Plurals: un elefante, dos elefantes',
+      explain:
+        'Add -s to a noun that ends in a vowel (elefante → elefantes) and -es after a consonant (botón → botones). The verb changes too: se balanceaba (one), se balanceaban (two or more).',
+      examples: [
+        {
+          es: 'Un gato, dos gatos.',
+          en: 'One cat, two cats.',
+        },
+        {
+          es: 'Una flor, tres flores.',
+          en: 'One flower, three flowers.',
+        },
+      ],
+      check: {
+        q: "How do you say 'three elephants'?",
+        options: ['tres elefantes', 'tres elefante', 'tres elefanteses'],
+        answer: 0,
+        explain: 'Elefante ends in a vowel, so just add -s: tres elefantes.',
+      },
+    },
+    questions: [
+      {
+        q: 'Where is the elephant swinging?',
+        options: ["On a spider's web", 'On a tree', 'On a rope'],
+        answer: 0,
+        explain: "'Sobre la tela de una araña' = on a spider's web.",
+      },
+      {
+        q: 'Why do they call another elephant?',
+        options: ['Because the web is holding', 'Because they are tired', 'Because the web breaks'],
+        answer: 0,
+        explain: "'Como veía que resistía': resistir = to hold, not to break.",
+      },
+    ],
+  },
+  {
+    id: 'los-cinco-lobitos',
+    title: 'Los cinco lobitos',
+    performer: 'CantaJuego',
+    origin: 'Traditional (Spain)',
+    country: 'espana',
+    genre: 'Nana',
+    level: 'A1',
+    youtubeId: 'vl2i4iEcoAc',
+    emoji: '🐺',
+    color: '#6C7A89',
+    intro:
+      "A lullaby you sing with your hand: the five little wolves are your five fingers. You'll learn numbers, family and colours.",
+    culture:
+      'It is one of the first songs many babies hear in Spain. While you sing, you turn your open hand from side to side, and the baby tries to copy you.',
+    lines: [
+      {
+        es: 'Cinco lobitos tiene la loba',
+        en: 'The mother wolf has five little wolves',
+        similar: ['Cinco cachorros tiene la loba', 'Quince lobitos tiene la loba'],
+      },
+      {
+        es: 'cinco lobitos detrás de la escoba',
+        en: 'five little wolves behind the broom',
+        similar: ['cinco lobitos debajo de la escoba', 'cinco lobitos delante de la escoba'],
+      },
+      {
+        es: 'Cinco parió, cinco crió',
+        en: 'She gave birth to five, she raised five',
+        similar: ['Cinco parió, cinco cuidó', 'Cinco tenía, cinco crió'],
+      },
+      {
+        es: 'y a todos los cinco tetita les dio',
+        en: 'and she nursed all five of them',
+        similar: ['y a todos los cinco lechita les dio', 'y a todos los cinco comida les dio'],
+      },
+      {
+        es: 'Blancos y negros detrás de la escoba',
+        en: 'White ones and black ones behind the broom',
+        similar: ['Blancos y grises detrás de la escoba', 'Blancos y negros al lado de la escoba'],
+      },
+    ],
+    grammar: {
+      title: 'Tener + number: what you have',
+      explain:
+        "Use TENER to say what someone has: tengo (I have), tienes (you have), tiene (he/she has). In songs the order can change: 'Cinco lobitos tiene la loba' = La loba tiene cinco lobitos.",
+      examples: [
+        {
+          es: 'Tengo dos hermanos.',
+          en: 'I have two siblings.',
+        },
+        {
+          es: '¿Tienes hijos?',
+          en: 'Do you have children?',
+        },
+      ],
+      check: {
+        q: "How do you say 'The wolf has five cubs'?",
+        options: [
+          'La loba tiene cinco lobitos',
+          'La loba es cinco lobitos',
+          'La loba tienen cinco lobitos',
+        ],
+        answer: 0,
+        explain: 'La loba = she, so the verb is TIENE.',
+      },
+    },
+    questions: [
+      {
+        q: 'How many little wolves are there?',
+        options: ['Five', 'Four', 'Ten'],
+        answer: 0,
+        explain: "'Cinco lobitos' = five little wolves.",
+      },
+      {
+        q: 'Where are the little wolves?',
+        options: ['Behind the broom', 'Under the bed', 'In the forest'],
+        answer: 0,
+        explain: "'Detrás de la escoba': detrás de = behind.",
+      },
+    ],
+  },
+  {
+    id: 'una-muneca',
+    title: 'Tengo una muñeca vestida de azul',
+    performer: 'CantaJuego',
+    origin: 'Traditional (Spain)',
+    country: 'espana',
+    genre: 'Canción infantil',
+    level: 'A1',
+    youtubeId: 'WBRIzt4UEzY',
+    emoji: '🪆',
+    color: '#4A90D9',
+    intro:
+      "A doll goes for a walk, catches a cold and needs the doctor. You'll learn clothes, colours and your first sums.",
+    culture:
+      "The song travelled from Spain to all of Latin America, and the doll's clothes change from place to place. The 'canesú' is the top part of a dress. The ending has helped many children practise sums.",
+    lines: [
+      {
+        es: 'Tengo una muñeca vestida de azul',
+        en: 'I have a doll dressed in blue',
+        similar: ['Tengo una muñeca pintada de azul', 'Tengo una muñequita vestida de azul'],
+      },
+      {
+        es: 'con su camisita y su canesú',
+        en: 'with her little shirt and her bodice',
+        similar: ['con su faldita y su canesú', 'con su blusita y su canesú'],
+      },
+      {
+        es: 'La saqué a paseo, se me constipó',
+        en: 'I took her for a walk, she caught a cold',
+        similar: ['La llevé a paseo, se me constipó', 'La saqué a paseo, se me resfrió'],
+      },
+      {
+        es: 'la tengo en la cama con mucho dolor',
+        en: 'I have her in bed in a lot of pain',
+        similar: ['la tengo en la cuna con mucho dolor', 'la tengo en la cama con mucha tos'],
+      },
+      {
+        es: 'Esta mañanita me dijo el doctor',
+        en: 'This morning the doctor told me',
+        similar: ['Esta tardecita me dijo el doctor', 'Esta mañanita me contó el doctor'],
+      },
+      {
+        es: 'que le dé jarabe con un tenedor',
+        en: 'to give her syrup with a fork',
+        similar: ['que le dé jarabe con un cucharón', 'que le dé la sopa con un tenedor'],
+      },
+      {
+        es: 'Dos y dos son cuatro',
+        en: 'Two and two are four',
+        similar: ['Dos más dos son cuatro', 'Dos y dos, veinticuatro'],
+      },
+      {
+        es: 'cuatro y dos son seis',
+        en: 'four and two are six',
+        similar: ['cuatro más dos son seis', 'cuatro y tres son siete'],
+      },
+      {
+        es: 'seis y dos son ocho',
+        en: 'six and two are eight',
+        similar: ['seis más dos son ocho', 'seis y tres son nueve'],
+      },
+      {
+        es: 'y ocho, dieciséis',
+        en: 'and eight more, sixteen',
+        similar: ['y nueve, diecisiete', 'y ocho son dieciséis'],
+      },
+    ],
+    grammar: {
+      title: 'Vestido de + colour',
+      explain:
+        "To say what colour someone is wearing, use VESTIDO DE + colour. 'Vestido' agrees with the person: una muñeca vestida de azul, un niño vestido de azul. The colour does not change.",
+      examples: [
+        {
+          es: 'Ana va vestida de blanco.',
+          en: 'Ana is dressed in white.',
+        },
+        {
+          es: 'Los niños van vestidos de rojo.',
+          en: 'The children are dressed in red.',
+        },
+      ],
+      check: {
+        q: "How do you say 'a boy dressed in green'?",
+        options: [
+          'un niño vestido de verde',
+          'un niño vestida de verde',
+          'un niño vestido a verde',
+        ],
+        answer: 0,
+        explain: 'Un niño is masculine, so VESTIDO, and the colour goes with DE.',
+      },
+    },
+    questions: [
+      {
+        q: "'Se me constipó' means the doll…",
+        options: ['caught a cold', 'got constipated', 'fell asleep'],
+        answer: 0,
+        explain: "False friend! 'Constiparse' = to catch a cold.",
+      },
+      {
+        q: 'What does the doctor say?',
+        options: [
+          'Give her syrup with a fork',
+          'Give her soup with a spoon',
+          'Take her for a walk',
+        ],
+        answer: 0,
+        explain:
+          "'Que le dé jarabe con un tenedor'. That's the joke: you can't pick up syrup with a fork!",
+      },
+    ],
+  },
+  {
+    id: 'naranja-dulce',
+    title: 'Naranja dulce',
+    performer: 'HeyKids',
+    origin: 'Traditional (Mexico)',
+    country: 'mexico',
+    genre: 'Canción de corro',
+    level: 'A1',
+    youtubeId: '9MVClUAP4hc',
+    emoji: '🍊',
+    color: '#F39C12',
+    intro:
+      "A Mexican circle game that ends with a hug and a goodbye. You'll learn fruit, 'give me…' and how to say you're leaving.",
+    culture:
+      'Children hold hands and walk in a circle around one child, who chooses a friend to hug. Then it is time to say goodbye, and another child goes into the middle.',
+    lines: [
+      {
+        es: 'Naranja dulce, limón partido',
+        en: 'Sweet orange, lemon cut in half',
+        similar: ['Naranja agria, limón partido', 'Naranja dulce, melón partido'],
+      },
+      {
+        es: 'dame un abrazo que yo te pido',
+        en: 'give me a hug, I ask you',
+        similar: ['dame un besito que yo te pido', 'dame la mano que yo te pido'],
+      },
+      {
+        es: 'Si fueran falsos mis juramentos',
+        en: 'If my promises were false',
+        similar: ['Si fueran ciertos mis juramentos', 'Si fueran falsos mis sentimientos'],
+      },
+      {
+        es: 'en otros tiempos se olvidarán',
+        en: 'in other times they will be forgotten',
+        similar: ['en poco tiempo se olvidarán', 'en otros tiempos se perderán'],
+      },
+      {
+        es: 'Toca la marcha, mi pecho llora',
+        en: 'The march is playing, my heart is crying',
+        similar: ['Suena la marcha, mi pecho llora', 'Toca la marcha, mi madre llora'],
+      },
+      {
+        es: 'adiós, señora, yo ya me voy',
+        en: 'goodbye, madam, I am leaving now',
+        similar: ['adiós, señora, yo no me voy', 'adiós, amiga, yo ya me voy'],
+      },
+    ],
+    grammar: {
+      title: 'Dame: asking for something',
+      explain:
+        "To ask a friend for something, use DAME (da + me = give me) + the thing: dame un abrazo. Add 'por favor' to be polite.",
+      examples: [
+        {
+          es: 'Dame la mano.',
+          en: 'Give me your hand.',
+        },
+        {
+          es: 'Dame un minuto, por favor.',
+          en: 'Give me a minute, please.',
+        },
+      ],
+      check: {
+        q: "How do you say 'Give me a hug' to a friend?",
+        options: ['Dame un abrazo', 'Me da un abrazo', 'Darme un abrazo'],
+        answer: 0,
+        explain: 'Command + pronoun at the end: da + me = dame.',
+      },
+    },
+    questions: [
+      {
+        q: 'What does the singer ask for?',
+        options: ['A hug', 'An orange', 'A song'],
+        answer: 0,
+        explain: "'Dame un abrazo' = give me a hug.",
+      },
+      {
+        q: "When do you say 'ya me voy'?",
+        options: ['When you are leaving', 'When you arrive', 'When you are hungry'],
+        answer: 0,
+        explain: "'Ya me voy' = I'm leaving now. It comes from irse.",
+      },
+    ],
+  },
+  {
+    id: 'aserrin-aserran',
+    title: 'Aserrín, aserrán',
+    performer: 'Toy Cantando',
+    origin: 'Traditional (Spain / Latin America)',
+    country: 'espana',
+    genre: 'Canción de juego',
+    level: 'A1',
+    youtubeId: 'fe2xikVQDJg',
+    emoji: '🪚',
+    color: '#A0703C',
+    intro:
+      "A rhyme to rock back and forth like a saw. You'll learn food words and how to say 'they ask' and 'they give'.",
+    culture:
+      "An adult sits a child on their knees, holds their hands and rocks them back and forth, as if they were sawing wood. The Colombian poet José Asunción Silva used the rhyme in his poem 'Los maderos de San Juan'.",
+    lines: [
+      {
+        es: 'Aserrín, aserrán',
+        en: 'Sawdust, saw-saw',
+        similar: ['Aserrín, aserrón', 'Aserrín, aserrar'],
+      },
+      {
+        es: 'los maderos de San Juan',
+        en: 'the logs of San Juan',
+        similar: ['los maderos de San Blas', 'los obreros de San Juan'],
+      },
+      {
+        es: 'piden pan, no les dan',
+        en: "they ask for bread, they don't get any",
+        similar: ['quieren pan, no les dan', 'piden pan y les dan'],
+      },
+      {
+        es: 'piden queso, les dan hueso',
+        en: 'they ask for cheese, they get a bone',
+        similar: ['quieren queso, les dan hueso', 'piden queso, les dan beso'],
+      },
+      {
+        es: 'piden vino, sí les dan',
+        en: 'they ask for wine, they do get some',
+        similar: ['quieren vino, sí les dan', 'piden vino, no les dan'],
+      },
+      {
+        es: 'se marean y se van',
+        en: 'they get dizzy and they leave',
+        similar: ['se marean y se caen', 'se levantan y se van'],
+      },
+    ],
+    grammar: {
+      title: 'No + pronoun + verb',
+      explain:
+        "To make a sentence negative, put NO before the verb. If there is a pronoun (me, te, le, les…), it stays between NO and the verb: no les dan = they don't give them (any).",
+      examples: [
+        {
+          es: 'No me gusta el queso.',
+          en: "I don't like cheese.",
+        },
+        {
+          es: 'No te veo.',
+          en: "I can't see you.",
+        },
+      ],
+      check: {
+        q: "How do you say 'They don't give them bread'?",
+        options: ['No les dan pan', 'Les no dan pan', 'Dan no les pan'],
+        answer: 0,
+        explain: 'The order is NO + pronoun + verb: no les dan.',
+      },
+    },
+    questions: [
+      {
+        q: 'What do they get when they ask for cheese?',
+        options: ['A bone', 'Bread', 'Nothing'],
+        answer: 0,
+        explain: "'Piden queso, les dan hueso'.",
+      },
+      {
+        q: 'What happens after the wine?',
+        options: ['They get dizzy and leave', 'They fall asleep', 'They ask for water'],
+        answer: 0,
+        explain: "'Se marean y se van': marearse = to get dizzy; irse = to leave.",
+      },
+    ],
+  },
+  {
+    id: 'estrellita',
+    title: 'Estrellita, ¿dónde estás?',
+    performer: 'Super Simple Español',
+    origin: 'French melody, 18th century',
+    country: 'espana',
+    genre: 'Nana',
+    level: 'A1',
+    youtubeId: 'qDUfm2_beKE',
+    emoji: '⭐',
+    color: '#34495E',
+    intro:
+      "You already know this melody! It's 'Twinkle, Twinkle, Little Star' in Spanish. You'll learn to ask where someone is.",
+    culture:
+      "The melody is French, from the 18th century: 'Ah! vous dirai-je, maman'. Mozart wrote variations on it. The English words come from a poem by Jane Taylor, published in 1806.",
+    lines: [
+      {
+        es: 'Estrellita, ¿dónde estás?',
+        en: 'Little star, where are you?',
+        similar: ['Estrellita, ¿cómo estás?', 'Estrellita, ¿dónde vas?'],
+      },
+      {
+        es: 'Me pregunto qué serás',
+        en: 'I wonder what you are',
+        similar: ['Me pregunto quién serás', 'Me pregunto dónde estás'],
+      },
+      {
+        es: 'En el cielo y en el mar',
+        en: 'In the sky and in the sea',
+        similar: ['En el cielo y en la mar', 'En el suelo y en el mar'],
+      },
+      {
+        es: 'un diamante de verdad',
+        en: 'a real diamond',
+        similar: ['un gigante de verdad', 'un brillante de verdad'],
+      },
+    ],
+    grammar: {
+      title: '¿Dónde está? Estar for location',
+      explain:
+        "To ask or say where someone or something is, use ESTAR: ¿dónde estás? (where are you?), estoy en casa (I'm at home). Question words like DÓNDE and QUÉ carry an accent.",
+      examples: [
+        {
+          es: '¿Dónde está el baño?',
+          en: 'Where is the bathroom?',
+        },
+        {
+          es: 'Estamos en la playa.',
+          en: 'We are at the beach.',
+        },
+      ],
+      check: {
+        q: "How do you ask a friend 'Where are you?'",
+        options: ['¿Dónde estás?', '¿Dónde eres?', '¿Dónde tienes?'],
+        answer: 0,
+        explain: 'Location uses ESTAR: ¿dónde estás?',
+      },
+    },
+    questions: [
+      {
+        q: 'What does the singer compare the star to?',
+        options: ['A diamond', 'A lamp', 'A flower'],
+        answer: 0,
+        explain: "'Un diamante de verdad' = a real diamond.",
+      },
+      {
+        q: "'Estrellita' means…",
+        options: ['little star', 'big star', 'starfish'],
+        answer: 0,
+        explain: 'Estrella + the diminutive -ita = little star.',
+      },
+    ],
+  },
+  {
+    id: 'debajo-de-un-boton',
+    title: 'Debajo de un botón',
+    performer: 'Toy Cantando',
+    origin: 'Traditional (Spain)',
+    country: 'espana',
+    genre: 'Canción infantil',
+    level: 'A1',
+    youtubeId: 'cCdcaUwy65w',
+    emoji: '🐭',
+    color: '#9B59B6',
+    intro:
+      'Martín finds a tiny mouse under a button. Short, funny and full of echoes: great for your pronunciation.',
+    culture:
+      'The echo repeats the last sound of each word: botón, ton, ton; Martín, tin, tin. It helps you hear that the stress falls at the end, which is why these words carry an accent.',
+    lines: [
+      {
+        es: 'Debajo de un botón, ton, ton',
+        en: 'Under a button, ton, ton',
+        similar: ['Detrás de un botón, ton, ton', 'Debajo de un cartón, ton, ton'],
+      },
+      {
+        es: 'que encontró Martín, tin, tin',
+        en: 'that Martín found, tin, tin',
+        similar: ['que compró Martín, tin, tin', 'que perdió Martín, tin, tin'],
+      },
+      {
+        es: 'había un ratón, ton, ton',
+        en: 'there was a mouse, ton, ton',
+        similar: ['vivía un ratón, ton, ton', 'había un tapón, ton, ton'],
+      },
+      {
+        es: '¡ay, qué chiquitín, tin, tin!',
+        en: 'oh, how tiny, tin, tin!',
+        similar: ['¡ay, qué pequeñín, tin, tin!', '¡ay, qué bailarín, tin, tin!'],
+      },
+      {
+        es: 'era aquel ratón, ton, ton',
+        en: 'that mouse was, ton, ton',
+        similar: ['era aquel botón, ton, ton', 'era ese ratón, ton, ton'],
+      },
+    ],
+    grammar: {
+      title: 'Debajo de: where things are',
+      explain:
+        'To say where something is, use ESTAR + a place expression with DE: debajo de (under), encima de (on top of), detrás de (behind), delante de (in front of).',
+      examples: [
+        {
+          es: 'El gato está debajo de la mesa.',
+          en: 'The cat is under the table.',
+        },
+        {
+          es: 'El libro está encima de la silla.',
+          en: 'The book is on top of the chair.',
+        },
+      ],
+      check: {
+        q: "How do you say 'The mouse is under the bed'?",
+        options: [
+          'El ratón está debajo de la cama',
+          'El ratón está debajo la cama',
+          'El ratón es debajo de la cama',
+        ],
+        answer: 0,
+        explain: 'Location: ESTAR + debajo DE.',
+      },
+    },
+    questions: [
+      {
+        q: 'What was under the button?',
+        options: ['A mouse', 'A coin', 'A cat'],
+        answer: 0,
+        explain: "'Había un ratón' = there was a mouse.",
+      },
+      {
+        q: 'What was the mouse like?',
+        options: ['Tiny', 'Grey', 'Fast'],
+        answer: 0,
+        explain: "'¡Qué chiquitín!' = how tiny! Chico → chiquitín.",
+      },
+    ],
+  },
+  {
     id: 'las-mananitas',
     title: 'Las mañanitas',
     performer: 'Pedro Infante',

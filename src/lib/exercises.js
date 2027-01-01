@@ -37,6 +37,12 @@ const STOP_WORDS = new Set([
   'sus',
   'ti',
   'mí',
+  // Ecos y nombres propios: se pueden tocar, pero no se preguntan.
+  'ton',
+  'tin',
+  'aserrán',
+  'martín',
+  'juan',
 ]);
 
 export function songVocabulary(song) {
@@ -58,10 +64,9 @@ const translate = (word) => DICTIONARY[word]?.[0] ?? word;
 
 function distractors(word, count) {
   const pool = Object.keys(DICTIONARY).filter((o) => o !== word && !STOP_WORDS.has(o));
-  return shuffle(pool)
-    .map(translate)
-    .filter((o) => o !== translate(word))
-    .slice(0, count);
+  const options = new Set(shuffle(pool).map(translate));
+  options.delete(translate(word));
+  return [...options].slice(0, count);
 }
 
 function meaningExercise(word) {
@@ -73,6 +78,9 @@ function meaningExercise(word) {
   };
 }
 
+// Dos palabras con la misma traducción no pueden ir juntas en un ejercicio de parejas.
+const uniqueByTranslation = (words) => [...new Map(words.map((w) => [translate(w), w])).values()];
+
 const wordsOf = (text) =>
   tokenize(text)
     .filter((i) => i.word)
@@ -83,7 +91,7 @@ export function buildLessonExercises(song) {
   const longLines = shuffle(song.lines.filter((line) => wordsOf(line.es).length >= 4));
   const exercises = [];
   vocab.slice(0, 2).forEach((m) => exercises.push(meaningExercise(m)));
-  const pairWords = vocab.slice(2, 6);
+  const pairWords = uniqueByTranslation(vocab.slice(2, 6));
   if (pairWords.length >= 3) {
     exercises.push({
       kind: 'pairs',
@@ -128,9 +136,9 @@ export function buildLessonExercises(song) {
     const y = m.filter((S) => !STOP_WORDS.has(S.toLowerCase()) && S.length > 3);
     const x = y[Math.floor(Math.random() * y.length)] ?? m[m.length - 1];
     const g = missingLine.es.indexOf(x);
-    const v = shuffle(
-      SONGS.flatMap((S) => songVocabulary(S)).filter((S) => S !== x.toLowerCase()),
-    ).slice(0, 3);
+    const others = new Set(SONGS.flatMap((S) => songVocabulary(S)));
+    others.delete(x.toLowerCase());
+    const v = shuffle([...others]).slice(0, 3);
     exercises.push({
       kind: 'missing',
       before: missingLine.es.slice(0, g),
@@ -167,7 +175,7 @@ export function buildPracticeExercises(knownWords) {
   if (pool.length >= 8) {
     exercises.splice(2, 0, {
       kind: 'pairs',
-      pairs: pool.slice(5, 9).map((c) => ({
+      pairs: uniqueByTranslation(pool.slice(5, 9)).map((c) => ({
         es: c,
         en: translate(c),
       })),
