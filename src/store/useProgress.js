@@ -320,6 +320,9 @@ export const useProgress = create()(
 
 export const xpToday = (state) => state.xpByDay[dayKey()] ?? 0;
 
+// Modo revisión: VITE_REVIEW=1 al compilar abre todas las canciones para poder revisarlas.
+const REVIEW_MODE = import.meta.env.VITE_REVIEW === '1';
+
 export function isSongUnlocked(songId, state) {
   const index = SONGS_BY_LEVEL.findIndex((f) => f.id === songId);
   const song = SONGS_BY_LEVEL[index];
@@ -327,6 +330,7 @@ export function isSongUnlocked(songId, state) {
     return false;
   }
   if (
+    REVIEW_MODE ||
     state.progress[songId] ||
     levelIndex(song.level) < levelIndex(state.level) ||
     (SONGS_BY_LEVEL.findIndex((f) => f.level === song.level) === index &&
