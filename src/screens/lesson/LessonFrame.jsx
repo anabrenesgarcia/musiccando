@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { X as XIcon } from 'lucide-react';
+import { ArrowDown as ArrowDownIcon, X as XIcon } from 'lucide-react';
 import { Popup } from '../../components/Popup.jsx';
 import { useT } from '../../lib/i18n.js';
 
@@ -8,6 +8,21 @@ import { useT } from '../../lib/i18n.js';
 export function LessonFrame({ progress, onClose, footer, footerClass, scrollRef, children }) {
   const t = useT();
   const [confirmQuit, setConfirmQuit] = useState(false);
+  const ownRef = useRef(null);
+  const boxRef = scrollRef ?? ownRef;
+  const contentRef = useRef(null);
+  const [moreBelow, setMoreBelow] = useState(false);
+  // Avisa cuando queda contenido escondido debajo del botón.
+  const measure = () => {
+    const box = boxRef.current;
+    setMoreBelow(!!box && box.scrollHeight - box.scrollTop - box.clientHeight > 40);
+  };
+  useEffect(() => {
+    const observer = new ResizeObserver(measure);
+    observer.observe(boxRef.current);
+    observer.observe(contentRef.current);
+    return () => observer.disconnect();
+  }, []);
   return (
     <div className="absolute inset-0 z-50 flex flex-col bg-cream pt-[max(var(--safe-top,0px),env(safe-area-inset-top))]">
       <div className="flex items-center gap-3 px-4 pt-3 pr-6 pb-2">
@@ -29,11 +44,24 @@ export function LessonFrame({ progress, onClose, footer, footerClass, scrollRef,
         </div>
       </div>
       <div
-        ref={scrollRef}
+        ref={boxRef}
+        onScroll={measure}
         className="no-scrollbar flex min-h-0 flex-1 flex-col overflow-y-auto px-5 pt-3 pb-4"
       >
-        {children}
+        <div ref={contentRef} className="flex shrink-0 grow flex-col">
+          {children}
+        </div>
       </div>
+      {moreBelow && (
+        <div className="relative z-10 h-0">
+          <button
+            onClick={() => boxRef.current.scrollBy({ top: 260, behavior: 'smooth' })}
+            className="absolute bottom-3 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-sm font-semibold whitespace-nowrap text-white shadow-lg"
+          >
+            <ArrowDownIcon className="size-4" /> {t('lesson.more')}
+          </button>
+        </div>
+      )}
       {footer && (
         <div
           className={`relative shrink-0 px-5 pt-4 pb-[max(20px,env(safe-area-inset-bottom))] transition-colors ${footerClass ?? 'border-t-2 border-black/5 bg-cream'}`}

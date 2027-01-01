@@ -506,6 +506,10 @@ export const UI = {
     es: 'Demo: los demás estudiantes son simulados hasta que haya cuentas. Al compartir una canción se crea un enlace real que tus amigos pueden abrir.',
     en: 'Demo: other learners are simulated until accounts launch. Sharing a song creates a real link your friends can open.',
   },
+  'lesson.more': {
+    es: 'Hay más abajo',
+    en: 'More below',
+  },
   'lesson.exit': {
     es: 'Salir',
     en: 'Exit',
