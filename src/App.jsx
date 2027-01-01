@@ -22,12 +22,16 @@ import { useUI } from './store/useUI.js';
 
 export function App() {
   const onboarded = useProgress((s) => s.onboarded);
+  const tickHearts = useProgress((s) => s.tickHearts);
   const syncWeek = useProgress((s) => s.syncWeek);
   const { tab, overlay, toast, open, close } = useUI();
   const [retesting, setRetesting] = useState(false);
   useEffect(() => {
+    tickHearts();
     syncWeek();
-  }, [syncWeek]);
+    const timer = setInterval(tickHearts, 30000);
+    return () => clearInterval(timer);
+  }, [tickHearts, syncWeek]);
   useEffect(() => {
     if (!onboarded) {
       useUI.getState().go('home');

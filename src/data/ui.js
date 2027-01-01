@@ -510,6 +510,58 @@ export const UI = {
     es: 'Hay más abajo',
     en: 'More below',
   },
+  'complete.heart': {
+    es: 'Vida',
+    en: 'Heart',
+  },
+  'complete.gems': {
+    es: 'Gemas',
+    en: 'Gems',
+  },
+  'header.hearts': {
+    es: 'Vidas',
+    en: 'Hearts',
+  },
+  'lesson.noHearts': {
+    es: 'Te has quedado sin vidas',
+    en: 'You ran out of hearts',
+  },
+  'lesson.noHeartsInfo': {
+    es: 'Las vidas vuelven con el tiempo (1 cada 30 min), o recárgalas ahora.',
+    en: 'Hearts come back over time (1 every 30 min), or refill them now.',
+  },
+  'lesson.refill': {
+    es: 'Recargar por',
+    en: 'Refill for',
+  },
+  'lesson.quit': {
+    es: 'Dejar la lección',
+    en: 'Quit lesson',
+  },
+  'shop.full': {
+    es: 'Tienes todas las vidas.',
+    en: 'Your hearts are full.',
+  },
+  'shop.next': {
+    es: 'Próxima vida en {time}',
+    en: 'Next heart in {time}',
+  },
+  'shop.refilled': {
+    es: 'Vidas recargadas ❤️',
+    en: 'Hearts refilled ❤️',
+  },
+  'shop.refill': {
+    es: 'Recargar vidas',
+    en: 'Refill hearts',
+  },
+  'lesson.later': {
+    es: 'Todavía no',
+    en: 'Not yet',
+  },
+  'lesson.laterInfo': {
+    es: 'Este ejercicio volverá más adelante.',
+    en: 'This exercise will come back later.',
+  },
   'lesson.exit': {
     es: 'Salir',
     en: 'Exit',
@@ -883,8 +935,8 @@ export const UI = {
     en: 'Buy',
   },
   'shop.help': {
-    es: 'Gana gemas terminando canciones, abriendo cofres y con los quizzes de instrumentos.',
-    en: 'Earn gems by finishing songs, opening unit chests and instrument quizzes.',
+    es: 'Gana gemas terminando canciones, abriendo cofres y con los quizzes de instrumentos. Practicar palabras recupera 1 vida.',
+    en: 'Earn gems by finishing songs, opening unit chests and instrument quizzes. Practising words refills 1 heart.',
   },
   'song.share': {
     es: 'Compartir',

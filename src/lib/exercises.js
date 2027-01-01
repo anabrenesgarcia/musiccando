@@ -176,6 +176,20 @@ export function buildPracticeExercises(knownWords) {
   return exercises;
 }
 
+// Cada vez que sale un ejercicio hay dos intentos. Si se fallan los dos, vuelve más
+// adelante sin enseñar la respuesta, que solo se ve a partir de la tercera vez.
+const TRIES_PER_ROUND = 2;
+const ROUNDS_BEFORE_ANSWER = 3;
+
+export function verdictAfterMiss(ex, tries) {
+  if (tries + 1 < TRIES_PER_ROUND) {
+    return 'retry';
+  }
+  return (ex.round ?? 1) < ROUNDS_BEFORE_ANSWER ? 'later' : 'wrong';
+}
+
+export const repeatExercise = (ex) => ({ ...reshuffleExercise(ex), round: (ex.round ?? 1) + 1 });
+
 export function reshuffleExercise(ex) {
   switch (ex.kind) {
     case 'meaning':

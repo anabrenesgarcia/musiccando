@@ -4,7 +4,12 @@ import { Volume2 as Volume2Icon } from 'lucide-react';
 import { Lyrics } from '../../components/Lyrics.jsx';
 import { YouTubePlayer } from '../../components/YouTubePlayer.jsx';
 import { findCountry } from '../../data/countries.js';
-import { isCorrect, songVocabulary } from '../../lib/exercises.js';
+import {
+  isCorrect,
+  repeatExercise,
+  songVocabulary,
+  verdictAfterMiss,
+} from '../../lib/exercises.js';
 import { useT, useTr } from '../../lib/i18n.js';
 import { buildMethodSteps, METHOD_PHASES } from '../../lib/method.js';
 import { sfx } from '../../lib/sounds.js';
@@ -24,8 +29,10 @@ export function MethodLesson({ song, method }) {
   const tr = useTr();
   const close = useUI((s) => s.close);
   const completeLesson = useProgress((s) => s.completeLesson);
-  const steps = useMemo(() => buildMethodSteps(song, method, tr), [song, method]);
-  const total = steps.filter((s) => s.kind === 'exercise').length;
+  const loseHeart = useProgress((s) => s.loseHeart);
+  const [steps, setSteps] = useState(() => buildMethodSteps(song, method, tr));
+  const baseSteps = steps.filter((s) => !s.repeat);
+  const total = baseSteps.filter((s) => s.kind === 'exercise').length;
   const [index, setIndex] = useState(0);
   const [choices, setChoices] = useState({ imagine: [], predict: [], feel: [] });
   const [answer, setAnswer] = useState(null);
@@ -55,14 +62,30 @@ export function MethodLesson({ song, method }) {
     if (isCorrect(ex, answer, order)) {
       sfx.correct();
       setVerdict('right');
-      if (tries === 0) setCorrect((n) => n + 1);
+      if (tries === 0 && !step.repeat) setCorrect((n) => n + 1);
     } else {
       sfx.wrong();
-      setVerdict(tries === 0 ? 'retry' : 'wrong');
+      const miss = verdictAfterMiss(ex, tries);
+      setVerdict(miss);
+      if (miss !== 'retry') {
+        loseHeart();
+        repeatLater();
+      }
     }
   }
+  // El ejercicio vuelve al final de su fase hasta acertarlo.
+  function repeatLater() {
+    setSteps((list) => {
+      const end = list.findLastIndex((s) => s.phase === step.phase) + 1;
+      return [
+        ...list.slice(0, end),
+        { ...step, ex: repeatExercise(ex), repeat: true },
+        ...list.slice(end),
+      ];
+    });
+  }
   function retry() {
-    setTries(1);
+    setTries((n) => n + 1);
     setAnswer(null);
     setVerdict(null);
   }
@@ -127,7 +150,8 @@ export function MethodLesson({ song, method }) {
 
   return (
     <LessonFrame
-      progress={index / steps.length}
+      progress={steps.slice(0, index).filter((s) => !s.repeat).length / baseSteps.length}
+      needsHearts={step.kind === 'exercise' && verdict === null}
       onClose={close}
       footer={footer}
       footerClass={FOOTER_COLORS[verdict]}
@@ -228,6 +252,9 @@ export function MethodLesson({ song, method }) {
         )}
         {step.kind === 'exercise' && (
           <>
+            {step.repeat && (
+              <p className="mb-2 text-sm font-bold text-coral">{t('lesson.mistake')}</p>
+            )}
             {step.titleKey && <p className="mb-1 text-[15px] text-ink-soft">{t(step.titleKey)}</p>}
             <Exercise
               key={tries}

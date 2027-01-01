@@ -8,8 +8,9 @@ import {
   buildLessonExercises,
   buildPracticeExercises,
   isCorrect,
-  reshuffleExercise,
+  repeatExercise,
   songVocabulary,
+  verdictAfterMiss,
 } from '../../lib/exercises.js';
 import { useT } from '../../lib/i18n.js';
 import { sfx } from '../../lib/sounds.js';
@@ -78,22 +79,25 @@ export function Lesson({ songId }) {
         slots: alignBuildWords(ex, answer),
         reviewing: true,
       }));
-    } else if (tries === 0) {
-      // Primer fallo: pista y otro intento, sin enseñar la respuesta.
+      return;
+    }
+    const miss = verdictAfterMiss(ex, tries);
+    if (miss === 'retry') {
       setVerdict('retry');
     } else {
-      showAnswer();
+      failExercise(miss);
     }
   }
-  // Se enseña la respuesta y el ejercicio vuelve al final, una sola vez.
-  function showAnswer() {
-    setVerdict('wrong');
-    if (index < baseCount) {
-      setExercises((list) => [...list, reshuffleExercise(ex)]);
+  // No se sabe la respuesta: cuesta una vida y el ejercicio vuelve al final hasta acertarlo.
+  function failExercise(miss) {
+    setVerdict(miss);
+    if (song) {
+      state.loseHeart();
     }
+    setExercises((list) => [...list, repeatExercise(ex)]);
   }
   function retry() {
-    setTries(1);
+    setTries((n) => n + 1);
     setAnswer(null);
     setVerdict(null);
   }
@@ -171,7 +175,8 @@ export function Lesson({ songId }) {
         onNext={next}
         buildRetry={buildRetry}
         onFillGaps={() => setBuildRetry({ ...buildRetry, reviewing: false })}
-        onShowAnswer={showAnswer}
+        onShowAnswer={() => failExercise('wrong')}
+        practice={!song}
       />
     );
   }
@@ -193,6 +198,8 @@ export function Lesson({ songId }) {
         onClose={close}
         footer={footer}
         footerClass={FOOTER_COLORS[verdict]}
+        practice={!song}
+        needsHearts={phase === 'exercises' && verdict === null}
       >
         {phase === 'intro' && song && (
           <div className="animate-pop">

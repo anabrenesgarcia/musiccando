@@ -42,7 +42,7 @@ La app se puede usar en español o en inglés. La primera vez usa el idioma del 
 
 Una canción con ficha en `src/data/methods.js` usa la lección por fases (antes, escucha, cultura, gramática, pronunciación y después). Las demás usan la lección normal. Para pasar otra canción al método, basta con añadir su ficha con la misma estructura que `de-colores`.
 
-No hay vidas: tras el primer fallo se da una pista y otro intento; tras el segundo se enseña la respuesta. En «Escribe esto en español» los intentos no tienen límite: se marcan las palabras correctas, se completan los huecos y, tras tres fallos, se puede ver la respuesta.
+Hay cinco vidas. Cada vez que sale un ejercicio hay dos intentos, con una pista tras el primer fallo. Si se fallan los dos, se pierde una vida y el ejercicio vuelve más adelante hasta acertarlo; la respuesta solo se enseña a partir de la tercera vez (`verdictAfterMiss` en `src/lib/exercises.js`). En «Escribe esto en español» los intentos no quitan vidas: se marcan las palabras correctas, se completan los huecos y, tras cinco fallos, se puede ver la respuesta a cambio de una vida. Las estrellas dependen de los aciertos a la primera. La práctica de palabras no quita vidas y recupera una.
 
 Antes de cantar se puede elegir «Saltar», sin perder estrellas. En «¿Qué línea escuchas?» las opciones falsas de cada verso están en `similar` (`src/data/songs.js`).
 

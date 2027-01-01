@@ -3,6 +3,7 @@ import {
   Check as CheckIcon,
   Flame as FlameIcon,
   Gem as GemIcon,
+  Heart as HeartIcon,
   Share2 as Share2Icon,
   Zap as ZapIcon,
 } from 'lucide-react';
@@ -62,20 +63,36 @@ export function LessonComplete({ song, result, accuracy, karaoke, onClose, pract
           ))}
         </div>
       )}
-      <div className={`mt-6 grid w-full gap-3 ${practice ? 'grid-cols-2' : 'grid-cols-3'}`}>
+      <div className="mt-6 grid w-full grid-cols-3 gap-3">
         <ResultStat
           color="#F4B942"
           label="XP"
           value={`+${result.xp}`}
           icon={<ZapIcon className="size-5 fill-current" />}
         />
-        <ResultStat
-          color="#22c55e"
-          label={t('complete.accuracy')}
-          value={`${accuracy}%`}
-          icon={<CheckIcon className="size-5" />}
-        />
-        {!practice && (
+        {practice ? (
+          <ResultStat
+            color="#ff4b4b"
+            label={t('complete.heart')}
+            value="+1"
+            icon={<HeartIcon className="size-5 fill-current" />}
+          />
+        ) : (
+          <ResultStat
+            color="#22c55e"
+            label={t('complete.accuracy')}
+            value={`${accuracy}%`}
+            icon={<CheckIcon className="size-5" />}
+          />
+        )}
+        {practice ? (
+          <ResultStat
+            color="#38bdf8"
+            label={t('complete.gems')}
+            value="+0"
+            icon={<GemIcon className="size-5" />}
+          />
+        ) : (
           <ResultStat
             color="#E8553D"
             label={t('complete.singing')}

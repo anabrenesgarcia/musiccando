@@ -8,11 +8,17 @@ import { correctAnswerText, exerciseHint } from '../../lib/exercises.js';
 import { useT } from '../../lib/i18n.js';
 import { pickRandom } from '../../lib/text.js';
 
-// verdict: null (sin corregir), 'right', 'retry' (primer fallo: pista) o 'wrong' (segundo fallo).
-export const FOOTER_COLORS = { right: 'bg-green-100', retry: 'bg-sun/25', wrong: 'bg-red-100' };
+// verdict: null (sin corregir), 'right', 'retry' (pista y otro intento), 'later' (vuelve más
+// adelante, sin enseñar la respuesta) o 'wrong' (se enseña la respuesta).
+export const FOOTER_COLORS = {
+  right: 'bg-green-100',
+  retry: 'bg-sun/25',
+  later: 'bg-red-100',
+  wrong: 'bg-red-100',
+};
 
 // Intentos fallidos en los ejercicios de escribir antes de ofrecer la respuesta.
-const TRIES_BEFORE_ANSWER = 3;
+const TRIES_BEFORE_ANSWER = 5;
 
 export function ExerciseFooter({
   ex,
@@ -24,6 +30,7 @@ export function ExerciseFooter({
   buildRetry,
   onFillGaps,
   onShowAnswer,
+  practice = false,
 }) {
   const t = useT();
   const praise = useMemo(
@@ -86,11 +93,18 @@ export function ExerciseFooter({
         {verdict === 'retry' && (
           <RotateCcwIcon className="size-8 shrink-0 rounded-full bg-sun p-1.5 text-ink" />
         )}
-        {verdict === 'wrong' && <CircleXIcon className="size-8 shrink-0 fill-bad text-white" />}
+        {(verdict === 'wrong' || verdict === 'later') && (
+          <CircleXIcon className="size-8 shrink-0 fill-bad text-white" />
+        )}
         {verdict === 'retry' ? (
           <div>
             <p className="font-display text-xl font-bold">{t('lesson.almost')}</p>
             <p className="mt-0.5 text-[15px]">{exerciseHint(ex, t)}</p>
+          </div>
+        ) : verdict === 'later' ? (
+          <div>
+            <p className="font-display text-xl font-bold text-bad">{t('lesson.later')}</p>
+            <p className="mt-0.5 text-[15px] text-red-700">{t('lesson.laterInfo')}</p>
           </div>
         ) : (
           <div>
@@ -112,6 +126,9 @@ export function ExerciseFooter({
               </p>
             )}
           </div>
+        )}
+        {!practice && (verdict === 'wrong' || verdict === 'later') && (
+          <span className="ml-auto shrink-0 font-display text-lg font-bold text-bad">−1 ❤️</span>
         )}
       </div>
       {verdict === 'retry' ? (

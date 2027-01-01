@@ -8,7 +8,12 @@ import { SONGS_BY_LEVEL } from '../data/songs.js';
 import { dayKey, daysBetween, isoWeek } from '../lib/dates.js';
 import { rankAtWeekEnd } from '../lib/league.js';
 
+export const MAX_HEARTS = 5;
+
+export const HEART_REFILL_MS = 1800000;
+
 export const PRICES = {
+  refill: 50,
   freeze: 100,
 };
 
@@ -25,6 +30,8 @@ const INITIAL_STATE = {
   xp: 0,
   xpByDay: {},
   gems: 100,
+  hearts: MAX_HEARTS,
+  heartsAt: Date.now(),
   streak: 0,
   bestStreak: 0,
   lastActive: null,
@@ -103,6 +110,48 @@ export const useProgress = create()(
           reason,
           joinedAt: Date.now(),
         }),
+      tickHearts: () => {
+        const state = get();
+        if (state.hearts >= MAX_HEARTS) {
+          return set({
+            heartsAt: Date.now(),
+          });
+        }
+        const elapsed = Math.floor((Date.now() - state.heartsAt) / HEART_REFILL_MS);
+        if (elapsed > 0) {
+          const c = Math.min(MAX_HEARTS, state.hearts + elapsed);
+          set({
+            hearts: c,
+            heartsAt: c >= MAX_HEARTS ? Date.now() : state.heartsAt + elapsed * HEART_REFILL_MS,
+          });
+        }
+      },
+      loseHeart: () => {
+        const state = get();
+        if (state.hearts >= MAX_HEARTS) {
+          set({
+            hearts: state.hearts - 1,
+            heartsAt: Date.now(),
+          });
+        } else {
+          set({
+            hearts: Math.max(0, state.hearts - 1),
+          });
+        }
+      },
+      refillHearts: () => {
+        const state = get();
+        if (state.gems < PRICES.refill || state.hearts >= MAX_HEARTS) {
+          return false;
+        } else {
+          set({
+            gems: state.gems - PRICES.refill,
+            hearts: MAX_HEARTS,
+            heartsAt: Date.now(),
+          });
+          return true;
+        }
+      },
       buyFreeze: () => {
         const state = get();
         if (state.gems < PRICES.freeze || state.freezes >= 2) {
@@ -179,10 +228,10 @@ export const useProgress = create()(
           ...addXp(state, xp),
           ...patch,
           words: updatedWords,
+          hearts: Math.min(MAX_HEARTS, state.hearts + 1),
         });
       },
-      saveWriting: (songId, text) =>
-        set({ writings: { ...get().writings, [songId]: text } }),
+      saveWriting: (songId, text) => set({ writings: { ...get().writings, [songId]: text } }),
       seeWord: (word) => {
         const state = get();
         set({
@@ -259,6 +308,7 @@ export const useProgress = create()(
           ...INITIAL_STATE,
           friendCode: makeFriendCode(),
           joinedAt: Date.now(),
+          heartsAt: Date.now(),
         }),
     }),
     {

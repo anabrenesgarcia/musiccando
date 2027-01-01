@@ -1,12 +1,31 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDown as ArrowDownIcon, X as XIcon } from 'lucide-react';
+import {
+  ArrowDown as ArrowDownIcon,
+  Gem as GemIcon,
+  Heart as HeartIcon,
+  X as XIcon,
+} from 'lucide-react';
 import { Popup } from '../../components/Popup.jsx';
 import { useT } from '../../lib/i18n.js';
+import { PRICES, useProgress } from '../../store/useProgress.js';
 
 // Marco común de las lecciones: salir, barra de progreso, contenido y botones de abajo.
-export function LessonFrame({ progress, onClose, footer, footerClass, scrollRef, children }) {
+// needsHearts: el paso actual no se puede hacer sin vidas.
+export function LessonFrame({
+  progress,
+  onClose,
+  footer,
+  footerClass,
+  scrollRef,
+  practice = false,
+  needsHearts = false,
+  children,
+}) {
   const t = useT();
+  const hearts = useProgress((s) => s.hearts);
+  const gems = useProgress((s) => s.gems);
+  const refillHearts = useProgress((s) => s.refillHearts);
   const [confirmQuit, setConfirmQuit] = useState(false);
   const ownRef = useRef(null);
   const boxRef = scrollRef ?? ownRef;
@@ -42,6 +61,12 @@ export function LessonFrame({ progress, onClose, footer, footerClass, scrollRef,
             <div className="mx-2 mt-1 h-1 rounded-full bg-white/40" />
           </motion.div>
         </div>
+        <span
+          className="flex items-center gap-1 font-display text-lg font-bold text-[#ff4b4b]"
+          title={t('header.hearts')}
+        >
+          <HeartIcon className="size-6 fill-[#ff4b4b]" /> {practice ? '∞' : hearts}
+        </span>
       </div>
       <div
         ref={boxRef}
@@ -69,6 +94,22 @@ export function LessonFrame({ progress, onClose, footer, footerClass, scrollRef,
           {footer}
         </div>
       )}
+      <Popup open={needsHearts && !practice && hearts <= 0}>
+        <p className="text-6xl">💔</p>
+        <h3 className="mt-3 text-2xl font-bold">{t('lesson.noHearts')}</h3>
+        <p className="mt-2 text-ink-soft">{t('lesson.noHeartsInfo')}</p>
+        <button
+          className={gems >= PRICES.refill ? 'btn-brand mt-5' : 'btn-off mt-5'}
+          disabled={gems < PRICES.refill}
+          onClick={refillHearts}
+        >
+          {t('lesson.refill')} <GemIcon className="size-5 fill-sky-300 text-sky-200" />{' '}
+          {PRICES.refill}
+        </button>
+        <button className="btn-ghost mt-3" onClick={onClose}>
+          {t('lesson.quit')}
+        </button>
+      </Popup>
       <Popup open={confirmQuit}>
         <p className="text-6xl">🎶</p>
         <h3 className="mt-3 text-2xl font-bold">{t('lesson.wait')}</h3>
