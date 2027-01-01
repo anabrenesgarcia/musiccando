@@ -11,8 +11,10 @@ import { speak } from '../lib/speech.js';
 import { normalizeWord, tokenize } from '../lib/text.js';
 import { useProgress } from '../store/useProgress.js';
 import { useUI } from '../store/useUI.js';
+import { useT } from '../lib/i18n.js';
 
 export function WordSheet() {
+  const t = useT();
   const word = useUI((s) => s.word);
   const showWord = useUI((s) => s.showWord);
   const seeWord = useProgress((s) => s.seeWord);
@@ -47,13 +49,13 @@ export function WordSheet() {
             <h2 className="text-4xl font-semibold text-brand">{word}</h2>
             <button
               onClick={() => speak(word, ttsRate)}
-              aria-label="Escuchar"
+              aria-label={t('common.listen')}
               className="grid size-11 place-items-center rounded-full bg-blush text-brand"
             >
               <Volume2Icon className="size-5" />
             </button>
           </div>
-          <p className="mt-2 text-2xl font-medium">{entry?.[0] ?? 'No definition yet'}</p>
+          <p className="mt-2 text-2xl font-medium">{entry?.[0] ?? t('word.none')}</p>
           {entry?.[1] && (
             <p className="mt-2 inline-block rounded-xl bg-cream px-3 py-1.5 text-[15px] text-ink-soft">
               {entry[1]}
@@ -62,7 +64,7 @@ export function WordSheet() {
           {example && (
             <div className="mt-5 rounded-2xl border-2 border-black/5 p-4">
               <p className="text-xs font-bold tracking-wide text-ink-soft uppercase">
-                In «{example.song}»
+                {t('word.in', { song: example.song })}
               </p>
               <p className="mt-1 font-medium">{example.es}</p>
               <p className="text-[15px] text-ink-soft">{example.en}</p>
@@ -71,8 +73,7 @@ export function WordSheet() {
           <div className="mt-5 flex items-center justify-between text-sm text-ink-soft">
             <span className="inline-flex items-center gap-1.5">
               <BookmarkCheckIcon className="size-4 text-ok" />
-              {' Saved to your words · seen '}
-              {seenCount}×
+              {t('word.saved', { count: seenCount })}
             </span>
             <a
               href={`https://www.wordreference.com/es/en/translation.asp?spen=${encodeURIComponent(word)}`}

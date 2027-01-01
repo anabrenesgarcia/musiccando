@@ -15,10 +15,13 @@ import { lastSevenDays } from '../lib/dates.js';
 import { sfx } from '../lib/sounds.js';
 import { isSongUnlocked, nextSong, useProgress, xpToday } from '../store/useProgress.js';
 import { useUI } from '../store/useUI.js';
+import { useLocale, useT } from '../lib/i18n.js';
 
 const PATH_OFFSETS = [0, 52, 78, 52, 0, -52, -78, -52];
 
 export function Home() {
+  const t = useT();
+  const locale = useLocale();
   const state = useProgress();
   const open = useUI((s) => s.open);
   const notify = useUI((s) => s.notify);
@@ -50,13 +53,10 @@ export function Home() {
             <ProgressRing pct={goalProgress} />
             <div className="min-w-0 flex-1">
               <p className="font-display text-lg font-semibold">
-                {goalProgress >= 1 ? 'Daily goal reached! 🎉' : 'Daily goal'}
+                {t(goalProgress >= 1 ? 'home.goalDone' : 'home.goal')}
               </p>
               <p className="text-sm text-ink-soft">
-                {todayXp}
-                {' / '}
-                {state.dailyGoal}
-                {' XP today'}
+                {t('home.xpToday', { xp: todayXp, goal: state.dailyGoal })}
               </p>
               <div className="mt-2 flex gap-1.5">
                 {week.map((T) => {
@@ -72,7 +72,7 @@ export function Home() {
                         <FlameIcon className="size-3.5 fill-white" />
                       ) : (
                         new Date(T + 'T12:00')
-                          .toLocaleDateString('es-ES', {
+                          .toLocaleDateString(locale, {
                             weekday: 'narrow',
                           })
                           .toUpperCase()
@@ -90,13 +90,12 @@ export function Home() {
                   ? open({
                       type: 'practice',
                     })
-                  : notify('Learn a song first to unlock practice')
+                  : notify(t('home.practiceLocked'))
               }
               className="flex items-center justify-center gap-2 rounded-2xl bg-blush py-2.5 text-sm font-bold text-brand"
             >
               <DumbbellIcon className="size-4" />
-              {' Practice words ('}
-              {wordCount})
+              {t('home.practice', { count: wordCount })}
             </button>
             <button
               onClick={() =>
@@ -109,7 +108,7 @@ export function Home() {
               disabled={!next}
               className="flex items-center justify-center gap-2 rounded-2xl bg-brand py-2.5 text-sm font-bold text-white disabled:opacity-40"
             >
-              ▶ Next song
+              {t('home.next')}
             </button>
           </div>
         </div>
@@ -127,15 +126,15 @@ export function Home() {
                   }}
                 >
                   <div>
-                    <p className="font-display text-lg font-semibold">{M.title}</p>
-                    <p className="text-sm text-white/90">{M.subtitle}</p>
+                    <p className="font-display text-lg font-semibold">{t(`unit.${level}.title`)}</p>
+                    <p className="text-sm text-white/90">{t(`unit.${level}.subtitle`)}</p>
                   </div>
                   <button
                     onClick={() => setGuideLevel(level)}
                     className="flex items-center gap-1.5 rounded-xl border-2 border-white/40 px-3 py-2 text-sm font-bold"
                   >
                     <BookOpenIcon className="size-4" />
-                    {' Guide'}
+                    {t('home.guide')}
                   </button>
                 </div>
                 <div className="relative mt-10 flex flex-col items-center gap-10">
@@ -154,7 +153,7 @@ export function Home() {
                       >
                         {K && (
                           <span className="absolute -top-11 left-1/2 z-10 -translate-x-1/2 animate-bob rounded-xl border-2 border-black/10 bg-white px-3 py-1.5 font-display text-sm font-bold whitespace-nowrap text-brand shadow">
-                            EMPEZAR
+                            {t('home.start')}
                             <span className="absolute -bottom-[7px] left-1/2 size-3 -translate-x-1/2 rotate-45 border-r-2 border-b-2 border-black/10 bg-white" />
                           </span>
                         )}
@@ -164,10 +163,10 @@ export function Home() {
                             if (B) {
                               setSelectedSong(z);
                             } else {
-                              notify('🔒 Finish the previous song to unlock this one');
+                              notify(t('home.songLocked'));
                             }
                           }}
-                          aria-label={`${z.title}${B ? '' : ' (bloqueada)'}`}
+                          aria-label={B ? z.title : t('home.lockedLabel', { title: z.title })}
                           className={`relative grid size-[76px] place-items-center rounded-full text-4xl transition active:translate-y-1 ${G ? 'bg-sun shadow-[0_6px_0_#c48f1c]' : B ? 'shadow-[0_6px_0_rgb(0_0_0/0.25)]' : 'bg-[#e3e3e3] shadow-[0_6px_0_#c4c4c4] grayscale'} ${K ? 'ring-8 ring-black/5' : ''}`}
                           style={
                             B && !G
@@ -198,16 +197,16 @@ export function Home() {
                   <button
                     onClick={() => {
                       if (!A) {
-                        return notify('🎁 Finish every song in this unit to open the chest');
+                        return notify(t('home.chestLocked'));
                       }
                       const z = state.openChest(level);
-                      notify(z ? `🎁 +${z} gems!` : 'Already opened');
+                      notify(z ? t('home.chestGems', { count: z }) : t('home.chestOpened'));
                       if (z) {
                         sfx.fanfare();
                       }
                     }}
                     className={`grid size-[68px] place-items-center text-5xl transition ${A && !state.chests.includes(level) ? 'animate-bob' : A ? 'opacity-50' : 'grayscale opacity-50'}`}
-                    aria-label="Cofre de la unidad"
+                    aria-label={t('home.chest')}
                   >
                     {state.chests.includes(level) ? '📭' : '🎁'}
                   </button>
@@ -239,8 +238,8 @@ export function Home() {
             {state.progress[selectedSong.id] && (
               <p className="mt-2 font-semibold text-amber-600">
                 {'⭐'.repeat(state.progress[selectedSong.id].stars)}
-                {' Best accuracy '}
-                {state.progress[selectedSong.id].best}%
+                {' '}
+                {t('home.best', { best: state.progress[selectedSong.id].best })}
               </p>
             )}
             <div className="mt-5 grid gap-3">
@@ -254,7 +253,7 @@ export function Home() {
                   setSelectedSong(null);
                 }}
               >
-                {state.progress[selectedSong.id] ? 'Practise again +10 XP' : 'Start lesson +20 XP'}
+                {t(state.progress[selectedSong.id] ? 'home.again' : 'home.lesson')}
               </button>
               <button
                 className="btn-ghost"
@@ -266,7 +265,7 @@ export function Home() {
                   setSelectedSong(null);
                 }}
               >
-                Listen & read lyrics
+                {t('home.listenRead')}
               </button>
             </div>
           </div>
@@ -275,7 +274,7 @@ export function Home() {
       <BottomSheet
         open={!!guideLevel}
         onClose={() => setGuideLevel(null)}
-        title={guideLevel ? `Guide · ${UNITS[guideLevel].title}` : ''}
+        title={guideLevel ? `${t('home.guide')} · ${t(`unit.${guideLevel}.title`)}` : ''}
         tall
       >
         {guideLevel &&

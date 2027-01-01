@@ -30,6 +30,14 @@ npm run ios:open   # abre el proyecto en Xcode
 
 Después de cambiar el código, `npm run sync` copia la versión nueva al proyecto iOS.
 
+## Idioma de la interfaz
+
+La app se puede usar en español o en inglés. La primera vez usa el idioma del dispositivo; se cambia en la bienvenida o en Perfil › Ajustes.
+
+- Los textos de la interfaz están en `src/data/ui.js`; en los componentes se leen con `const t = useT()` (`src/lib/i18n.js`).
+- Para añadir un idioma: agregarlo en `src/store/useLanguage.js` y completar cada texto de `ui.js`.
+- El contenido de las lecciones (traducciones, gramática y cultura) sigue solo en inglés.
+
 ## Adaptaciones para iPhone
 
 La misma app funciona en la web y en iOS. Lo que cambia en el iPhone vive en `src/lib/native.js`:

@@ -3,24 +3,25 @@ import { Volume2 as Volume2Icon } from 'lucide-react';
 import { TappableText } from './TappableText.jsx';
 import { speak } from '../lib/speech.js';
 import { useProgress } from '../store/useProgress.js';
+import { useT } from '../lib/i18n.js';
 
 export function Lyrics({ lines }) {
+  const t = useT();
   const [showEnglish, setShowEnglish] = useState(true);
   const ttsRate = useProgress((s) => s.ttsRate);
   return (
     <div>
       <div className="mb-3 flex items-center justify-between">
-        <h2 className="text-[22px] font-semibold">Read the lyrics</h2>
+        <h2 className="text-[22px] font-semibold">{t('lyrics.title')}</h2>
         <button
           onClick={() => setShowEnglish(!showEnglish)}
           className="rounded-full bg-blush px-3 py-1.5 text-sm font-semibold text-brand"
         >
-          {showEnglish ? 'Hide' : 'Show'}
-          {' English'}
+          {t(showEnglish ? 'lyrics.hide' : 'lyrics.show')}
         </button>
       </div>
       <p className="mb-4 text-[15px] text-ink-soft">
-        Tap any word to see what it means. Tap 🔊 to hear a line.
+        {t('lyrics.help')}
       </p>
       <ol className="space-y-3">
         {lines.map((line, d) => (
@@ -30,7 +31,7 @@ export function Lyrics({ lines }) {
           >
             <button
               onClick={() => speak(line.es, ttsRate)}
-              aria-label="Escuchar línea"
+              aria-label={t('lyrics.listenLine')}
               className="grid size-9 shrink-0 place-items-center rounded-full bg-blush text-brand"
             >
               <Volume2Icon className="size-4" />

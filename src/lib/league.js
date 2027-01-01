@@ -31,10 +31,10 @@ export function communityFeed(songTitles, now = new Date()) {
   const seed = hashString(now.toDateString());
   return BOTS.slice(0, 6).map((o, c) => {
     const d = songTitles[(seed + c * 7) % songTitles.length];
-    const f = FEED_TEMPLATES[(seed + c) % FEED_TEMPLATES.length](d);
     return {
       who: o,
-      text: f,
+      textKey: FEED_TEMPLATES[(seed + c) % FEED_TEMPLATES.length],
+      song: d,
       minutesAgo: 5 + ((seed >> c) % 300),
       likes: (seed + c * 13) % 24,
     };

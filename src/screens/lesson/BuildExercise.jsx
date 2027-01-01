@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
+import { useT } from '../../lib/i18n.js';
 import { sfx } from '../../lib/sounds.js';
 
 // Tras un intento fallido, `retry.slots` dice qué palabras van bien. Mientras `retry.reviewing`
 // se ven en verde o rojo; después las verdes se quedan y las demás pasan a ser huecos (null).
 export function BuildExercise({ ex, setValue, locked, retry }) {
+  const t = useT();
   const [placed, setPlaced] = useState([]);
   const [activeGap, setActiveGap] = useState(null);
   const reviewing = retry?.reviewing ?? false;
@@ -58,7 +60,7 @@ export function BuildExercise({ ex, setValue, locked, retry }) {
               key={`gap-${i}`}
               disabled={locked}
               onClick={() => setActiveGap(i)}
-              aria-label="Empty gap"
+              aria-label={t('retry.gap')}
               className={`h-12 w-14 rounded-2xl border-2 border-dashed ${i === gapAt ? 'border-sky-400 bg-sky-50' : 'border-black/20'}`}
             />
           ) : (

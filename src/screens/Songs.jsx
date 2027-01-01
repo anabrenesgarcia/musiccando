@@ -10,47 +10,49 @@ import { LEVELS, levelIndex } from '../data/levels.js';
 import { SONGS } from '../data/songs.js';
 import { isSongUnlocked, useProgress } from '../store/useProgress.js';
 import { useUI } from '../store/useUI.js';
+import { useT } from '../lib/i18n.js';
 
 const playlistUrl = (songs) =>
   `https://www.youtube.com/watch_videos?video_ids=${songs.map((song) => song.youtubeId).join(',')}`;
 
 export function Songs() {
+  const t = useT();
   const state = useProgress();
   const open = useUI((s) => s.open);
   const [levelFilter, setLevelFilter] = useState('all');
   const songs = levelFilter === 'all' ? SONGS : SONGS.filter((song) => song.level === levelFilter);
   const playlists = [
     {
-      title: `Tu playlist ${state.level}`,
-      sub: 'Matched to your level',
+      title: t('playlist.level.title', { level: state.level }),
+      sub: t('playlist.level.sub'),
       emoji: '🎯',
       color: '#A8323A',
       list: SONGS.filter((song) => levelIndex(song.level) <= levelIndex(state.level)).slice(-6),
     },
     {
-      title: 'México lindo',
-      sub: 'Rancheras, sones y corridos',
+      title: t('playlist.mexico.title'),
+      sub: t('playlist.mexico.sub'),
       emoji: '🇲🇽',
       color: '#2E9E6A',
       list: SONGS.filter((song) => song.country === 'mexico'),
     },
     {
-      title: 'Para cantar en clase',
-      sub: 'Easy & catchy',
+      title: t('playlist.class.title'),
+      sub: t('playlist.class.sub'),
       emoji: '🎤',
       color: '#E8553D',
       list: SONGS.filter((song) => song.level === 'A1' || song.level === 'A2'),
     },
     {
-      title: 'Poesía y música',
-      sub: 'Martí, los llanos…',
+      title: t('playlist.poetry.title'),
+      sub: t('playlist.poetry.sub'),
       emoji: '📜',
       color: '#8E44AD',
       list: SONGS.filter((song) => song.level === 'B2' || song.id === 'la-llorona'),
     },
     {
-      title: 'Mis favoritas',
-      sub: "Songs you've completed",
+      title: t('playlist.favourites.title'),
+      sub: t('playlist.favourites.sub'),
       emoji: '⭐',
       color: '#B7950B',
       list: SONGS.filter((song) => state.progress[song.id]),
@@ -58,9 +60,9 @@ export function Songs() {
   ].filter((f) => f.list.length > 0);
   return (
     <>
-      <Header title="Canciones" subtitle={`${SONGS.length} songs · tap any word to learn it`} />
+      <Header title={t('tabs.songs')} subtitle={t('songs.subtitle', { count: SONGS.length })} />
       <div className="no-scrollbar min-h-0 flex-1 overflow-y-auto pb-8">
-        <h2 className="px-5 pt-5 text-xl font-semibold">Playlists for you</h2>
+        <h2 className="px-5 pt-5 text-xl font-semibold">{t('songs.playlists')}</h2>
         <div className="no-scrollbar flex gap-3 overflow-x-auto px-5 pt-3 pb-2">
           {playlists.map((playlist) => (
             <a
@@ -79,7 +81,9 @@ export function Songs() {
                   {playlist.title}
                 </span>
                 <span className="mt-0.5 block text-xs text-white/85">
-                  {playlist.list.length} {playlist.list.length === 1 ? 'song' : 'songs'}
+                  {t(playlist.list.length === 1 ? 'songs.one' : 'songs.many', {
+                    count: playlist.list.length,
+                  })}
                   {' · '}
                   {playlist.sub}
                 </span>
@@ -91,7 +95,7 @@ export function Songs() {
           ))}
         </div>
         <p className="flex items-center gap-1 px-5 text-xs text-ink-soft">
-          {'Playlists open on YouTube '}
+          {t('songs.openYouTube')}
           <ExternalLinkIcon className="size-3" />
         </p>
         <div className="no-scrollbar flex gap-2 overflow-x-auto px-5 pt-5">
@@ -101,8 +105,8 @@ export function Songs() {
               onClick={() => setLevelFilter(f)}
               className={`shrink-0 rounded-full px-4 py-2 text-sm font-bold ${levelFilter === f ? 'bg-brand text-white' : 'bg-white text-ink shadow-[0_2px_0_rgb(0_0_0/0.06)]'}`}
             >
-              {f === 'all' ? 'All levels' : f}
-              {f === state.level && ' · you'}
+              {f === 'all' ? t('songs.allLevels') : f}
+              {f === state.level && ` · ${t('songs.you')}`}
             </button>
           ))}
         </div>
@@ -153,7 +157,7 @@ export function Songs() {
                         ))}
                       </span>
                     ) : m ? (
-                      <span className="text-xs font-bold text-ok">NEW</span>
+                      <span className="text-xs font-bold text-ok">{t('songs.new')}</span>
                     ) : (
                       <LockIcon className="size-4 text-black/30" />
                     )}

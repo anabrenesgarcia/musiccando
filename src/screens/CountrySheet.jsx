@@ -5,8 +5,10 @@ import { SONGS } from '../data/songs.js';
 import { speak } from '../lib/speech.js';
 import { unlockedInstruments, useProgress } from '../store/useProgress.js';
 import { useUI } from '../store/useUI.js';
+import { useT } from '../lib/i18n.js';
 
 export function CountrySheet({ id, onClose }) {
+  const t = useT();
   const country = findCountry(id);
   const open = useUI((s) => s.open);
   const xp = useProgress((s) => s.xp);
@@ -25,7 +27,7 @@ export function CountrySheet({ id, onClose }) {
         <span className="text-2xl">🗣️</span>
         <span>
           <span className="block text-xs font-bold tracking-wide text-amber-700 uppercase">
-            Local word · tap to hear
+            {t('country.word')}
           </span>
           <span className="font-display text-xl font-semibold">{country.word.es}</span>{' '}
           <span className="text-ink-soft">
@@ -34,7 +36,7 @@ export function CountrySheet({ id, onClose }) {
           </span>
         </span>
       </button>
-      <h3 className="mt-6 mb-2 text-lg font-semibold">Music styles</h3>
+      <h3 className="mt-6 mb-2 text-lg font-semibold">{t('country.styles')}</h3>
       <div className="space-y-2.5">
         {country.genres.map((genre) => (
           <a
@@ -45,13 +47,13 @@ export function CountrySheet({ id, onClose }) {
             className="block rounded-2xl border-2 border-black/5 p-4"
           >
             <span className="flex items-center justify-between font-display text-lg font-semibold">
-              {genre.name} <span className="text-sm text-brand">▶ Listen</span>
+              {genre.name} <span className="text-sm text-brand">{t('country.listen')}</span>
             </span>
             <span className="text-[15px] text-ink-soft">{genre.desc}</span>
           </a>
         ))}
       </div>
-      <h3 className="mt-6 mb-2 text-lg font-semibold">Instruments</h3>
+      <h3 className="mt-6 mb-2 text-lg font-semibold">{t('country.instruments')}</h3>
       <div className="flex flex-wrap gap-2">
         {country.instruments.map((instrument) => {
           const y = findInstrument(instrument);
@@ -77,7 +79,7 @@ export function CountrySheet({ id, onClose }) {
       </div>
       {songs.length > 0 && (
         <>
-          <h3 className="mt-6 mb-2 text-lg font-semibold">Songs in the course</h3>
+          <h3 className="mt-6 mb-2 text-lg font-semibold">{t('country.songs')}</h3>
           <div className="space-y-2">
             {songs.map((song) => (
               <button

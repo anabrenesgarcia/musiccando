@@ -120,7 +120,7 @@ export function buildLessonExercises(song) {
   exercises.push({
     kind: 'question',
     q: song.questions[0],
-    label: 'About the song',
+    labelKey: 'exercise.about',
   });
   const missingLine = longLines[2] ?? longLines[0];
   if (missingLine) {
@@ -152,7 +152,7 @@ export function buildLessonExercises(song) {
     exercises.push({
       kind: 'question',
       q: song.questions[1],
-      label: 'About the song',
+      labelKey: 'exercise.about',
     });
   }
   return exercises;
@@ -268,12 +268,3 @@ export function correctAnswerText(ex) {
       return '';
   }
 }
-
-export const EXERCISE_PROMPTS = {
-  meaning: 'What does this word mean?',
-  pairs: 'Tap the matching pairs',
-  build: 'Write this in Spanish',
-  listen: 'Which line do you hear?',
-  missing: 'Which word is missing?',
-  question: '',
-};

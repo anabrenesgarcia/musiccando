@@ -7,8 +7,10 @@ import { findSong } from '../data/songs.js';
 import { shareSong } from '../lib/share.js';
 import { isSongUnlocked, useProgress } from '../store/useProgress.js';
 import { useUI } from '../store/useUI.js';
+import { useT } from '../lib/i18n.js';
 
 export function SongDetail({ songId }) {
+  const t = useT();
   const song = findSong(songId);
   const state = useProgress();
   const { close, open, notify } = useUI();
@@ -32,14 +34,14 @@ export function SongDetail({ songId }) {
         <div className="relative flex items-center justify-between">
           <button
             onClick={close}
-            aria-label="Atrás"
+            aria-label={t('common.back')}
             className="grid size-10 place-items-center rounded-full bg-white/20"
           >
             <ArrowLeftIcon className="size-6" />
           </button>
           <button
             onClick={async () => notify(await shareSong(song, state.progress[song.id]?.stars))}
-            aria-label="Compartir"
+            aria-label={t('song.share')}
             className="grid size-10 place-items-center rounded-full bg-white/20"
           >
             <Share2Icon className="size-5" />
@@ -73,7 +75,7 @@ export function SongDetail({ songId }) {
               onClick={() => setTab(g)}
               className={`rounded-xl py-2 text-sm font-bold capitalize ${tab === g ? 'bg-white text-brand shadow' : 'text-ink-soft'}`}
             >
-              {g === 'lyrics' ? 'Letra' : g === 'grammar' ? 'Gramática' : 'Cultura'}
+              {t(`song.${g}`)}
             </button>
           ))}
         </div>
@@ -111,9 +113,7 @@ export function SongDetail({ songId }) {
                   className="chip flex w-full items-center gap-3"
                 >
                   <span className="text-3xl">{country.flag}</span>
-                  {' Explore the music of '}
-                  {country.name}
-                  {' →'}
+                  {t('song.explore', { country: country.name })}
                 </button>
               )}
             </div>
@@ -131,12 +131,12 @@ export function SongDetail({ songId }) {
               })
             }
           >
-            {state.progress[song.id] ? 'Practise this song' : 'Start lesson'}
+            {t(state.progress[song.id] ? 'song.practise' : 'song.start')}
           </button>
         ) : (
           <button className="btn-off" disabled>
             <LockIcon className="size-5" />
-            {' Unlock it on your path'}
+            {t('song.locked')}
           </button>
         )}
       </div>

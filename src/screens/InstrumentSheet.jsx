@@ -6,9 +6,13 @@ import { sfx } from '../lib/sounds.js';
 import { speak } from '../lib/speech.js';
 import { shuffle } from '../lib/text.js';
 import { unlockedInstruments, useProgress } from '../store/useProgress.js';
+import { useLanguage } from '../store/useLanguage.js';
 import { useUI } from '../store/useUI.js';
+import { useT } from '../lib/i18n.js';
 
 export function InstrumentSheet({ id, onClose }) {
+  const t = useT();
+  const language = useLanguage((s) => s.language);
   const instrument = findInstrument(id);
   const state = useProgress();
   const notify = useUI((s) => s.notify);
@@ -39,8 +43,7 @@ export function InstrumentSheet({ id, onClose }) {
         <div>
           <p className="text-sm font-bold text-coral uppercase">
             {instrument.family}
-            {' · '}
-            {FAMILY_IN_ENGLISH[instrument.family]}
+            {language === 'en' && ` · ${FAMILY_IN_ENGLISH[instrument.family]}`}
           </p>
           <p className="mt-1 text-[15px] text-ink-soft">
             {instrument.countries
@@ -52,7 +55,7 @@ export function InstrumentSheet({ id, onClose }) {
       {isUnlocked ? (
         <>
           <p className="mt-5 text-[16px] leading-relaxed">{instrument.desc}</p>
-          <h3 className="mt-5 mb-2 font-semibold">Words to learn</h3>
+          <h3 className="mt-5 mb-2 font-semibold">{t('instrument.words')}</h3>
           <div className="grid gap-2">
             {instrument.words.map((word) => (
               <button
@@ -74,11 +77,11 @@ export function InstrumentSheet({ id, onClose }) {
             rel="noreferrer"
             className="btn-ghost mt-4"
           >
-            ▶ Hear it on YouTube
+            {t('instrument.youtube')}
           </a>
           <div className="mt-5 rounded-2xl bg-cream p-4">
             <p className="font-semibold">
-              {'Quiz: which country does it come from? '}
+              {t('instrument.quiz')}{' '}
               {quizPassed && '✅'}
             </p>
             <div className="mt-3 grid gap-2">
@@ -94,7 +97,7 @@ export function InstrumentSheet({ id, onClose }) {
                       if (v) {
                         sfx.correct();
                         state.passInstrumentQuiz(instrument.id);
-                        notify('+5 XP · +5 gems 💎');
+                        notify(t('instrument.reward'));
                       } else {
                         sfx.wrong();
                       }
@@ -112,9 +115,7 @@ export function InstrumentSheet({ id, onClose }) {
         <div className="mt-5 rounded-2xl bg-black/5 p-5 text-center">
           <p className="text-3xl">🔒</p>
           <p className="mt-2 font-semibold">
-            {'Earn '}
-            {instrument.unlockXp - state.xp}
-            {' more XP to unlock'}
+            {t('instrument.unlock', { xp: instrument.unlockXp - state.xp })}
           </p>
           <div className="mt-3 h-3 overflow-hidden rounded-full bg-black/10">
             <div

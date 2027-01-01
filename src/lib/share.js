@@ -1,10 +1,14 @@
 // Compartir una canción (menú nativo o copiar enlace).
 
 import { useProgress } from '../store/useProgress.js';
+import { t } from './i18n.js';
 
 export async function shareSong(song, stars = 0) {
   const url = `${location.origin}/?song=${song.id}`;
-  const text = `🎶 I just learned «${song.title}» in Spanish on Musiccando${stars ? ` with ${'⭐'.repeat(stars)}` : ''}! Learn it too:`;
+  const text = t('share.text', {
+    song: song.title,
+    stars: stars ? t('share.stars', { stars: '⭐'.repeat(stars) }) : '',
+  });
   useProgress.getState().share({
     songId: song.id,
     text,
@@ -17,12 +21,12 @@ export async function shareSong(song, stars = 0) {
         text,
         url,
       });
-      return 'Shared! 🎉';
+      return t('share.done');
     } else {
       await navigator.clipboard.writeText(`${text} ${url}`);
-      return 'Link copied — paste it anywhere 📋';
+      return t('share.copied');
     }
   } catch {
-    return 'Added to your shared songs';
+    return t('share.added');
   }
 }

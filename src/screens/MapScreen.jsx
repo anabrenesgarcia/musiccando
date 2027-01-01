@@ -6,6 +6,7 @@ import { INSTRUMENTS } from '../data/instruments.js';
 import { sfx } from '../lib/sounds.js';
 import { unlockedInstruments, useProgress } from '../store/useProgress.js';
 import { useUI } from '../store/useUI.js';
+import { useT } from '../lib/i18n.js';
 
 const LAND_SHAPES = [
   [26, 14, 24, 11],
@@ -46,6 +47,7 @@ for (let a = 2; a < 128; a += 2.2) {
 }
 
 export function MapScreen() {
+  const t = useT();
   const [view, setView] = useState('map');
   const open = useUI((s) => s.open);
   const xp = useProgress((s) => s.xp);
@@ -53,7 +55,13 @@ export function MapScreen() {
   const instrumentQuiz = useProgress((s) => s.instrumentQuiz);
   return (
     <>
-      <Header title="Mapa musical" subtitle="12 countries · 25 instruments" />
+      <Header
+        title={t('map.title')}
+        subtitle={t('map.subtitle', {
+          countries: COUNTRIES.length,
+          instruments: INSTRUMENTS.length,
+        })}
+      />
       <div className="mx-4 -mt-3 grid grid-cols-2 rounded-2xl bg-white p-1 shadow-[0_6px_20px_-8px_rgb(0_0_0/0.2)]">
         {['map', 'instruments'].map((f) => (
           <button
@@ -61,7 +69,9 @@ export function MapScreen() {
             onClick={() => setView(f)}
             className={`rounded-xl py-2.5 text-sm font-bold ${view === f ? 'bg-brand text-white' : 'text-ink-soft'}`}
           >
-            {f === 'map' ? '🗺️ Mapa' : `🎸 Instrumentos ${unlocked.length}/${INSTRUMENTS.length}`}
+            {f === 'map'
+              ? t('map.map')
+              : t('map.instruments', { count: `${unlocked.length}/${INSTRUMENTS.length}` })}
           </button>
         ))}
       </div>
@@ -73,7 +83,7 @@ export function MapScreen() {
                 viewBox="0 0 100 130"
                 className="w-full"
                 role="img"
-                aria-label="Mapa de España y Latinoamérica"
+                aria-label={t('map.aria')}
               >
                 {LAND_DOTS.map(([f, m], y) => (
                   <circle key={y} cx={f} cy={m} r="0.75" fill="#A8323A" opacity="0.18" />
@@ -103,7 +113,7 @@ export function MapScreen() {
                   fontWeight="700"
                   fontFamily="Fredoka"
                 >
-                  EUROPA
+                  {t('map.europe')}
                 </text>
                 <path
                   d="M70 16 Q60 22 58 34"
@@ -154,7 +164,7 @@ export function MapScreen() {
               </svg>
             </div>
             <p className="px-5 pt-3 text-center text-sm text-ink-soft">
-              Tap a flag to discover its music, instruments and a local word.
+              {t('map.help')}
             </p>
             <ul className="mt-4 grid grid-cols-2 gap-2.5 px-4">
               {COUNTRIES.map((country) => (

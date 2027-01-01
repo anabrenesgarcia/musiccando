@@ -3,8 +3,10 @@ import { Gem as GemIcon, Heart as HeartIcon, Snowflake as SnowflakeIcon } from '
 import { BottomSheet } from '../components/BottomSheet.jsx';
 import { HEART_REFILL_MS, MAX_HEARTS, PRICES, useProgress } from '../store/useProgress.js';
 import { useUI } from '../store/useUI.js';
+import { useT } from '../lib/i18n.js';
 
 export function Shop({ onClose }) {
+  const t = useT();
   const state = useProgress();
   const notify = useUI((s) => s.notify);
   const [, setTick] = useState(0);
@@ -16,10 +18,9 @@ export function Shop({ onClose }) {
   const minutes = Math.max(0, Math.floor(msLeft / 60000));
   const seconds = Math.max(0, Math.floor((msLeft % 60000) / 1000));
   return (
-    <BottomSheet open onClose={onClose} title="Tienda">
+    <BottomSheet open onClose={onClose} title={t('shop.title')}>
       <p className="flex items-center gap-2 font-display text-2xl font-bold text-sky-600">
-        <GemIcon className="size-7 fill-sky-300" /> {state.gems}
-        {' gems'}
+        <GemIcon className="size-7 fill-sky-300" /> {t('shop.gems', { count: state.gems })}
       </p>
       <div className="mt-4 rounded-3xl border-2 border-black/5 p-4">
         <div className="flex items-center gap-1">
@@ -37,8 +38,8 @@ export function Shop({ onClose }) {
         </div>
         <p className="mt-2 text-sm text-ink-soft">
           {state.hearts >= MAX_HEARTS
-            ? 'Your hearts are full.'
-            : `Next heart in ${minutes}:${String(seconds).padStart(2, '0')}`}
+            ? t('shop.full')
+            : t('shop.next', { time: `${minutes}:${String(seconds).padStart(2, '0')}` })}
         </p>
         <button
           className={
@@ -47,33 +48,31 @@ export function Shop({ onClose }) {
               : 'btn-off mt-3'
           }
           disabled={state.hearts >= MAX_HEARTS || state.gems < PRICES.refill}
-          onClick={() => state.refillHearts() && notify('Hearts refilled ❤️')}
+          onClick={() => state.refillHearts() && notify(t('shop.refilled'))}
         >
-          {'Refill hearts · '}
+          {t('shop.refill')}{' · '}
           <GemIcon className="size-4" /> {PRICES.refill}
         </button>
       </div>
       <div className="mt-3 rounded-3xl border-2 border-black/5 p-4">
         <p className="flex items-center gap-2 font-display text-lg font-semibold">
           <SnowflakeIcon className="size-6 text-sky-500" />
-          {' Streak freeze ('}
-          {state.freezes}/2)
+          {t('shop.freeze', { count: state.freezes })}
         </p>
-        <p className="mt-1 text-sm text-ink-soft">Protects your streak if you miss a day.</p>
+        <p className="mt-1 text-sm text-ink-soft">{t('shop.freezeInfo')}</p>
         <button
           className={
             state.freezes < 2 && state.gems >= PRICES.freeze ? 'btn-brand mt-3' : 'btn-off mt-3'
           }
           disabled={state.freezes >= 2 || state.gems < PRICES.freeze}
-          onClick={() => state.buyFreeze() && notify('Streak freeze equipped ❄️')}
+          onClick={() => state.buyFreeze() && notify(t('shop.freezeOn'))}
         >
-          {'Buy · '}
+          {t('shop.buy')}{' · '}
           <GemIcon className="size-4" /> {PRICES.freeze}
         </button>
       </div>
       <p className="mt-4 text-center text-sm text-ink-soft">
-        Earn gems by finishing songs, opening unit chests and instrument quizzes. Practising words
-        refills 1 heart.
+        {t('shop.help')}
       </p>
     </BottomSheet>
   );
