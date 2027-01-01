@@ -43,6 +43,10 @@ const STOP_WORDS = new Set([
   'aserrán',
   'martín',
   'juan',
+  'mambrú',
+  'ana',
+  'clara',
+  'arrorró',
 ]);
 
 export function songVocabulary(song) {

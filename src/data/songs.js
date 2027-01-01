@@ -1184,6 +1184,500 @@ export const SONGS = [
     ],
   },
   {
+    id: 'mambru',
+    title: 'Mambrú se fue a la guerra',
+    performer: 'VideoKidsTV',
+    origin: 'Traditional (Spain), from an 18th-century French song',
+    country: 'espana',
+    genre: 'Canción infantil',
+    level: 'A2',
+    youtubeId: 'xrQe3Ls-ZTU',
+    emoji: '🎖️',
+    color: '#5B7DB1',
+    intro:
+      "A soldier goes to war and nobody knows when he will come back. You'll learn to talk about the past and the future in the same story.",
+    culture:
+      "Mambrú is the Spanish way of saying Marlborough, the English duke who fought the French in the early 1700s. The French made up a mocking song about him, and it became a children's song in Spain. Easter (la Pascua) and Trinity Sunday (la Trinidad), eight weeks later, were used to mark time.",
+    lines: [
+      {
+        es: 'Mambrú se fue a la guerra,',
+        en: 'Mambrú went off to war,',
+        similar: ['Mambrú se fue a la batalla,', 'Mambrú se marchó a la guerra,'],
+      },
+      {
+        es: 'no sé cuándo vendrá.',
+        en: "I don't know when he will come.",
+        similar: ['no sé cuándo volverá.', 'no sé cómo vendrá.'],
+      },
+      {
+        es: 'Si vendrá por la Pascua,',
+        en: 'Whether he will come at Easter,',
+        similar: ['Si vendrá por la tarde,', 'Si volverá por la Pascua,'],
+      },
+      {
+        es: '¡qué dolor, qué dolor, qué gracia!',
+        en: 'what sorrow, what sorrow, how funny!',
+        similar: ['¡qué dolor, qué dolor, qué pena!', '¡qué horror, qué horror, qué gracia!'],
+      },
+      {
+        es: 'o por la Trinidad.',
+        en: 'or at Trinity.',
+        similar: ['o por la Navidad.', 'y por la Trinidad.'],
+      },
+      {
+        es: 'La Trinidad se pasa,',
+        en: 'Trinity goes by,',
+        similar: ['La Trinidad se acaba,', 'La Navidad se pasa,'],
+      },
+      {
+        es: '¡qué dolor, qué dolor, qué guasa!',
+        en: 'what sorrow, what sorrow, what a joke!',
+        similar: ['¡qué dolor, qué dolor, qué rabia!', '¡qué horror, qué horror, qué guasa!'],
+      },
+      {
+        es: 'Mambrú no viene ya.',
+        en: 'Mambrú is not coming any more.',
+        similar: ['Mambrú no vuelve ya.', 'Mambrú no viene hoy.'],
+      },
+      {
+        es: 'Por allí viene un paje,',
+        en: 'Over there comes a page,',
+        similar: ['Por aquí viene un paje,', 'Por allí viene un traje,'],
+      },
+      {
+        es: '¡qué dolor, qué dolor, qué traje!',
+        en: 'what sorrow, what sorrow, what an outfit!',
+        similar: ['¡qué dolor, qué dolor, qué viaje!', '¡qué horror, qué horror, qué traje!'],
+      },
+      {
+        es: '¿qué noticias traerá?',
+        en: 'what news will he bring?',
+        similar: ['¿qué novedades traerá?', '¿qué noticias tendrá?'],
+      },
+    ],
+    grammar: {
+      title: 'Irregular future: vendrá, tendrá',
+      explain:
+        'For the future, add -é, -ás, -á, -emos, -éis, -án to the whole verb: traer → traerá. Some verbs change first: venir → vendrá, tener → tendrá, hacer → hará.',
+      examples: [
+        {
+          es: 'Mañana vendrá mi hermana.',
+          en: 'My sister will come tomorrow.',
+        },
+        {
+          es: '¿Cuándo tendrás vacaciones?',
+          en: 'When will you have holidays?',
+        },
+      ],
+      check: {
+        q: "How do you say 'I don't know when he will come'?",
+        options: ['No sé cuándo vendrá', 'No sé cuándo venirá', 'No sé cuándo vino'],
+        answer: 0,
+        explain: 'Venir is irregular in the future: vendrá.',
+      },
+    },
+    questions: [
+      {
+        q: 'Where did Mambrú go?',
+        options: ['To war', 'To school', 'To a party'],
+        answer: 0,
+        explain: "'Se fue a la guerra': se fue = he left, he went off.",
+      },
+      {
+        q: 'What might the page bring?',
+        options: ['News', 'Bread', 'A horse'],
+        answer: 0,
+        explain: "'¿Qué noticias traerá?' = what news will he bring?",
+      },
+    ],
+  },
+  {
+    id: 'el-amor-amor',
+    title: 'Este es el amor, amor',
+    performer: 'Juan Piña',
+    origin: 'Traditional (Colombia, Valledupar)',
+    country: 'colombia',
+    genre: 'Paseo vallenato',
+    level: 'A2',
+    youtubeId: 'j4YWYqKgFLA',
+    emoji: '🪗',
+    color: '#E67E22',
+    intro:
+      'A vallenato to sing at a party with friends. Short lines, lots of joy, and the pronoun ME again and again.',
+    culture:
+      "Vallenato comes from Colombia's Caribbean coast and is played with accordion, caja (a small drum) and guacharaca (a scraper). Nobody knows who wrote these verses. In Valledupar, where the biggest vallenato festival is held, everyone knows them. A 'parranda' is a party with friends, live music and stories.",
+    lines: [
+      {
+        es: 'Este es el amor, amor,',
+        en: 'This is love, love,',
+        similar: ['Este es el dolor, dolor,', 'Ese es el amor, amor,'],
+      },
+      {
+        es: 'el amor que me divierte,',
+        en: 'the love that amuses me,',
+        similar: ['el amor que me entretiene,', 'el calor que me divierte,'],
+      },
+      {
+        es: 'cuando estoy en la parranda',
+        en: 'when I am at the party',
+        similar: ['cuando estoy en la fiesta', 'cuando voy a la parranda'],
+      },
+      {
+        es: 'no me acuerdo de la muerte.',
+        en: "I don't remember death.",
+        similar: ['no me olvido de la muerte.', 'no me acuerdo de la suerte.'],
+      },
+      {
+        es: 'Virgen de la Concepción,',
+        en: 'Virgin of the Conception,',
+        similar: ['Virgen de la Asunción,', 'Virgen de la Candelaria,'],
+      },
+      {
+        es: 'mándame un aguacerazo',
+        en: 'send me a huge downpour',
+        similar: ['mándame un aguacero', 'regálame un aguacerazo'],
+      },
+      {
+        es: 'y que cada petacazo',
+        en: 'and let every big splash',
+        similar: ['y que cada goterazo', 'y que todo petacazo'],
+      },
+      {
+        es: 'sea una botella de ron.',
+        en: 'be a bottle of rum.',
+        similar: ['sea una botella de vino.', 'sea una copa de ron.'],
+      },
+      {
+        es: 'El amor bendito sea,',
+        en: 'Blessed be love,',
+        similar: ['El amor maldito sea,', 'El señor bendito sea,'],
+      },
+      {
+        es: 'tú misma tienes la culpa',
+        en: 'you yourself are to blame',
+        similar: ['tú sola tienes la culpa', 'tú nunca tienes la culpa'],
+      },
+      {
+        es: 'que en parranda yo me vea.',
+        en: 'that I find myself partying.',
+        similar: ['que en parranda yo me quede.', 'que en problemas yo me vea.'],
+      },
+    ],
+    grammar: {
+      title: 'Me divierte, me acuerdo: the pronoun ME',
+      explain:
+        'ME can be the person who receives the action: el amor me divierte (love amuses me). With reflexive verbs it goes with YO: yo me acuerdo (I remember). It always goes before the conjugated verb.',
+      examples: [
+        {
+          es: 'Esta canción me divierte.',
+          en: 'This song amuses me.',
+        },
+        {
+          es: 'No me acuerdo de su nombre.',
+          en: "I don't remember his name.",
+        },
+      ],
+      check: {
+        q: "How do you say 'I don't remember'?",
+        options: ['No me acuerdo', 'Me no acuerdo', 'No acuerdo me'],
+        answer: 0,
+        explain: 'NO + pronoun + verb: no me acuerdo.',
+      },
+    },
+    questions: [
+      {
+        q: 'What does the singer forget at the party?',
+        options: ['Death', 'His name', 'The song'],
+        answer: 0,
+        explain: "'No me acuerdo de la muerte': acordarse de = to remember.",
+      },
+      {
+        q: "What is a 'parranda'?",
+        options: ['A party with music', 'A sad song', 'A storm'],
+        answer: 0,
+        explain: "'Estar de parranda' = to be out partying.",
+      },
+    ],
+  },
+  {
+    id: 'senora-santa-ana',
+    title: 'Señora Santa Ana',
+    performer: 'Liliana de Faria',
+    origin: 'Traditional (Spain / Latin America)',
+    country: 'mexico',
+    genre: 'Nana',
+    level: 'A2',
+    youtubeId: 'VG13zb2wMtA',
+    emoji: '🍎',
+    color: '#C0392B',
+    intro:
+      "A child is crying because of a lost apple, and a new one is not good enough. You'll learn to ask why and to give the reason.",
+    culture:
+      "In the Christian tradition, Saint Anne is the grandmother of Jesus, so people ask her for help with children. The song says 'para vos' instead of 'para ti': 'vos' is an old form that is still used every day in Argentina, Uruguay and Central America.",
+    lines: [
+      {
+        es: 'Señora Santa Ana, ¿por qué llora el niño?',
+        en: 'Lady Saint Anne, why is the child crying?',
+        similar: [
+          'Señora Santa Ana, ¿por qué grita el niño?',
+          'Señora Santa Ana, ¿por quién llora el niño?',
+        ],
+      },
+      {
+        es: 'Por una manzana que se le ha perdido.',
+        en: 'Because of an apple that he has lost.',
+        similar: ['Por una manzana que se le ha caído.', 'Por una naranja que se le ha perdido.'],
+      },
+      {
+        es: 'Yo le daré una, yo le daré dos,',
+        en: 'I will give him one, I will give him two,',
+        similar: ['Yo le traeré una, yo le traeré dos,', 'Yo le daré una, yo le daré doce,'],
+      },
+      {
+        es: 'una para el niño y otra para vos.',
+        en: 'one for the child and another for you.',
+        similar: ['una para el niño y otra para Dios.', 'una para el chico y otra para vos.'],
+      },
+      {
+        es: 'Yo no quiero una, ni tampoco dos,',
+        en: "I don't want one, nor two either,",
+        similar: ['Yo no tengo una, ni tampoco dos,', 'Yo no quiero una, ni siquiera dos,'],
+      },
+      {
+        es: 'yo quiero la mía que se me perdió.',
+        en: 'I want my own, the one I lost.',
+        similar: ['yo busco la mía que se me perdió.', 'yo quiero la mía que se me cayó.'],
+      },
+      {
+        es: 'Duérmete, mi niño, duérmete, mi amor,',
+        en: 'Go to sleep, my child, go to sleep, my love,',
+        similar: [
+          'Despierta, mi niño, despierta, mi amor,',
+          'Duérmete, mi niño, duérmete, mi sol,',
+        ],
+      },
+      {
+        es: 'duérmete, pedazo de mi corazón.',
+        en: 'go to sleep, little piece of my heart.',
+        similar: ['duérmete, pedazo de mi ilusión.', 'duérmete, tesoro de mi corazón.'],
+      },
+    ],
+    grammar: {
+      title: '¿Por qué? Porque… / Por…',
+      explain:
+        'Ask for a reason with ¿POR QUÉ? (two words, with an accent). Answer with PORQUE + verb (one word) or POR + noun: Llora porque está triste. Llora por una manzana.',
+      examples: [
+        {
+          es: '¿Por qué estudias español?',
+          en: 'Why do you study Spanish?',
+        },
+        {
+          es: 'Porque me gusta la música.',
+          en: 'Because I like music.',
+        },
+      ],
+      check: {
+        q: 'Complete: Llora ____ ha perdido su manzana.',
+        options: ['porque', 'por qué', 'por'],
+        answer: 0,
+        explain: 'There is a verb after it (ha perdido), so PORQUE, one word.',
+      },
+    },
+    questions: [
+      {
+        q: 'Why is the child crying?',
+        options: ['He has lost an apple', 'He is hungry', 'He fell down'],
+        answer: 0,
+        explain: "'Por una manzana que se le ha perdido'.",
+      },
+      {
+        q: 'Which apple does the child want?',
+        options: ['His own, the lost one', 'A bigger one', 'Two new ones'],
+        answer: 0,
+        explain: "'Yo quiero la mía' = I want mine.",
+      },
+    ],
+  },
+  {
+    id: 'tan-alta-como-la-luna',
+    title: 'Quisiera ser tan alta como la luna',
+    performer: 'VideoKidsTV',
+    origin: 'Traditional (Spain)',
+    country: 'espana',
+    genre: 'Canción de corro',
+    level: 'A2',
+    youtubeId: 'M4cm9gWhX9c',
+    emoji: '🌙',
+    color: '#34568B',
+    intro:
+      "A girl dreams of being as tall as the moon, loses a ring and finds a treasure. You'll learn to make wishes and to compare.",
+    culture:
+      "Girls in Spain sang it while playing in a circle or skipping rope. The story jumps from one scene to another, as often happens in old songs that were passed on by singing. At the end of each line, everyone answers '¡ay, ay!'.",
+    lines: [
+      {
+        es: 'Quisiera ser tan alta como la luna,',
+        en: 'I would like to be as tall as the moon,',
+        similar: ['Quisiera ser tan blanca como la luna,', 'Quisiera estar tan alta como la luna,'],
+      },
+      {
+        es: 'para ver los soldados de Cataluña.',
+        en: 'to see the soldiers of Catalonia.',
+        similar: ['para ver los caballos de Cataluña.', 'para ver los soldados de la laguna.'],
+      },
+      {
+        es: 'De Cataluña vengo de servir al rey',
+        en: 'I come from Catalonia, from serving the king',
+        similar: ['De Cataluña vengo de servir al juez', 'De Cataluña vuelvo de servir al rey'],
+      },
+      {
+        es: 'y traigo la licencia de mi coronel.',
+        en: 'and I bring leave from my colonel.',
+        similar: ['y tengo la licencia de mi coronel.', 'y traigo la noticia de mi coronel.'],
+      },
+      {
+        es: 'Al pasar por el puente de Santa Clara',
+        en: 'As I crossed the bridge of Santa Clara',
+        similar: [
+          'Al pasar por la fuente de Santa Clara',
+          'Al cruzar por el puente de Santa Clara',
+        ],
+      },
+      {
+        es: 'se me cayó el anillo dentro del agua.',
+        en: 'my ring fell into the water.',
+        similar: [
+          'se me perdió el anillo dentro del agua.',
+          'se me cayó el pañuelo dentro del agua.',
+        ],
+      },
+      {
+        es: 'Al sacar el anillo saqué un tesoro.',
+        en: 'When I took out the ring, I took out a treasure.',
+        similar: ['Al buscar el anillo saqué un tesoro.', 'Al sacar el anillo encontré un tesoro.'],
+      },
+    ],
+    grammar: {
+      title: 'Quisiera… / tan… como',
+      explain:
+        'QUISIERA + infinitive is a soft way to say what you wish: quisiera ser alta. To say two things are equal, use TAN + adjective + COMO: tan alta como la luna.',
+      examples: [
+        {
+          es: 'Quisiera viajar a Perú.',
+          en: 'I would like to travel to Peru.',
+        },
+        {
+          es: 'Mi hermano es tan alto como yo.',
+          en: 'My brother is as tall as me.',
+        },
+      ],
+      check: {
+        q: "How do you say 'Ana is as tall as Luis'?",
+        options: [
+          'Ana es tan alta como Luis',
+          'Ana es tan alta que Luis',
+          'Ana es más alta como Luis',
+        ],
+        answer: 0,
+        explain: 'Equality: TAN + adjective + COMO.',
+      },
+    },
+    questions: [
+      {
+        q: 'Why does she want to be so tall?',
+        options: ['To see the soldiers', 'To touch the sun', 'To cross the bridge'],
+        answer: 0,
+        explain: "'Para ver los soldados': para + infinitive = in order to.",
+      },
+      {
+        q: 'What fell into the water?',
+        options: ['A ring', 'A hat', 'A letter'],
+        answer: 0,
+        explain: "'Se me cayó el anillo' = my ring fell (I dropped it).",
+      },
+    ],
+  },
+  {
+    id: 'arrorro',
+    title: 'Arrorró, mi niño',
+    performer: 'Pica-Pica',
+    origin: 'Traditional (Canary Islands / Latin America)',
+    country: 'espana',
+    genre: 'Nana',
+    level: 'A2',
+    youtubeId: '1y19jOStM0g',
+    emoji: '😴',
+    color: '#8E7CC3',
+    intro:
+      'One of the best-known lullabies in Spanish. Slow and sweet: perfect for practising clear vowels.',
+    culture:
+      "In the Canary Islands, 'arrorró' is the word for a lullaby, and the islands' official anthem is based on an arrorró melody. The song later travelled all over Latin America, where each country has its own verses.",
+    lines: [
+      {
+        es: 'Arrorró, mi niño, arrorró, mi sol,',
+        en: 'Hush-a-bye, my child, hush-a-bye, my sun,',
+        similar: ['Arrorró, mi niña, arrorró, mi sol,', 'Arrorró, mi niño, arrorró, mi amor,'],
+      },
+      {
+        es: 'arrorró, pedazo de mi corazón.',
+        en: 'hush-a-bye, little piece of my heart.',
+        similar: ['arrorró, pedazo de mi ilusión.', 'arrorró, tesoro de mi corazón.'],
+      },
+      {
+        es: 'Este niño lindo se quiere dormir',
+        en: 'This lovely child wants to go to sleep',
+        similar: ['Este niño lindo no quiere dormir', 'Este niño lindo se quiere vestir'],
+      },
+      {
+        es: 'y el pícaro sueño no quiere venir.',
+        en: "and naughty sleep doesn't want to come.",
+        similar: ['y el pícaro sueño no quiere salir.', 'y el bendito sueño no quiere venir.'],
+      },
+      {
+        es: 'Cierra los ojitos y los vuelve a abrir.',
+        en: 'He closes his little eyes and opens them again.',
+        similar: [
+          'Cierra los ojitos y los quiere abrir.',
+          'Cierra la boquita y la vuelve a abrir.',
+        ],
+      },
+    ],
+    grammar: {
+      title: 'Volver a + infinitive = again',
+      explain:
+        'To say that something happens again, use VOLVER A + infinitive: los vuelve a abrir (he opens them again). Volver changes o → ue: vuelvo, vuelves, vuelve, volvemos, vuelven.',
+      examples: [
+        {
+          es: 'Vuelvo a escuchar la canción.',
+          en: 'I listen to the song again.',
+        },
+        {
+          es: '¿Vuelves a leer el libro?',
+          en: 'Are you reading the book again?',
+        },
+      ],
+      check: {
+        q: "How do you say 'She sings again'?",
+        options: ['Vuelve a cantar', 'Vuelve cantar', 'Volve a cantar'],
+        answer: 0,
+        explain: 'VOLVER A + infinitive, with o → ue: vuelve a cantar.',
+      },
+    },
+    questions: [
+      {
+        q: "What doesn't want to come?",
+        options: ['Sleep', 'The sun', 'The mother'],
+        answer: 0,
+        explain: "'El pícaro sueño no quiere venir': el sueño = sleep (also: dream).",
+      },
+      {
+        q: 'What does the child do with his eyes?',
+        options: ['He closes them and opens them again', 'He keeps them closed', 'He rubs them'],
+        answer: 0,
+        explain: "'Cierra los ojitos y los vuelve a abrir'.",
+      },
+    ],
+  },
+  {
     id: 'la-sandunga',
     title: 'La Sandunga',
     performer: 'Lila Downs',
