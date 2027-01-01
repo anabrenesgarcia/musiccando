@@ -130,6 +130,7 @@ export const SONGS = [
       {
         es: 'que sepa abrir la puerta para ir a jugar',
         en: 'who knows how to open the door to go out and play',
+        short: { es: 'que sepa abrir la puerta', en: 'who knows how to open the door' },
         similar: [
           'que pueda abrir la puerta para ir a jugar',
           'que sepa abrir la puerta para salir a jugar',
@@ -948,6 +949,7 @@ export const SONGS = [
       {
         es: 'Estas son las mañanitas que cantaba el rey David',
         en: 'These are the morning songs that King David used to sing',
+        short: { es: 'Estas son las mañanitas', en: 'These are the morning songs' },
         similar: [
           'Estas son las canciones que cantaba el rey David',
           'Estas son las mañanitas que entonaba el rey David',
@@ -956,6 +958,7 @@ export const SONGS = [
       {
         es: 'hoy por ser día de tu santo te las cantamos a ti',
         en: "today, because it's your saint's day, we sing them to you",
+        short: { es: 'hoy por ser día de tu santo', en: "today, because it's your saint's day" },
         similar: [
           'hoy por ser fiesta de tu santo te las cantamos a ti',
           'hoy por ser día de tu santo te las dedicamos a ti',
@@ -972,6 +975,7 @@ export const SONGS = [
       {
         es: 'ya los pajarillos cantan, la luna ya se metió',
         en: 'the little birds are already singing, the moon has already set',
+        short: { es: 'ya los pajarillos cantan', en: 'the little birds are already singing' },
         similar: [
           'ya los pajaritos cantan, la luna ya se metió',
           'ya los pajarillos cantan, la luna ya se escondió',
@@ -1033,6 +1037,7 @@ export const SONGS = [
       {
         es: 'De colores, de colores se visten los campos en la primavera',
         en: 'In colours, in colours the fields dress up in spring',
+        short: { es: 'se visten los campos en la primavera', en: 'the fields dress up in spring' },
         similar: [
           'De colores, de colores se llenan los campos en la primavera',
           'De colores, de colores se visten los prados en la primavera',
@@ -1041,6 +1046,10 @@ export const SONGS = [
       {
         es: 'De colores, de colores son los pajaritos que vienen de afuera',
         en: 'Colourful are the little birds that come from far away',
+        short: {
+          es: 'los pajaritos que vienen de afuera',
+          en: 'the little birds that come from far away',
+        },
         similar: [
           'De colores, de colores son los pajarillos que vienen de afuera',
           'De colores, de colores son los pajaritos que llegan de afuera',
@@ -1049,6 +1058,7 @@ export const SONGS = [
       {
         es: 'De colores, de colores es el arco iris que vemos lucir',
         en: 'Colourful is the rainbow that we see shining',
+        short: { es: 'el arco iris que vemos lucir', en: 'the rainbow that we see shining' },
         similar: [
           'De colores, de colores es el arco iris que vemos brillar',
           'De colores, de colores es el arco iris que miramos lucir',
@@ -1057,6 +1067,7 @@ export const SONGS = [
       {
         es: 'Y por eso los grandes amores de muchos colores me gustan a mí',
         en: "And that's why I love great loves of many colours",
+        short: { es: 'los grandes amores de muchos colores', en: 'great loves of many colours' },
         similar: [
           'Y por eso los grandes amores de muchos colores me encantan a mí',
           'Y por eso los lindos amores de muchos colores me gustan a mí',
@@ -1284,6 +1295,7 @@ export const SONGS = [
       {
         es: 'Para bailar la bamba se necesita una poca de gracia',
         en: 'To dance la bamba you need a little bit of grace',
+        short: { es: 'se necesita una poca de gracia', en: 'you need a little bit of grace' },
         similar: [
           'Para bailar la bamba se requiere una poca de gracia',
           'Para bailar la bamba hace falta una poca de gracia',
@@ -1292,6 +1304,7 @@ export const SONGS = [
       {
         es: "una poca de gracia pa' mí, pa' ti, y arriba y arriba",
         en: 'a little grace for me, for you, and up and up',
+        short: { es: 'una poca de gracia', en: 'a little grace' },
         similar: [
           "una poca de gracia pa' mí, pa' ti, y más y más arriba",
           "una pizca de gracia pa' mí, pa' ti, y arriba y arriba",
@@ -1300,6 +1313,7 @@ export const SONGS = [
       {
         es: 'Ay, arriba y arriba, por ti seré, por ti seré',
         en: "Ay, up and up, for you I'll be, for you I'll be",
+        short: { es: 'Ay, arriba y arriba, por ti seré', en: "Ay, up and up, for you I'll be" },
         similar: [
           'Ay, arriba y arriba, por ti iré, por ti iré',
           'Ay, arriba y arriba, por ti lo haré, por ti lo haré',
@@ -1366,6 +1380,7 @@ export const SONGS = [
       {
         es: 'Todos me dicen el negro, llorona, negro pero cariñoso',
         en: "Everyone calls me 'el negro', llorona, dark but affectionate",
+        short: { es: 'Todos me dicen el negro', en: "Everyone calls me 'el negro'" },
         similar: [
           'Todos me llaman el negro, llorona, negro pero cariñoso',
           'Todos me dicen el negro, llorona, negro pero amoroso',
@@ -1374,6 +1389,7 @@ export const SONGS = [
       {
         es: 'Yo soy como el chile verde, llorona, picante pero sabroso',
         en: "I'm like the green chilli, llorona, spicy but tasty",
+        short: { es: 'Yo soy como el chile verde', en: "I'm like the green chilli" },
         similar: [
           'Yo soy como el chile verde, llorona, picoso pero sabroso',
           'Yo soy como el chile verde, llorona, picante pero delicioso',
@@ -1390,6 +1406,7 @@ export const SONGS = [
       {
         es: 'Y aunque la vida me cueste, llorona, no dejaré de quererte',
         en: "And even if it costs me my life, llorona, I won't stop loving you",
+        short: { es: 'no dejaré de quererte', en: "I won't stop loving you" },
         similar: [
           'Y aunque la vida me cueste, llorona, no dejaré de amarte',
           'Y aunque la vida me cueste, llorona, no pararé de quererte',
@@ -1545,6 +1562,7 @@ export const SONGS = [
       {
         es: 'Yo me subí a un pino verde por ver si la divisaba',
         en: 'I climbed a green pine tree to see if I could spot her',
+        short: { es: 'Yo me subí a un pino verde', en: 'I climbed a green pine tree' },
         similar: [
           'Yo me trepé a un pino verde por ver si la divisaba',
           'Yo me subí a un pino verde por ver si la encontraba',
@@ -1553,6 +1571,10 @@ export const SONGS = [
       {
         es: 'y solo divisé el polvo del coche que la llevaba',
         en: 'and I only spotted the dust of the carriage that was taking her away',
+        short: {
+          es: 'y solo divisé el polvo del coche',
+          en: 'and I only spotted the dust of the carriage',
+        },
         similar: [
           'y solo vi el polvo del coche que la llevaba',
           'y solo divisé el humo del coche que la llevaba',
@@ -1574,6 +1596,7 @@ export const SONGS = [
       {
         es: 'En la calle de los Muros mataron a una paloma',
         en: 'On Muros street they killed a dove',
+        short: { es: 'mataron a una paloma', en: 'they killed a dove' },
         similar: [
           'En la calle de los Muros hirieron a una paloma',
           'En la plaza de los Muros mataron a una paloma',
@@ -1582,6 +1605,10 @@ export const SONGS = [
       {
         es: 'yo cortaré con mis manos las flores de su corona',
         en: 'I will cut the flowers for her wreath with my own hands',
+        short: {
+          es: 'yo cortaré con mis manos las flores',
+          en: 'I will cut the flowers with my own hands',
+        },
         similar: [
           'yo cortaré con mis manos las rosas de su corona',
           'yo recogeré con mis manos las flores de su corona',

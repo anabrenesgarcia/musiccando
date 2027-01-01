@@ -114,9 +114,11 @@ export function buildLessonExercises(song) {
       options: shuffle([m.es, ...y]),
     });
   }
-  const buildLine = longLines[1] ?? longLines[0];
+  // Los versos de más de ocho palabras llevan en `short` una frase más corta con su traducción.
+  const fullLine = longLines[1] ?? longLines[0];
+  const buildLine = fullLine?.short ?? fullLine;
   if (buildLine) {
-    const m = wordsOf(buildLine.es).slice(0, 8);
+    const m = wordsOf(buildLine.es);
     const y = shuffle(vocab.filter((x) => !m.map((g) => g.toLowerCase()).includes(x))).slice(0, 2);
     exercises.push({
       kind: 'build',
