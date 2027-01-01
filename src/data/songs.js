@@ -1948,6 +1948,451 @@ export const SONGS = [
     ],
   },
   {
+    id: 'la-adelita',
+    title: 'La Adelita',
+    performer: 'Jorge Negrete',
+    origin: 'Traditional (Mexico, Revolution era)',
+    country: 'mexico',
+    genre: 'Corrido',
+    level: 'B1',
+    youtubeId: 'lb-zg7LyvyU',
+    emoji: '🎺',
+    color: '#A0522D',
+    intro:
+      "A soldier says goodbye to the woman he loves. With this famous corrido you'll learn to imagine what you would do.",
+    culture:
+      "Corridos are ballads that tell a story, and many were sung during the Mexican Revolution (1910-1920). 'Adelitas' is now the name for the soldaderas, the women who travelled with the armies, cooked, nursed the wounded and sometimes fought.",
+    lines: [
+      {
+        es: 'Si Adelita se fuera con otro,',
+        en: 'If Adelita left with another man,',
+        similar: ['Si Adelita se casara con otro,', 'Si Adelita se fuera con todos,'],
+      },
+      {
+        es: 'la seguiría por tierra y por mar,',
+        en: 'I would follow her by land and by sea,',
+        similar: ['la buscaría por tierra y por mar,', 'la seguiría por cielo y por mar,'],
+      },
+      {
+        es: 'si por mar, en un buque de guerra,',
+        en: 'if by sea, in a warship,',
+        short: {
+          es: 'en un buque de guerra',
+          en: 'in a warship',
+        },
+        similar: ['si por mar, en un barco de guerra,', 'si por mar, en un buque de vela,'],
+      },
+      {
+        es: 'si por tierra, en un tren militar.',
+        en: 'if by land, in a military train.',
+        similar: ['si por tierra, en un tren regular.', 'si por tierra, en un coche militar.'],
+      },
+      {
+        es: 'Ya no llores, querida Adelita,',
+        en: "Don't cry any more, dear Adelita,",
+        similar: ['Ya no sufras, querida Adelita,', 'Ya no llores, bonita Adelita,'],
+      },
+      {
+        es: 'ya no llores, querida mujer,',
+        en: "don't cry any more, dear woman,",
+        similar: ['ya no llames, querida mujer,', 'ya no llores, querida, al volver,'],
+      },
+      {
+        es: 'no te muestres ingrata conmigo,',
+        en: "don't be ungrateful to me,",
+        similar: ['no te pongas ingrata conmigo,', 'no te muestres enfadada conmigo,'],
+      },
+      {
+        es: 'ya no me hagas tanto padecer.',
+        en: "don't make me suffer so much any more.",
+        similar: ['ya no me hagas tanto esperar.', 'ya no me dejes tanto padecer.'],
+      },
+      {
+        es: 'Soy soldado y mi patria me llama',
+        en: 'I am a soldier and my homeland calls me',
+        similar: ['Soy soldado y mi madre me llama', 'Soy soldado y mi patria me espera'],
+      },
+      {
+        es: 'a los campos que vaya a pelear.',
+        en: 'to go and fight in the fields.',
+        similar: ['a los campos que vaya a trabajar.', 'a los montes que vaya a pelear.'],
+      },
+    ],
+    grammar: {
+      title: 'Si se fuera…, la seguiría',
+      explain:
+        'To imagine something unlikely: SI + imperfect subjunctive, then the conditional. Si se fuera (if she left), la seguiría (I would follow her). The conditional is the whole verb + -ía, -ías, -ía, -íamos, -íais, -ían.',
+      examples: [
+        {
+          es: 'Si tuviera dinero, viajaría a México.',
+          en: 'If I had money, I would travel to Mexico.',
+        },
+        {
+          es: 'Si fueras mi vecino, cantaríamos juntos.',
+          en: 'If you were my neighbour, we would sing together.',
+        },
+      ],
+      check: {
+        q: 'Complete: Si tuviera tiempo, ____ la guitarra.',
+        options: ['tocaría', 'tocaré', 'tocara'],
+        answer: 0,
+        explain: 'SI + imperfect subjunctive (tuviera) + conditional (tocaría).',
+      },
+    },
+    questions: [
+      {
+        q: 'What would he do if Adelita left with another man?',
+        options: ['Follow her everywhere', 'Forget her', 'Write her a letter'],
+        answer: 0,
+        explain: "'La seguiría por tierra y por mar' = I would follow her by land and by sea.",
+      },
+      {
+        q: 'Why does he have to go?',
+        options: ['His homeland calls him', 'He has no money', 'He is ill'],
+        answer: 0,
+        explain: "'Mi patria me llama': la patria = homeland.",
+      },
+    ],
+  },
+  {
+    id: 'la-paloma',
+    title: 'La paloma',
+    performer: 'Sara Montiel',
+    origin: 'Sebastián Iradier (Spain / Cuba, c. 1860)',
+    country: 'cuba',
+    genre: 'Habanera',
+    level: 'B1',
+    youtubeId: '5Jf2sXiOy00',
+    emoji: '🕊️',
+    color: '#3A86A8',
+    intro:
+      "If a dove comes to your window, treat it with love: it's me. A classic for learning how to give commands with pronouns.",
+    culture:
+      "Sebastián Iradier, a Basque composer, wrote it after a visit to Cuba. The habanera is a slow dance rhythm born in Havana, and this is one of the most recorded songs in the world. 'Guachinanga' was a Cuban word for a woman from Mexico, and 'chinita' is a term of affection.",
+    lines: [
+      {
+        es: 'Cuando salí de La Habana, ¡válgame Dios!,',
+        en: 'When I left Havana, good heavens!,',
+        similar: [
+          'Cuando volví de La Habana, ¡válgame Dios!,',
+          'Cuando salí de la cabaña, ¡válgame Dios!,',
+        ],
+      },
+      {
+        es: 'nadie me ha visto salir si no fui yo,',
+        en: 'nobody saw me leave except myself,',
+        short: {
+          es: 'nadie me ha visto salir',
+          en: 'nobody has seen me leave',
+        },
+        similar: ['nadie me ha visto llegar si no fui yo,', 'nadie me ha oído salir si no fui yo,'],
+      },
+      {
+        es: 'y una linda guachinanga, allá voy yo,',
+        en: 'and a pretty Mexican girl, there I go,',
+        similar: [
+          'y una joven guachinanga, allá voy yo,',
+          'y una linda guachinanga, aquí estoy yo,',
+        ],
+      },
+      {
+        es: 'que se vino tras de mí, que sí, señor.',
+        en: 'who came after me, yes, sir.',
+        short: {
+          es: 'que se vino tras de mí',
+          en: 'who came after me',
+        },
+        similar: [
+          'que se fue detrás de mí, que sí, señor.',
+          'que se vino junto a mí, que sí, señor.',
+        ],
+      },
+      {
+        es: 'Si a tu ventana llega una paloma,',
+        en: 'If a dove comes to your window,',
+        similar: ['Si a tu ventana vuela una paloma,', 'Si a tu terraza llega una paloma,'],
+      },
+      {
+        es: 'trátala con cariño, que es mi persona.',
+        en: 'treat it with affection, for it is me.',
+        similar: [
+          'trátala con cuidado, que es mi persona.',
+          'mírala con cariño, que es mi persona.',
+        ],
+      },
+      {
+        es: 'Cuéntale tus amores, bien de mi vida,',
+        en: 'Tell it about your loves, treasure of my life,',
+        similar: ['Cuéntale tus dolores, bien de mi vida,', 'Cántale tus amores, bien de mi vida,'],
+      },
+      {
+        es: 'corónala de flores, que es cosa mía.',
+        en: 'crown it with flowers, for it is mine.',
+        similar: ['adórnala de flores, que es cosa mía.', 'corónala de flores, que es cosa fina.'],
+      },
+      {
+        es: '¡Ay, chinita, que sí!',
+        en: 'Oh, my darling, yes!',
+        similar: ['¡Ay, chinita, que no!', '¡Ay, bonita, que sí!'],
+      },
+      {
+        es: '¡Ay, que dame tu amor!',
+        en: 'Oh, give me your love!',
+        similar: ['¡Ay, que dame tu voz!', '¡Ay, que toma mi amor!'],
+      },
+      {
+        es: '¡Ay, que vente conmigo, chinita,',
+        en: 'Oh, come with me, my darling,',
+        similar: ['¡Ay, que baila conmigo, chinita,', '¡Ay, que vente conmigo, bonita,'],
+      },
+      {
+        es: 'a donde vivo yo!',
+        en: 'to where I live!',
+        similar: ['a donde canto yo!', 'a donde nací yo!'],
+      },
+    ],
+    grammar: {
+      title: 'Trátala, cuéntale: commands + pronouns',
+      explain:
+        'In affirmative commands the pronoun goes at the end, in one word: trata + la = trátala, cuenta + le = cuéntale. Write the accent to keep the stress. In negative commands it goes before: no la trates mal.',
+      examples: [
+        {
+          es: 'Escríbeme mañana.',
+          en: 'Write to me tomorrow.',
+        },
+        {
+          es: 'Esta canción es preciosa: escúchala.',
+          en: 'This song is beautiful: listen to it.',
+        },
+      ],
+      check: {
+        q: "How do you say 'Tell him the truth'?",
+        options: ['Cuéntale la verdad', 'Le cuenta la verdad tú', 'Cuenta le la verdad'],
+        answer: 0,
+        explain: 'Affirmative command + pronoun in one word: cuéntale.',
+      },
+    },
+    questions: [
+      {
+        q: 'Who is the dove, really?',
+        options: ['The singer', 'A neighbour', 'The mother'],
+        answer: 0,
+        explain: "'Es mi persona' = it is me.",
+      },
+      {
+        q: 'What should you put on the dove?',
+        options: ['Flowers', 'A letter', 'A ring'],
+        answer: 0,
+        explain: "'Corónala de flores' = crown it with flowers.",
+      },
+    ],
+  },
+  {
+    id: 'el-vito',
+    title: 'El vito',
+    performer: 'Victoria de los Ángeles',
+    origin: 'Traditional (Spain, Andalusia)',
+    country: 'espana',
+    genre: 'Canción popular andaluza',
+    level: 'B1',
+    youtubeId: '-IHom_8Dh5U',
+    emoji: '👏',
+    color: '#D35400',
+    intro:
+      "A quick, cheeky dance from Andalusia. You'll learn to tell someone to stop, politely, and to say how you react.",
+    culture:
+      "El vito is an old Andalusian song and dance. 'Real' and 'cuarto' were coins: a real was worth several cuartos, so the joke is about prices and reflects ideas of its time. 'Usté' and 'colorá' show how usted and colorada sound in Andalusia.",
+    lines: [
+      {
+        es: 'Una vieja vale un real',
+        en: 'An old woman is worth one real',
+        similar: ['Una vieja vale un duro', 'Una reja vale un real'],
+      },
+      {
+        es: 'y una muchacha, dos cuartos,',
+        en: 'and a girl, two cuartos,',
+        similar: ['y una muchacha, tres cuartos,', 'y una mocita, dos cuartos,'],
+      },
+      {
+        es: 'y yo, como soy tan pobre,',
+        en: 'and I, since I am so poor,',
+        similar: ['y yo, como soy tan noble,', 'y yo, como estoy tan pobre,'],
+      },
+      {
+        es: 'me voy a lo más barato.',
+        en: 'go for the cheapest.',
+        similar: ['me voy a lo menos caro.', 'me quedo con lo barato.'],
+      },
+      {
+        es: 'Con el vito, vito, vito,',
+        en: 'With the vito, vito, vito,',
+        similar: ['Con el grito, grito, grito,', 'Con el pito, pito, pito,'],
+      },
+      {
+        es: 'con el vito, vito, va.',
+        en: 'with the vito, vito, off we go.',
+        similar: ['con el vito, vito, ya.', 'con el vito, vito, más.'],
+      },
+      {
+        es: 'No me haga usté cosquillas,',
+        en: "Don't tickle me,",
+        similar: ['No me haga usté preguntas,', 'No me dé usté cosquillas,'],
+      },
+      {
+        es: 'que me pongo colorá.',
+        en: 'because I blush.',
+        similar: ['que me pongo enfadá.', 'que me quedo colorá.'],
+      },
+    ],
+    grammar: {
+      title: 'Ponerse + adjective',
+      explain:
+        'For a sudden change in how you look or feel, use PONERSE + adjective: me pongo colorada (I blush), se pone nervioso (he gets nervous). The adjective agrees with the person.',
+      examples: [
+        {
+          es: 'Me pongo nerviosa en los exámenes.',
+          en: 'I get nervous in exams.',
+        },
+        {
+          es: 'Mi padre se puso muy contento.',
+          en: 'My father became very happy.',
+        },
+      ],
+      check: {
+        q: "How do you say 'Luis gets sad'?",
+        options: ['Luis se pone triste', 'Luis pone triste', 'Luis se pone tristeza'],
+        answer: 0,
+        explain: 'PONERSE + adjective: se pone triste.',
+      },
+    },
+    questions: [
+      {
+        q: 'What happens when someone tickles her?',
+        options: ['She blushes', 'She falls asleep', 'She gets angry'],
+        answer: 0,
+        explain: "'Me pongo colorá' = me pongo colorada: I turn red.",
+      },
+      {
+        q: "Who is 'no me haga usté' said to?",
+        options: ['Someone she calls usted', 'A close friend', 'A child'],
+        answer: 0,
+        explain: "'Haga' is the command for usted. To a friend: no me hagas.",
+      },
+    ],
+  },
+  {
+    id: 'los-cuatro-muleros',
+    title: 'Los cuatro muleros',
+    performer: 'Ana Belén',
+    origin: 'Traditional (Spain, Andalusia), collected by F. García Lorca',
+    country: 'espana',
+    genre: 'Canción popular andaluza',
+    level: 'B1',
+    youtubeId: 'wE-IhkIFvuM',
+    emoji: '🫏',
+    color: '#7A8B3C',
+    intro:
+      "Four mule drivers go by, but she only has eyes for one. You'll learn to point out a person in a group.",
+    culture:
+      "Mule drivers carried goods from town to town before there were trains and lorries. The poet Federico García Lorca collected this song and recorded it in 1931: he played the piano and La Argentinita sang. 'Marío' is marido (husband) with an Andalusian accent.",
+    lines: [
+      {
+        es: 'De los cuatro muleros',
+        en: 'Of the four mule drivers',
+        similar: ['De los cuatro viajeros', 'De los cinco muleros'],
+      },
+      {
+        es: 'que van al campo,',
+        en: 'who go to the fields,',
+        similar: ['que van al pueblo,', 'que ven el campo,'],
+      },
+      {
+        es: 'el de la mula torda,',
+        en: 'the one with the grey mule,',
+        similar: ['el de la mula parda,', 'el de la burra torda,'],
+      },
+      {
+        es: 'moreno y alto.',
+        en: 'dark and tall.',
+        similar: ['moreno y guapo.', 'sereno y alto.'],
+      },
+      {
+        es: 'De los cuatro muleros que van al agua,',
+        en: 'Of the four mule drivers who go to the water,',
+        similar: [
+          'De los cuatro muleros que van al alba,',
+          'De los cuatro muleros que ven el agua,',
+        ],
+      },
+      {
+        es: 'me roba el alma.',
+        en: 'steals my soul.',
+        similar: ['me llena el alma.', 'me roba la calma.'],
+      },
+      {
+        es: 'De los cuatro muleros que van al río,',
+        en: 'Of the four mule drivers who go to the river,',
+        similar: [
+          'De los cuatro muleros que ven el río,',
+          'De los cuatro muleros que van al trigo,',
+        ],
+      },
+      {
+        es: 'es mi marío.',
+        en: 'is my husband.',
+        similar: ['es mi amorío.', 'no es mi marío.'],
+      },
+      {
+        es: '¿A qué buscas la lumbre la calle arriba,',
+        en: 'Why do you look for fire up the street,',
+        similar: [
+          '¿A qué buscas la lumbre la calle abajo,',
+          '¿A qué llevas la lumbre la calle arriba,',
+        ],
+      },
+      {
+        es: 'si de tu cara sale la brasa viva?',
+        en: 'if live embers come from your face?',
+        similar: ['si de tu boca sale la brasa viva?', 'si de tu cara sale la llama viva?'],
+      },
+    ],
+    grammar: {
+      title: 'El de la mula torda: pointing someone out',
+      explain:
+        "You don't need to repeat the noun: EL / LA / LOS / LAS + DE + noun (el de la mula = the one with the mule), or + QUE + verb (los que van al campo = the ones who go to the fields).",
+      examples: [
+        {
+          es: 'Mi hermana es la del vestido rojo.',
+          en: 'My sister is the one in the red dress.',
+        },
+        {
+          es: 'Los que cantan son mis amigos.',
+          en: 'The ones who are singing are my friends.',
+        },
+      ],
+      check: {
+        q: "How do you say 'the one (male) with the hat'?",
+        options: ['el del sombrero', 'el sombrero', 'él con de sombrero'],
+        answer: 0,
+        explain: 'EL + DE + EL sombrero → el del sombrero.',
+      },
+    },
+    questions: [
+      {
+        q: 'Which mule driver does she love?',
+        options: ['The one with the grey mule', 'The shortest one', 'The one with the horse'],
+        answer: 0,
+        explain: "'El de la mula torda': torda = grey.",
+      },
+      {
+        q: "What is 'marío'?",
+        options: ['Husband, as said in Andalusia', 'A boy called Mario', 'A river'],
+        answer: 0,
+        explain: 'Marido → marío: the D between vowels often disappears.',
+      },
+    ],
+  },
+  {
     id: 'la-golondrina',
     title: 'La golondrina',
     performer: 'Guadalupe Pineda',
