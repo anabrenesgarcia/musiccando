@@ -611,8 +611,8 @@ export const UI = {
     en: 'Elementary — celebrations, colours and the past tenses.',
   },
   'level.B1': {
-    es: 'Intermedio: clásicos mexicanos con gramática de la vida real.',
-    en: 'Intermediate — Mexican classics with real-life grammar.',
+    es: 'Intermedio: clásicos de España y América con gramática de la vida real.',
+    en: 'Intermediate — classics from Spain and Latin America with real-life grammar.',
   },
   'level.B2': {
     es: 'Intermedio alto: poesía hecha música de México y España.',
@@ -1079,8 +1079,8 @@ export const UI = {
     en: 'Unit 3 · B1',
   },
   'unit.B1.subtitle': {
-    es: 'Clásicos mexicanos',
-    en: 'Mexican classics',
+    es: 'Clásicos de España y América',
+    en: 'Classics from Spain and Latin America',
   },
   'unit.B2.title': {
     es: 'Unidad 4 · B2',
