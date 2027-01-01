@@ -12,6 +12,7 @@ import { Popup } from '../../components/Popup.jsx';
 import { YouTubePlayer } from '../../components/YouTubePlayer.jsx';
 import { findSong } from '../../data/songs.js';
 import {
+  alignBuildWords,
   buildLessonExercises,
   buildPracticeExercises,
   correctAnswerText,
@@ -27,6 +28,9 @@ import { LessonComplete } from './LessonComplete.jsx';
 import { PRICES, useProgress } from '../../store/useProgress.js';
 import { useUI } from '../../store/useUI.js';
 
+// Intentos fallidos en "Write this in Spanish" antes de ofrecer la respuesta.
+const TRIES_BEFORE_ANSWER = 3;
+
 export function Lesson({ songId, practice = false }) {
   const song = songId ? findSong(songId) : undefined;
   const close = useUI((s) => s.close);
@@ -40,6 +44,7 @@ export function Lesson({ songId, practice = false }) {
   const [phase, setPhase] = useState(song ? 'intro' : 'exercises');
   const [answer, setAnswer] = useState(null);
   const [verdict, setVerdict] = useState(null);
+  const [retry, setRetry] = useState(null);
   const [correctCount, setCorrectCount] = useState(0);
   const [mistakes, setMistakes] = useState(new Set());
   const [karaokeScore, setKaraokeScore] = useState(0);
@@ -66,6 +71,20 @@ export function Lesson({ songId, practice = false }) {
       return;
     }
     const Q = isCorrect(ex, answer, order);
+    if (!Q && ex.kind === 'build') {
+      // Se puede reintentar sin perder vidas, viendo qué palabras van bien y cuáles no.
+      sfx.wrong();
+      setMistakes((J) => new Set(J).add(index));
+      setRetry((J) => ({
+        tries: (J?.tries ?? 0) + 1,
+        slots: alignBuildWords(ex, answer),
+        reviewing: true,
+      }));
+      return;
+    }
+    settle(Q);
+  }
+  function settle(Q) {
     setVerdict(Q);
     if (Q) {
       sfx.correct();
@@ -84,6 +103,7 @@ export function Lesson({ songId, practice = false }) {
   function next() {
     setVerdict(null);
     setAnswer(null);
+    setRetry(null);
     if (index + 1 < exercises.length) {
       return setIndex(index + 1);
     }
@@ -113,6 +133,7 @@ export function Lesson({ songId, practice = false }) {
     setPhase('done');
   }
   function finishLesson(Q, J) {
+    // Q es null si el alumno decidió no cantar.
     setKaraokeScore(Q);
     const F = state.completeLesson({
       songId: J.id,
@@ -238,6 +259,7 @@ export function Lesson({ songId, practice = false }) {
                 setValue={setAnswer}
                 locked={verdict !== null}
                 order={order}
+                retry={retry}
               />
             </motion.div>
           )}
@@ -273,6 +295,28 @@ export function Lesson({ songId, practice = false }) {
                 </div>
               </div>
             )}
+            {retry && verdict === null && (
+              <div className="mb-3 flex items-center justify-between gap-3" role="status">
+                <div>
+                  <p className="font-display text-lg font-bold text-coral">
+                    {retry.reviewing ? 'Not yet!' : 'Fill in the gaps'}
+                  </p>
+                  <p className="text-sm text-ink-soft">
+                    {retry.reviewing
+                      ? 'Green words are right. Red words are wrong or in the wrong place.'
+                      : 'Tap the words you need to complete the line.'}
+                  </p>
+                </div>
+                {retry.tries >= TRIES_BEFORE_ANSWER && (
+                  <button
+                    className="shrink-0 text-sm font-semibold text-ink-soft underline"
+                    onClick={() => settle(false)}
+                  >
+                    Show answer
+                  </button>
+                )}
+              </div>
+            )}
             {phase === 'intro' && (
               <button className="btn-brand" onClick={() => setPhase('lyrics')}>
                 Read the lyrics
@@ -288,6 +332,13 @@ export function Lesson({ songId, practice = false }) {
                 ex?.kind === 'pairs' ? (
                   <button className="btn-off" disabled>
                     Match all the pairs
+                  </button>
+                ) : retry?.reviewing ? (
+                  <button
+                    className="btn-brand"
+                    onClick={() => setRetry({ ...retry, reviewing: false })}
+                  >
+                    Try again
                   </button>
                 ) : (
                   <button

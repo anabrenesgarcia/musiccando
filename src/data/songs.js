@@ -1,4 +1,5 @@
 // Las canciones del curso: letra, traducción, gramática, cultura y preguntas.
+// `similar`: el mismo verso con un sinónimo cambiado; son las opciones falsas de "Which line do you hear?".
 
 import { levelIndex } from './levels.js';
 
@@ -22,26 +23,41 @@ export const SONGS = [
       {
         es: 'Los pollitos dicen pío, pío, pío',
         en: 'The little chicks say peep, peep, peep',
+        similar: ['Los pollitos cantan pío, pío, pío', 'Los pajaritos dicen pío, pío, pío'],
       },
       {
         es: 'cuando tienen hambre, cuando tienen frío',
         en: "when they're hungry, when they're cold",
+        similar: [
+          'cuando sienten hambre, cuando sienten frío',
+          'cuando tienen sed, cuando tienen frío',
+        ],
       },
       {
         es: 'La gallina busca el maíz y el trigo',
         en: 'The hen looks for corn and wheat',
+        similar: [
+          'La gallina encuentra el maíz y el trigo',
+          'La gallina busca el grano y el trigo',
+        ],
       },
       {
         es: 'les da la comida y les presta abrigo',
         en: 'she gives them food and keeps them warm',
+        similar: ['les da el alimento y les presta abrigo', 'les da la comida y les brinda abrigo'],
       },
       {
         es: 'Bajo sus dos alas, acurrucaditos',
         en: 'Under her two wings, all snuggled up',
+        similar: ['Debajo de sus alas, acurrucaditos', 'Bajo sus dos alas, abrigaditos'],
       },
       {
         es: 'duermen los pollitos hasta el otro día',
         en: 'the little chicks sleep until the next day',
+        similar: [
+          'descansan los pollitos hasta el otro día',
+          'duermen los pollitos hasta la mañana',
+        ],
       },
     ],
     grammar: {
@@ -99,26 +115,35 @@ export const SONGS = [
       {
         es: 'Arroz con leche, me quiero casar',
         en: 'Rice pudding, I want to get married',
+        similar: ['Arroz con leche, me voy a casar', 'Arroz con leche, me quiero enamorar'],
       },
       {
         es: 'con una señorita de San Nicolás',
         en: 'to a young lady from San Nicolás',
+        similar: ['con una muchacha de San Nicolás', 'con una jovencita de San Nicolás'],
       },
       {
         es: 'que sepa coser, que sepa bordar',
         en: 'who knows how to sew, who knows how to embroider',
+        similar: ['que pueda coser, que pueda bordar', 'que sepa tejer, que sepa bordar'],
       },
       {
         es: 'que sepa abrir la puerta para ir a jugar',
         en: 'who knows how to open the door to go out and play',
+        similar: [
+          'que pueda abrir la puerta para ir a jugar',
+          'que sepa abrir la puerta para salir a jugar',
+        ],
       },
       {
         es: 'Con esta sí, con esta no',
         en: 'With this one yes, with this one no',
+        similar: ['Con esa sí, con esa no', 'Con esta sí, con aquella no'],
       },
       {
         es: 'con esta señorita me caso yo',
         en: "this young lady is the one I'll marry",
+        similar: ['con esta muchacha me caso yo', 'con esta señorita me quedo yo'],
       },
     ],
     grammar: {
@@ -176,18 +201,25 @@ export const SONGS = [
       {
         es: 'El patio de mi casa es particular',
         en: 'The courtyard of my house is special',
+        similar: ['El patio de mi casa es especial', 'El jardín de mi casa es particular'],
       },
       {
         es: 'cuando llueve se moja como los demás',
         en: 'when it rains it gets wet like all the others',
+        similar: [
+          'cuando llueve se empapa como los demás',
+          'cuando llueve se moja igual que los demás',
+        ],
       },
       {
         es: 'Agáchate y vuélvete a agachar',
         en: 'Crouch down and crouch down again',
+        similar: ['Agáchate y vuélvete a levantar', 'Inclínate y vuélvete a inclinar'],
       },
       {
         es: 'que los agachaditos no saben bailar',
         en: "because the ones crouching down can't dance",
+        similar: ['que los agachaditos no pueden bailar', 'que los agachaditos no saben danzar'],
       },
     ],
     grammar: {
@@ -245,18 +277,22 @@ export const SONGS = [
       {
         es: 'La cucaracha, la cucaracha',
         en: 'The cockroach, the cockroach',
+        similar: ['La cucarachita, la cucarachita', 'La lagartija, la lagartija'],
       },
       {
         es: 'ya no puede caminar',
         en: "can't walk anymore",
+        similar: ['ya no puede andar', 'ya no quiere caminar'],
       },
       {
         es: 'porque no tiene, porque le falta',
         en: "because it doesn't have, because it's missing",
+        similar: ['porque no lleva, porque le falta', 'porque no tiene, porque necesita'],
       },
       {
         es: 'las dos patitas de atrás',
         en: 'its two little back legs',
+        similar: ['las dos piernitas de atrás', 'las dos patitas traseras'],
       },
     ],
     grammar: {
@@ -314,18 +350,34 @@ export const SONGS = [
       {
         es: 'Estas son las mañanitas que cantaba el rey David',
         en: 'These are the morning songs that King David used to sing',
+        similar: [
+          'Estas son las canciones que cantaba el rey David',
+          'Estas son las mañanitas que entonaba el rey David',
+        ],
       },
       {
         es: 'hoy por ser día de tu santo te las cantamos a ti',
         en: "today, because it's your saint's day, we sing them to you",
+        similar: [
+          'hoy por ser fiesta de tu santo te las cantamos a ti',
+          'hoy por ser día de tu santo te las dedicamos a ti',
+        ],
       },
       {
         es: 'Despierta, mi bien, despierta, mira que ya amaneció',
         en: 'Wake up, my dear, wake up, look, the day has dawned',
+        similar: [
+          'Despierta, mi amor, despierta, mira que ya amaneció',
+          'Despierta, mi bien, despierta, mira que ya es de día',
+        ],
       },
       {
         es: 'ya los pajarillos cantan, la luna ya se metió',
         en: 'the little birds are already singing, the moon has already set',
+        similar: [
+          'ya los pajaritos cantan, la luna ya se metió',
+          'ya los pajarillos cantan, la luna ya se escondió',
+        ],
       },
     ],
     grammar: {
@@ -383,18 +435,34 @@ export const SONGS = [
       {
         es: 'De colores, de colores se visten los campos en la primavera',
         en: 'In colours, in colours the fields dress up in spring',
+        similar: [
+          'De colores, de colores se llenan los campos en la primavera',
+          'De colores, de colores se visten los prados en la primavera',
+        ],
       },
       {
         es: 'De colores, de colores son los pajaritos que vienen de afuera',
         en: 'Colourful are the little birds that come from far away',
+        similar: [
+          'De colores, de colores son los pajarillos que vienen de afuera',
+          'De colores, de colores son los pajaritos que llegan de afuera',
+        ],
       },
       {
         es: 'De colores, de colores es el arco iris que vemos lucir',
         en: 'Colourful is the rainbow that we see shining',
+        similar: [
+          'De colores, de colores es el arco iris que vemos brillar',
+          'De colores, de colores es el arco iris que miramos lucir',
+        ],
       },
       {
         es: 'Y por eso los grandes amores de muchos colores me gustan a mí',
         en: "And that's why I love great loves of many colours",
+        similar: [
+          'Y por eso los grandes amores de muchos colores me encantan a mí',
+          'Y por eso los lindos amores de muchos colores me gustan a mí',
+        ],
       },
     ],
     grammar: {
@@ -452,18 +520,22 @@ export const SONGS = [
       {
         es: 'La Tarara, sí; la Tarara, no',
         en: 'La Tarara, yes; la Tarara, no',
+        similar: ['La Tarara, no; la Tarara, sí', 'La Tarara, sí; la Tarara, también'],
       },
       {
         es: 'la Tarara, niña, que la he visto yo',
         en: "la Tarara, girl, I've seen her myself",
+        similar: ['la Tarara, chica, que la he visto yo', 'la Tarara, niña, que la conozco yo'],
       },
       {
         es: 'Lleva la Tarara un vestido verde',
         en: 'La Tarara wears a green dress',
+        similar: ['Lleva la Tarara una falda verde', 'Luce la Tarara un vestido verde'],
       },
       {
         es: 'lleno de volantes y de cascabeles',
         en: 'full of ruffles and little bells',
+        similar: ['lleno de encajes y de cascabeles', 'lleno de volantes y de campanillas'],
       },
     ],
     grammar: {
@@ -521,26 +593,38 @@ export const SONGS = [
       {
         es: 'Antenoche fui a tu casa',
         en: 'The night before last I went to your house',
+        similar: ['Anoche fui a tu casa', 'Antenoche fui a tu hogar'],
       },
       {
         es: 'tres golpes le di al candado',
         en: 'I knocked three times on the padlock',
+        similar: ['tres toques le di al candado', 'tres golpes le di al cerrojo'],
       },
       {
         es: 'tú no sirves para amores',
         en: "you're no good at love",
+        similar: ['tú no vales para amores', 'tú no sirves para amar'],
       },
       {
         es: 'tienes el sueño pesado',
         en: 'you sleep too deeply',
+        similar: ['tienes el sueño profundo', 'tienes el sueño ligero'],
       },
       {
         es: '¡Ay, Sandunga, Sandunga, mamá, por Dios!',
         en: 'Ay, Sandunga, Sandunga, darling, for God’s sake!',
+        similar: [
+          '¡Ay, Sandunga, Sandunga, mamá, por favor!',
+          '¡Ay, Sandunga, Sandunga, cariño, por Dios!',
+        ],
       },
       {
         es: 'Sandunga, no seas ingrata, mamá de mi corazón',
         en: "Sandunga, don't be ungrateful, darling of my heart",
+        similar: [
+          'Sandunga, no seas cruel, mamá de mi corazón',
+          'Sandunga, no seas ingrata, mamá de mi alma',
+        ],
       },
     ],
     grammar: {
@@ -602,18 +686,31 @@ export const SONGS = [
       {
         es: 'Para bailar la bamba se necesita una poca de gracia',
         en: 'To dance la bamba you need a little bit of grace',
+        similar: [
+          'Para bailar la bamba se requiere una poca de gracia',
+          'Para bailar la bamba hace falta una poca de gracia',
+        ],
       },
       {
         es: "una poca de gracia pa' mí, pa' ti, y arriba y arriba",
         en: 'a little grace for me, for you, and up and up',
+        similar: [
+          "una poca de gracia pa' mí, pa' ti, y más y más arriba",
+          "una pizca de gracia pa' mí, pa' ti, y arriba y arriba",
+        ],
       },
       {
         es: 'Ay, arriba y arriba, por ti seré, por ti seré',
         en: "Ay, up and up, for you I'll be, for you I'll be",
+        similar: [
+          'Ay, arriba y arriba, por ti iré, por ti iré',
+          'Ay, arriba y arriba, por ti lo haré, por ti lo haré',
+        ],
       },
       {
         es: 'Yo no soy marinero, soy capitán',
         en: "I'm not a sailor, I'm a captain",
+        similar: ['Yo no soy pescador, soy capitán', 'Yo no soy navegante, soy capitán'],
       },
     ],
     grammar: {
@@ -671,18 +768,34 @@ export const SONGS = [
       {
         es: 'Todos me dicen el negro, llorona, negro pero cariñoso',
         en: "Everyone calls me 'el negro', llorona, dark but affectionate",
+        similar: [
+          'Todos me llaman el negro, llorona, negro pero cariñoso',
+          'Todos me dicen el negro, llorona, negro pero amoroso',
+        ],
       },
       {
         es: 'Yo soy como el chile verde, llorona, picante pero sabroso',
         en: "I'm like the green chilli, llorona, spicy but tasty",
+        similar: [
+          'Yo soy como el chile verde, llorona, picoso pero sabroso',
+          'Yo soy como el chile verde, llorona, picante pero delicioso',
+        ],
       },
       {
         es: '¡Ay de mí, llorona, llorona de azul celeste!',
         en: 'Woe is me, llorona, llorona in sky blue!',
+        similar: [
+          '¡Pobre de mí, llorona, llorona de azul celeste!',
+          '¡Ay de mí, llorona, llorona de azul marino!',
+        ],
       },
       {
         es: 'Y aunque la vida me cueste, llorona, no dejaré de quererte',
         en: "And even if it costs me my life, llorona, I won't stop loving you",
+        similar: [
+          'Y aunque la vida me cueste, llorona, no dejaré de amarte',
+          'Y aunque la vida me cueste, llorona, no pararé de quererte',
+        ],
       },
     ],
     grammar: {
@@ -744,26 +857,50 @@ export const SONGS = [
       {
         es: 'Yo nací en una ribera del Arauca vibrador',
         en: 'I was born on a bank of the vibrant Arauca river',
+        similar: [
+          'Yo nací en una orilla del Arauca vibrador',
+          'Yo crecí en una ribera del Arauca vibrador',
+        ],
       },
       {
         es: 'soy hermano de la espuma, de las garzas, de las rosas y del sol',
         en: "I'm a brother of the foam, of the herons, of the roses and the sun",
+        similar: [
+          'soy amigo de la espuma, de las garzas, de las rosas y del sol',
+          'soy hermano de la espuma, de las garzas, de las flores y del sol',
+        ],
       },
       {
         es: 'Me arrulló la viva diana de la brisa en el palmar',
         en: 'The lively reveille of the breeze in the palm grove lulled me',
+        similar: [
+          'Me durmió la viva diana de la brisa en el palmar',
+          'Me arrulló la viva diana del viento en el palmar',
+        ],
       },
       {
         es: 'y por eso tengo el alma como el alma primorosa del cristal',
         en: "and that's why my soul is like the delicate soul of crystal",
+        similar: [
+          'y por eso tengo el alma como el alma delicada del cristal',
+          'y por eso llevo el alma como el alma primorosa del cristal',
+        ],
       },
       {
         es: 'Amo, lloro, canto, sueño con claveles de pasión',
         en: 'I love, I cry, I sing, I dream of carnations of passion',
+        similar: [
+          'Amo, lloro, canto, sueño con flores de pasión',
+          'Amo, sufro, canto, sueño con claveles de pasión',
+        ],
       },
       {
         es: 'para ornar las rubias crines del potro de mi amador',
         en: "to adorn the blond mane of my beloved's colt",
+        similar: [
+          'para adornar las rubias crines del potro de mi amador',
+          'para ornar las doradas crines del potro de mi amador',
+        ],
       },
     ],
     grammar: {
@@ -821,26 +958,50 @@ export const SONGS = [
       {
         es: 'Yo soy un hombre sincero de donde crece la palma',
         en: 'I am a sincere man from where the palm tree grows',
+        similar: [
+          'Yo soy un hombre honesto de donde crece la palma',
+          'Yo soy un hombre sincero de donde nace la palma',
+        ],
       },
       {
         es: 'y antes de morirme quiero echar mis versos del alma',
         en: 'and before I die I want to pour out the verses of my soul',
+        similar: [
+          'y antes de morirme quiero lanzar mis versos del alma',
+          'y antes de marcharme quiero echar mis versos del alma',
+        ],
       },
       {
         es: 'Mi verso es de un verde claro y de un carmín encendido',
         en: 'My verse is a light green and a burning crimson',
+        similar: [
+          'Mi verso es de un verde suave y de un carmín encendido',
+          'Mi verso es de un verde claro y de un carmín brillante',
+        ],
       },
       {
         es: 'mi verso es un ciervo herido que busca en el monte amparo',
         en: 'my verse is a wounded deer seeking shelter in the hills',
+        similar: [
+          'mi verso es un venado herido que busca en el monte amparo',
+          'mi verso es un ciervo herido que busca en el monte refugio',
+        ],
       },
       {
         es: 'Cultivo una rosa blanca, en junio como en enero',
         en: 'I grow a white rose, in June as in January',
+        similar: [
+          'Siembro una rosa blanca, en junio como en enero',
+          'Cultivo una flor blanca, en junio como en enero',
+        ],
       },
       {
         es: 'para el amigo sincero que me da su mano franca',
         en: 'for the sincere friend who gives me his honest hand',
+        similar: [
+          'para el amigo honesto que me da su mano franca',
+          'para el amigo sincero que me ofrece su mano franca',
+        ],
       },
     ],
     grammar: {

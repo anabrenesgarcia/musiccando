@@ -94,7 +94,7 @@ export function LessonComplete({ song, result, accuracy, karaoke, onClose, pract
           <ResultStat
             color="#E8553D"
             label="Singing"
-            value={`${karaoke}%`}
+            value={karaoke === null ? 'Skipped' : `${karaoke}%`}
             icon={<span>🎤</span>}
           />
         )}

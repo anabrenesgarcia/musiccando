@@ -12,6 +12,7 @@ import { canRecognize, listen, markSungWords, scoreSinging, speak } from '../../
 import { useProgress } from '../../store/useProgress.js';
 
 export function Karaoke({ lines, onDone }) {
+  const [started, setStarted] = useState(false);
   const [lineIndex, setLineIndex] = useState(0);
   const [phase, setPhase] = useState('idle');
   const [heard, setHeard] = useState('');
@@ -53,17 +54,41 @@ export function Karaoke({ lines, onDone }) {
       );
     }
   };
+  // K es null si se salta la línea; las líneas saltadas no cuentan en la nota.
   const nextLine = (K) => {
-    const P = [...scores, K];
+    const P = K === null ? scores : [...scores, K];
     setScores(P);
     setPhase('idle');
     setHeard('');
+    setError(null);
     if (lineIndex + 1 >= lines.length) {
-      onDone(Math.round(P.reduce((k, U) => k + U, 0) / P.length));
+      onDone(P.length ? Math.round(P.reduce((k, U) => k + U, 0) / P.length) : null);
     } else {
       setLineIndex(lineIndex + 1);
     }
   };
+  if (!started) {
+    return (
+      <div className="flex flex-1 flex-col items-center text-center">
+        <div className="my-auto">
+          <p className="text-7xl">🎤</p>
+          <h2 className="mt-4 text-3xl font-bold">Do you want to sing?</h2>
+          <p className="mt-2 text-ink-soft">
+            {`Sing ${lines.length} lines of the song and get a score. If you'd rather not, skip it: you won't lose any stars.`}
+          </p>
+        </div>
+        <div className="grid w-full gap-3 pt-6">
+          <button className="btn-brand" onClick={() => setStarted(true)}>
+            <MicIcon className="size-5" />
+            {' Sing it'}
+          </button>
+          <button className="btn-ghost" onClick={() => onDone(null)}>
+            Skip it
+          </button>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="flex flex-1 flex-col">
       <div className="flex items-center justify-between">
@@ -170,10 +195,10 @@ export function Karaoke({ lines, onDone }) {
         )}
         {canSing && !micBlocked && phase === 'idle' && (
           <button
-            onClick={() => nextLine(0)}
+            onClick={() => nextLine(null)}
             className="text-sm font-semibold text-ink-soft underline"
           >
-            Can't sing right now — skip
+            Skip this line
           </button>
         )}
       </div>

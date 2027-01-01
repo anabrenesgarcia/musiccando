@@ -95,9 +95,11 @@ export function buildLessonExercises(song) {
   }
   if (song.lines.length >= 3) {
     const m = longLines[0] ?? song.lines[0];
-    const y = shuffle(song.lines.filter((line) => line !== m))
-      .slice(0, 2)
-      .map((x) => x.es);
+    const y =
+      m.similar ??
+      shuffle(song.lines.filter((line) => line !== m))
+        .slice(0, 2)
+        .map((x) => x.es);
     exercises.push({
       kind: 'listen',
       line: m.es,
@@ -217,6 +219,37 @@ export function isCorrect(ex, value, order) {
     case 'pairs':
       return value === 'done';
   }
+}
+
+// Alinea la frase del alumno con la correcta. Devuelve un hueco por cada palabra correcta:
+// la posición de la palabra del alumno que va bien ahí, o null si falta.
+export function alignBuildWords(ex, value) {
+  const given = value.map(normalizeForCompare);
+  const target = ex.line.split(' ').map(normalizeForCompare);
+  const common = Array.from({ length: given.length + 1 }, () => Array(target.length + 1).fill(0));
+  for (let i = given.length - 1; i >= 0; i--) {
+    for (let j = target.length - 1; j >= 0; j--) {
+      common[i][j] =
+        given[i] === target[j]
+          ? common[i + 1][j + 1] + 1
+          : Math.max(common[i + 1][j], common[i][j + 1]);
+    }
+  }
+  const slots = target.map(() => null);
+  let i = 0;
+  let j = 0;
+  while (i < given.length && j < target.length) {
+    if (given[i] === target[j]) {
+      slots[j] = i;
+      i++;
+      j++;
+    } else if (common[i + 1][j] >= common[i][j + 1]) {
+      i++;
+    } else {
+      j++;
+    }
+  }
+  return slots;
 }
 
 export function correctAnswerText(ex) {

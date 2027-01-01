@@ -166,7 +166,9 @@ export const useProgress = create()(
       completeLesson: ({ songId, correct, total, karaoke, words }) => {
         const state = get();
         const accuracy = total ? correct / total : 0;
-        const stars = accuracy >= 0.95 && karaoke >= 70 ? 3 : accuracy >= 0.75 ? 2 : 1;
+        // karaoke es null si el alumno decidió no cantar: no le quita estrellas.
+        const sangWell = karaoke === null || karaoke >= 70;
+        const stars = accuracy >= 0.95 && sangWell ? 3 : accuracy >= 0.75 ? 2 : 1;
         const previous = state.progress[songId];
         const firstTime = !previous;
         const xpEarned =
@@ -195,7 +197,7 @@ export const useProgress = create()(
               stars: Math.max(previous?.stars ?? 0, stars),
               best: Math.max(previous?.best ?? 0, Math.round(accuracy * 100)),
               completions: (previous?.completions ?? 0) + 1,
-              karaoke: Math.max(previous?.karaoke ?? 0, karaoke),
+              karaoke: Math.max(previous?.karaoke ?? 0, karaoke ?? 0),
             },
           },
         });

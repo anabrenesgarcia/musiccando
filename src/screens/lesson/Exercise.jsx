@@ -19,7 +19,7 @@ function OptionButton({ text, selected, onClick, locked, spanish = false }) {
   );
 }
 
-export function Exercise({ ex, value, setValue, locked, order }) {
+export function Exercise({ ex, value, setValue, locked, order, retry }) {
   return (
     <div className="flex flex-1 flex-col">
       <h2 className="text-[22px] leading-tight font-semibold">
@@ -112,7 +112,7 @@ export function Exercise({ ex, value, setValue, locked, order }) {
           </>
         )}
         {ex.kind === 'build' && (
-          <BuildExercise ex={ex} value={value} setValue={setValue} locked={locked} />
+          <BuildExercise ex={ex} setValue={setValue} locked={locked} retry={retry} />
         )}
         {ex.kind === 'pairs' && <PairsExercise ex={ex} setValue={setValue} />}
       </div>
