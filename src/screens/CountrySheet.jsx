@@ -1,4 +1,5 @@
 import { BottomSheet } from '../components/BottomSheet.jsx';
+import { InstrumentIcon } from '../components/InstrumentIcon.jsx';
 import { findCountry } from '../data/countries.js';
 import { findInstrument } from '../data/instruments.js';
 import { SONGS } from '../data/songs.js';
@@ -72,7 +73,7 @@ export function CountrySheet({ id, onClose }) {
               }
               className={`rounded-full px-3 py-2 text-sm font-semibold ${x ? 'bg-blush text-brand' : 'bg-black/5 text-black/40'}`}
             >
-              {y.emoji} {y.name} {!x && '🔒'}
+              <InstrumentIcon instrument={y} /> {y.name} {!x && '🔒'}
             </button>
           );
         })}

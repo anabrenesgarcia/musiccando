@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { BottomSheet } from '../components/BottomSheet.jsx';
+import { InstrumentIcon } from '../components/InstrumentIcon.jsx';
 import { COUNTRIES, findCountry } from '../data/countries.js';
 import { FAMILY_IN_ENGLISH, findInstrument } from '../data/instruments.js';
 import { sfx } from '../lib/sounds.js';
@@ -38,7 +39,7 @@ export function InstrumentSheet({ id, onClose }) {
         <span
           className={`grid size-24 shrink-0 place-items-center rounded-3xl bg-blush text-6xl ${isUnlocked ? '' : 'grayscale'}`}
         >
-          {instrument.emoji}
+          <InstrumentIcon instrument={instrument} />
         </span>
         <div>
           <p className="text-sm font-bold text-coral uppercase">
@@ -81,8 +82,7 @@ export function InstrumentSheet({ id, onClose }) {
           </a>
           <div className="mt-5 rounded-2xl bg-cream p-4">
             <p className="font-semibold">
-              {t('instrument.quiz')}{' '}
-              {quizPassed && '✅'}
+              {t('instrument.quiz')} {quizPassed && '✅'}
             </p>
             <div className="mt-3 grid gap-2">
               {quizOptions.map((quizOption) => {

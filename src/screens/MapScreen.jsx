@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Lock as LockIcon } from 'lucide-react';
 import { Header } from '../components/Header.jsx';
+import { InstrumentIcon } from '../components/InstrumentIcon.jsx';
 import { COUNTRIES } from '../data/countries.js';
 import { INSTRUMENTS } from '../data/instruments.js';
 import { sfx } from '../lib/sounds.js';
@@ -79,12 +80,7 @@ export function MapScreen() {
         {view === 'map' ? (
           <>
             <div className="relative mx-4 mt-4 overflow-hidden rounded-3xl bg-gradient-to-b from-sky-100 to-sky-50 shadow-inner">
-              <svg
-                viewBox="0 0 100 130"
-                className="w-full"
-                role="img"
-                aria-label={t('map.aria')}
-              >
+              <svg viewBox="0 0 100 130" className="w-full" role="img" aria-label={t('map.aria')}>
                 {LAND_DOTS.map(([f, m], y) => (
                   <circle key={y} cx={f} cy={m} r="0.75" fill="#A8323A" opacity="0.18" />
                 ))}
@@ -163,9 +159,7 @@ export function MapScreen() {
                 ))}
               </svg>
             </div>
-            <p className="px-5 pt-3 text-center text-sm text-ink-soft">
-              {t('map.help')}
-            </p>
+            <p className="px-5 pt-3 text-center text-sm text-ink-soft">{t('map.help')}</p>
             <ul className="mt-4 grid grid-cols-2 gap-2.5 px-4">
               {COUNTRIES.map((country) => (
                 <li key={country.id}>
@@ -211,7 +205,7 @@ export function MapScreen() {
                       <span className="absolute top-1.5 right-1.5 text-xs">✅</span>
                     )}
                     <span className={`text-4xl ${m ? '' : 'opacity-30 grayscale'}`}>
-                      {instrument.emoji}
+                      <InstrumentIcon instrument={instrument} />
                     </span>
                     <span
                       className={`mt-1.5 text-[13px] leading-tight font-semibold ${m ? '' : 'text-black/40'}`}
