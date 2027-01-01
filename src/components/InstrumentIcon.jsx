@@ -119,7 +119,75 @@ function Cajon() {
   );
 }
 
-const DRAWINGS = { cajon: Cajon, guitarra: GuitarraEspanola, vihuela: Vihuela };
+// Dos pares de castañuelas de madera con su cordón.
+function Castanuelas() {
+  return (
+    <Drawing>
+      <g strokeLinejoin="round">
+        <path
+          d="M17 17C14 3 30 1 28.5 13M44 28C42 13 59 14 56.5 31"
+          fill="none"
+          stroke="#E0392B"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+        <g transform="translate(20 29) rotate(-14)">
+          <path
+            d="M-7 -11c0-4 3-5 4.500-3 1 1.500 4 1.500 5 0 1.500-2 4.500-1 4.500 3 0 2 7 5 7 13C14 11 8 17 0 17S-14 11-14 2c0-8 7-11 7-13z"
+            transform="translate(4 -1.500) rotate(12)"
+            fill="#4A2410"
+            stroke="#2F140A"
+            strokeWidth="1.400"
+          />
+          <path
+            d="M-7 -11c0-4 3-5 4.500-3 1 1.500 4 1.500 5 0 1.500-2 4.500-1 4.500 3 0 2 7 5 7 13C14 11 8 17 0 17S-14 11-14 2c0-8 7-11 7-13z"
+            fill="#8E3B1F"
+            stroke="#2F140A"
+            strokeWidth="1.400"
+          />
+          <path
+            d="M-9 3c0-4 2.500-7 6-8"
+            fill="none"
+            stroke="#D08A5E"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+          <path d="M-5 -10.500h10" stroke="#E0392B" strokeWidth="2" strokeLinecap="round" />
+        </g>
+        <g transform="translate(43 42) rotate(14)">
+          <path
+            d="M-7 -11c0-4 3-5 4.500-3 1 1.500 4 1.500 5 0 1.500-2 4.500-1 4.500 3 0 2 7 5 7 13C14 11 8 17 0 17S-14 11-14 2c0-8 7-11 7-13z"
+            transform="translate(4 -1.500) rotate(12)"
+            fill="#4A2410"
+            stroke="#2F140A"
+            strokeWidth="1.400"
+          />
+          <path
+            d="M-7 -11c0-4 3-5 4.500-3 1 1.500 4 1.500 5 0 1.500-2 4.500-1 4.500 3 0 2 7 5 7 13C14 11 8 17 0 17S-14 11-14 2c0-8 7-11 7-13z"
+            fill="#8E3B1F"
+            stroke="#2F140A"
+            strokeWidth="1.400"
+          />
+          <path
+            d="M-9 3c0-4 2.500-7 6-8"
+            fill="none"
+            stroke="#D08A5E"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+          <path d="M-5 -10.500h10" stroke="#E0392B" strokeWidth="2" strokeLinecap="round" />
+        </g>
+      </g>
+    </Drawing>
+  );
+}
+
+const DRAWINGS = {
+  cajon: Cajon,
+  castanuelas: Castanuelas,
+  guitarra: GuitarraEspanola,
+  vihuela: Vihuela,
+};
 
 export function InstrumentIcon({ instrument }) {
   const Art = DRAWINGS[instrument.id];
