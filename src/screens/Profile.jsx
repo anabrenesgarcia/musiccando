@@ -16,6 +16,7 @@ import { unlockedInstruments, useProgress } from '../store/useProgress.js';
 import { useUI } from '../store/useUI.js';
 import { LanguagePicker } from '../components/LanguagePicker.jsx';
 import { useLocale, useT } from '../lib/i18n.js';
+import { InstrumentIcon } from '../components/InstrumentIcon.jsx';
 
 export function Profile({ onRetest }) {
   const t = useT();
@@ -73,7 +74,7 @@ export function Profile({ onRetest }) {
       ok: wordsFound >= 50,
     },
     {
-      emoji: '🎸',
+      emoji: <InstrumentIcon instrument={{ id: 'guitarra' }} />,
       title: t('achievement.instruments.title'),
       desc: t('achievement.instruments.desc'),
       ok: unlockedInstruments(state.xp).length >= 8,
@@ -124,7 +125,11 @@ export function Profile({ onRetest }) {
             label={t('profile.words')}
           />
           <StatCard
-            icon={<span className="text-2xl">🎸</span>}
+            icon={
+              <span className="text-2xl">
+                <InstrumentIcon instrument={{ id: 'guitarra' }} />
+              </span>
+            }
             value={`${unlockedInstruments(state.xp).length}/${INSTRUMENTS.length}`}
             label={t('profile.instruments')}
           />
@@ -277,9 +282,7 @@ export function Profile({ onRetest }) {
               {t('profile.resetAll')}
             </button>
           )}
-          <p className="mt-4 text-xs text-ink-soft">
-            {t('profile.saved')}
-          </p>
+          <p className="mt-4 text-xs text-ink-soft">{t('profile.saved')}</p>
         </div>
       </div>
     </>

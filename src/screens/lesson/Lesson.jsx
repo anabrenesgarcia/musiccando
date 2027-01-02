@@ -22,6 +22,7 @@ import { ExerciseFooter, FOOTER_COLORS } from './ExerciseFooter.jsx';
 import { Karaoke } from './Karaoke.jsx';
 import { LessonComplete } from './LessonComplete.jsx';
 import { LessonFrame } from './LessonFrame.jsx';
+import { SongIcon } from '../../components/InstrumentIcon.jsx';
 
 // Lección normal y práctica de palabras (sin songId). Las canciones con ficha en
 // data/methods.js usan MethodLesson.
@@ -209,7 +210,7 @@ export function Lesson({ songId }) {
               {song.genre}
             </p>
             <h2 className="mt-1 text-[28px] leading-tight font-bold">
-              {song.emoji} {song.title}
+              <SongIcon song={song} /> {song.title}
             </h2>
             <p className="mb-4 text-[15px] text-ink-soft">
               {song.performer}

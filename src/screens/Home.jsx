@@ -16,6 +16,7 @@ import { sfx } from '../lib/sounds.js';
 import { isSongUnlocked, nextSong, useProgress, xpToday } from '../store/useProgress.js';
 import { useUI } from '../store/useUI.js';
 import { useLocale, useT } from '../lib/i18n.js';
+import { SongIcon } from '../components/InstrumentIcon.jsx';
 
 const PATH_OFFSETS = [0, 52, 78, 52, 0, -52, -78, -52];
 
@@ -176,7 +177,11 @@ export function Home() {
                               : undefined
                           }
                         >
-                          {B ? z.emoji : <LockIcon className="size-8 text-black/30" />}
+                          {B ? (
+                            <SongIcon song={z} />
+                          ) : (
+                            <LockIcon className="size-8 text-black/30" />
+                          )}
                         </button>
                         {G && (
                           <div className="absolute top-[64px] left-1/2 flex -translate-x-1/2">
@@ -225,7 +230,7 @@ export function Home() {
                 background: selectedSong.color + '33',
               }}
             >
-              {selectedSong.emoji}
+              <SongIcon song={selectedSong} />
             </div>
             <h3 className="mt-3 text-2xl font-bold">{selectedSong.title}</h3>
             <p className="text-ink-soft">
@@ -237,8 +242,7 @@ export function Home() {
             </p>
             {state.progress[selectedSong.id] && (
               <p className="mt-2 font-semibold text-amber-600">
-                {'⭐'.repeat(state.progress[selectedSong.id].stars)}
-                {' '}
+                {'⭐'.repeat(state.progress[selectedSong.id].stars)}{' '}
                 {t('home.best', { best: state.progress[selectedSong.id].best })}
               </p>
             )}
@@ -281,7 +285,7 @@ export function Home() {
           SONGS_BY_LEVEL.filter((T) => T.level === guideLevel).map((T) => (
             <div key={T.id} className="mb-4 rounded-2xl bg-cream p-4">
               <p className="text-xs font-bold tracking-wide text-coral uppercase">
-                {T.emoji} {T.title}
+                <SongIcon song={T} /> {T.title}
               </p>
               <p className="mt-1 font-display text-lg font-semibold">{T.grammar.title}</p>
               <p className="mt-1 text-[15px] text-ink-soft">{T.grammar.explain}</p>

@@ -70,9 +70,14 @@ export function MapScreen() {
             onClick={() => setView(f)}
             className={`rounded-xl py-2.5 text-sm font-bold ${view === f ? 'bg-brand text-white' : 'text-ink-soft'}`}
           >
-            {f === 'map'
-              ? t('map.map')
-              : t('map.instruments', { count: `${unlocked.length}/${INSTRUMENTS.length}` })}
+            {f === 'map' ? (
+              t('map.map')
+            ) : (
+              <>
+                <InstrumentIcon instrument={{ id: 'guitarra' }} />{' '}
+                {t('map.instruments', { count: `${unlocked.length}/${INSTRUMENTS.length}` })}
+              </>
+            )}
           </button>
         ))}
       </div>

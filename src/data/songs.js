@@ -1780,6 +1780,7 @@ export const SONGS = [
     level: 'B1',
     youtubeId: 'IFuHi2kK5D0',
     emoji: '🪕',
+    instrument: 'jarana',
     color: '#D35400',
     intro:
       "Centuries before rock'n'roll, 'La bamba' was a son jarocho from Veracruz, danced on a wooden platform at weddings. Learn the impersonal 'se' and the future.",

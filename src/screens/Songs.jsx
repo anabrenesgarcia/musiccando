@@ -11,6 +11,7 @@ import { SONGS } from '../data/songs.js';
 import { isSongUnlocked, useProgress } from '../store/useProgress.js';
 import { useUI } from '../store/useUI.js';
 import { useT } from '../lib/i18n.js';
+import { SongIcon } from '../components/InstrumentIcon.jsx';
 
 const playlistUrl = (songs) =>
   `https://www.youtube.com/watch_videos?video_ids=${songs.map((song) => song.youtubeId).join(',')}`;
@@ -131,7 +132,7 @@ export function Songs() {
                       background: song.color + '30',
                     }}
                   >
-                    {song.emoji}
+                    <SongIcon song={song} />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-display text-[17px] font-semibold">

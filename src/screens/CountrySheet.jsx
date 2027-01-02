@@ -1,5 +1,5 @@
 import { BottomSheet } from '../components/BottomSheet.jsx';
-import { InstrumentIcon } from '../components/InstrumentIcon.jsx';
+import { InstrumentIcon, SongIcon } from '../components/InstrumentIcon.jsx';
 import { findCountry } from '../data/countries.js';
 import { findInstrument } from '../data/instruments.js';
 import { SONGS } from '../data/songs.js';
@@ -93,7 +93,9 @@ export function CountrySheet({ id, onClose }) {
                 }
                 className="chip flex w-full items-center gap-3"
               >
-                <span className="text-2xl">{song.emoji}</span>
+                <span className="text-2xl">
+                  <SongIcon song={song} />
+                </span>
                 <span className="flex-1 font-display font-semibold">{song.title}</span>
                 <span className="rounded-lg bg-blush px-2 py-0.5 text-xs font-bold text-brand">
                   {song.level}

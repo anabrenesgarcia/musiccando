@@ -8,6 +8,7 @@ import { shareSong } from '../lib/share.js';
 import { isSongUnlocked, useProgress } from '../store/useProgress.js';
 import { useUI } from '../store/useUI.js';
 import { useT } from '../lib/i18n.js';
+import { SongIcon } from '../components/InstrumentIcon.jsx';
 
 export function SongDetail({ songId }) {
   const t = useT();
@@ -29,7 +30,7 @@ export function SongDetail({ songId }) {
         }}
       >
         <span className="pointer-events-none absolute -right-4 -bottom-6 text-[120px] opacity-25">
-          {song.emoji}
+          <SongIcon song={song} />
         </span>
         <div className="relative flex items-center justify-between">
           <button

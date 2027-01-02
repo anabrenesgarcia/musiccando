@@ -13,6 +13,7 @@ import { shareSong } from '../../lib/share.js';
 import { useProgress } from '../../store/useProgress.js';
 import { useUI } from '../../store/useUI.js';
 import { useT } from '../../lib/i18n.js';
+import { InstrumentIcon, SongIcon } from '../../components/InstrumentIcon.jsx';
 
 export function LessonComplete({ song, result, accuracy, karaoke, onClose, practice }) {
   const t = useT();
@@ -35,7 +36,7 @@ export function LessonComplete({ song, result, accuracy, karaoke, onClose, pract
         }}
         className="text-8xl"
       >
-        {practice ? '💪' : (song?.emoji ?? '🎉')}
+        {practice ? '💪' : song ? <SongIcon song={song} /> : '🎉'}
       </motion.div>
       <h2 className="mt-4 text-3xl font-bold text-brand">
         {practice ? '¡Práctica completada!' : '¡Canción completada!'}
@@ -120,7 +121,7 @@ export function LessonComplete({ song, result, accuracy, karaoke, onClose, pract
               key={newInstrument}
               className="mt-3 rounded-2xl bg-white px-4 py-3 font-semibold shadow"
             >
-              {x.emoji} {t('complete.instrument', { name: x.name })}
+              <InstrumentIcon instrument={x} /> {t('complete.instrument', { name: x.name })}
             </p>
           );
         } else {

@@ -655,8 +655,8 @@ export const UI = {
     en: '🗺️ Map',
   },
   'map.instruments': {
-    es: '🎸 Instrumentos {count}',
-    en: '🎸 Instruments {count}',
+    es: 'Instrumentos {count}',
+    en: 'Instruments {count}',
   },
   'map.aria': {
     es: 'Mapa de España y Latinoamérica',
