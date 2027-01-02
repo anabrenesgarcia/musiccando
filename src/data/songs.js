@@ -3012,6 +3012,501 @@ export const SONGS = [
       },
     ],
   },
+  {
+    id: 'conde-olinos',
+    title: 'Romance del conde Olinos',
+    performer: 'Joaquín Díaz',
+    origin: 'Traditional ballad (Spain)',
+    country: 'espana',
+    genre: 'Romance',
+    level: 'B2',
+    youtubeId: 'mon5uRklIBM',
+    emoji: '🏰',
+    color: '#4A6FA5',
+    intro:
+      'A count sings by the sea at dawn and a queen hears him from her palace. Step into a medieval love story and learn to paint a scene that is moving.',
+    culture:
+      "Romances are story-songs that passed from parents to children for centuries. This one also exists in many versions in Latin America and among Sephardic Jews. In the song the queen has the count killed, the princess dies of love, and the two come back as plants and birds. Joaquín Díaz, one of Spain's great folklorists, sings a version collected in Mojados (Valladolid) and introduces the story first, so the song starts at about 1:30. This lesson uses the beginning. Notice 'la mar': poets and sailors often make mar feminine.",
+    lines: [
+      {
+        es: 'Madrugaba el conde Olinos,',
+        en: 'Count Olinos was up at dawn,',
+        similar: ['Madrugaba el rey Olinos,', 'Cabalgaba el conde Olinos,'],
+      },
+      {
+        es: 'mañanita de San Juan,',
+        en: "on St John's Day morning,",
+        similar: ['mañanita de San Blas,', 'nochecita de San Juan,'],
+      },
+      {
+        es: 'a dar agua a su caballo',
+        en: 'to give water to his horse',
+        similar: ['a dar hierba a su caballo', 'a dar agua a su rebaño'],
+      },
+      {
+        es: 'a las orillas del mar.',
+        en: 'on the shores of the sea.',
+        similar: ['a la orilla del canal.', 'a las arenas del mar.'],
+      },
+      {
+        es: 'Mientras el caballo bebe,',
+        en: 'While the horse drinks,',
+        similar: ['Mientras el caballo duerme,', 'Cuando el caballo no bebe,'],
+      },
+      {
+        es: 'canta un hermoso cantar;',
+        en: 'he sings a beautiful song;',
+        similar: ['canta un antiguo cantar;', 'oye un hermoso cantar;'],
+      },
+      {
+        es: 'las aves que iban volando',
+        en: 'the birds that were flying by',
+        similar: ['las aves que iban cantando', 'las naves que iban pasando'],
+      },
+      {
+        es: 'se paraban a escuchar.',
+        en: 'would stop to listen.',
+        similar: ['se paraban a cantar.', 'se posaban a escuchar.'],
+      },
+      {
+        es: 'La reina lo estaba oyendo',
+        en: 'The queen was hearing him',
+        similar: ['La reina lo estaba viendo', 'La niña lo estaba oyendo'],
+      },
+      {
+        es: 'desde su palacio real:',
+        en: 'from her royal palace:',
+        similar: ['desde su jardín real:', 'detrás de su ventanal:'],
+      },
+      {
+        es: '—Mira, hija, cómo canta',
+        en: '"See, daughter, how she sings,',
+        similar: ['—Mira, hija, cómo nada', '—Oye, hija, cómo canta'],
+      },
+      {
+        es: 'la sirena de la mar.',
+        en: 'the mermaid of the sea."',
+        similar: ['la doncella de la mar.', 'la sirena del lugar.'],
+      },
+      {
+        es: '—No es la sirenita, madre,',
+        en: '"It is not the little mermaid, mother,',
+        similar: ['—Sí es la sirenita, madre,', '—No es la princesita, madre,'],
+      },
+      {
+        es: 'que esa tiene otro cantar;',
+        en: 'for she has a different song;',
+        similar: ['que esa tiene otro lugar;', 'que esa tiene un buen cantar;'],
+      },
+      {
+        es: 'es la voz del conde Olinos,',
+        en: 'it is the voice of Count Olinos,',
+        similar: ['es la voz del rey Olinos,', 'es la flor del conde Olinos,'],
+      },
+      {
+        es: 'que me canta a mí un cantar.',
+        en: 'who is singing a song to me."',
+        similar: ['que te canta a ti un cantar.', 'que me manda a mí un cantar.'],
+      },
+    ],
+    grammar: {
+      title: 'Ir / estar + gerund in the imperfect',
+      explain:
+        'ESTABA + gerund shows an action in progress: la reina lo estaba oyendo. IBA + gerund adds movement or gradual progress: las aves que iban volando (flying along). The plain imperfect gives the repeated or background action: se paraban a escuchar.',
+      examples: [
+        {
+          es: 'Yo iba caminando y cantando.',
+          en: 'I was walking along, singing.',
+        },
+        {
+          es: 'Poco a poco iba entendiendo la historia.',
+          en: 'Little by little I was understanding the story.',
+        },
+      ],
+      check: {
+        q: 'Complete: Poco a poco, los invitados ____.',
+        options: ['iban llegando', 'iban llegado', 'estaban llegar'],
+        answer: 0,
+        explain: 'IR (imperfect) + gerund: iban llegando = they were gradually arriving.',
+      },
+    },
+    questions: [
+      {
+        q: 'Who does the queen think is singing?',
+        options: ['A mermaid', 'Her husband', 'A bird'],
+        answer: 0,
+        explain: "'Mira, hija, cómo canta la sirena de la mar'.",
+      },
+      {
+        q: 'Why is the daughter sure it is not a mermaid?',
+        options: [
+          "A mermaid's song is different",
+          'She can see the count',
+          'Mermaids do not exist',
+        ],
+        answer: 0,
+        explain: "'Que esa tiene otro cantar': here QUE means 'because, for'.",
+      },
+    ],
+  },
+  {
+    id: 'la-bayamesa',
+    title: 'La bayamesa',
+    performer: 'Eduardo Sosa, Annie Garcés y Luis Franco',
+    origin: 'Céspedes, Fornaris & Castillo (Cuba, 1851)',
+    country: 'cuba',
+    genre: 'Canción trovadoresca',
+    level: 'B2',
+    youtubeId: 'q-q16qWIBug',
+    emoji: '🪟',
+    color: '#9C4F7C',
+    intro:
+      "A serenade under a window in Bayamo, full of sighs and elegant words. Learn to say 'let us…' the poetic way.",
+    culture:
+      "On 27 March 1851, three friends, Carlos Manuel de Céspedes, José Fornaris and Francisco Castillo, had this song sung at the window of Luz Vázquez, Castillo's sweetheart. It is often called the first Cuban romantic song. In 1868 Céspedes began Cuba's war of independence. Do not confuse it with the national anthem, which was also first called 'La bayamesa'. A bayamesa is a woman from Bayamo. This lesson leaves out one verse in the middle.",
+    lines: [
+      {
+        es: '¿No recuerdas, gentil bayamesa,',
+        en: "Don't you remember, lovely woman of Bayamo,",
+        similar: ['¿No recuerdas, feliz bayamesa,', '¿No conoces, gentil bayamesa,'],
+      },
+      {
+        es: 'que tú fuiste mi sol refulgente,',
+        en: 'that you were my shining sun,',
+        similar: ['que tú eres mi sol refulgente,', 'que tú fuiste mi amor más ardiente,'],
+      },
+      {
+        es: 'y risueño en tu lánguida frente',
+        en: 'and, smiling, on your languid forehead',
+        similar: ['y sereno en tu lánguida frente', 'y risueño en tu cándida frente'],
+      },
+      {
+        es: 'blando beso imprimí con ardor?',
+        en: 'I placed a soft kiss with passion?',
+        similar: ['dulce beso imprimí con ardor?', 'blando beso imprimí con temor?'],
+      },
+      {
+        es: 'Ven y asoma a tu reja sonriendo;',
+        en: 'Come and appear at your window, smiling;',
+        similar: ['Ven y asoma a tu puerta sonriendo;', 'Ven y canta a tu reja sonriendo;'],
+      },
+      {
+        es: 'ven y escucha amorosa mi canto;',
+        en: 'come and listen lovingly to my song;',
+        similar: ['ven y escucha amorosa mi llanto;', 'ven y escucha orgullosa mi canto;'],
+      },
+      {
+        es: 'ven, no duermas, acude a mi llanto,',
+        en: 'come, do not sleep, answer my weeping,',
+        similar: ['ven, no llores, acude a mi canto,', 'ven, no duermas, responde a mi llanto,'],
+      },
+      {
+        es: 'pon alivio a mi negro dolor.',
+        en: 'bring relief to my dark pain.',
+        similar: ['pon remedio a mi negro dolor.', 'pon alivio a mi eterno dolor.'],
+      },
+      {
+        es: 'Recordando las glorias pasadas,',
+        en: 'Remembering past glories,',
+        similar: ['Olvidando las glorias pasadas,', 'Recordando las penas pasadas,'],
+      },
+      {
+        es: 'disipemos, mi bien, las tristezas,',
+        en: 'let us drive away, my love, the sorrows,',
+        similar: ['disipemos, mi bien, las sospechas,', 'compartamos, mi bien, las tristezas,'],
+      },
+      {
+        es: 'y juntemos los dos la cabeza,',
+        en: 'and let us both put our heads together,',
+        similar: ['y bajemos los dos la cabeza,', 'y juntemos los dos la tristeza,'],
+      },
+      {
+        es: 'moribundos de dicha y amor.',
+        en: 'dying of happiness and love.',
+        similar: ['moribundos de pena y amor.', 'moribundos de dicha y dolor.'],
+      },
+    ],
+    grammar: {
+      title: 'Let us…: disipemos, juntemos',
+      explain:
+        "To say 'let us do something', formal and poetic Spanish uses the nosotros form of the subjunctive: disipemos (let us drive away), juntemos (let us join). In everyday speech you will hear 'vamos a' + infinitive: vamos a olvidar las tristezas.",
+      examples: [
+        {
+          es: 'Cantemos juntos esta canción.',
+          en: 'Let us sing this song together.',
+        },
+        {
+          es: 'No perdamos la esperanza.',
+          en: 'Let us not lose hope.',
+        },
+      ],
+      check: {
+        q: "'Let us speak slowly' is…",
+        options: ['Hablemos despacio', 'Hablamos despacio', 'Hablaremos despacio'],
+        answer: 0,
+        explain: 'Hablar → hablemos, the nosotros form of the subjunctive.',
+      },
+    },
+    questions: [
+      {
+        q: 'Where does he want her to appear?',
+        options: ['At her window', 'At the church', 'On the beach'],
+        answer: 0,
+        explain: "'Asoma a tu reja': la reja is the iron grille on the window.",
+      },
+      {
+        q: "Who is 'mi bien'?",
+        options: ['The woman he loves', 'His money', 'His best friend'],
+        answer: 0,
+        explain: "'Mi bien' is an old, tender way to say 'my love'.",
+      },
+    ],
+  },
+  {
+    id: 'la-valentina',
+    title: 'La Valentina',
+    performer: 'Los Hermanos Záizar',
+    origin: 'Traditional corrido (Mexico)',
+    country: 'mexico',
+    genre: 'Corrido',
+    level: 'B2',
+    youtubeId: 'qkENP6VqmP4',
+    emoji: '🌵',
+    color: '#C0562F',
+    intro:
+      "Love, tequila and no fear of death: a song from the days of the Mexican Revolution. Learn to say 'if it has to happen, let it happen!'",
+    culture:
+      "'La Valentina' was popular with the soldiers of the Mexican Revolution (1910–1920). Like 'La Adelita', it is often linked to the soldaderas, the women who travelled and fought with the troops. Its most famous lines, 'si me han de matar mañana, que me maten de una vez', became almost a saying in Mexico. 'No le hace' is a Mexican way to say 'it doesn't matter', and the song names two strong drinks, tequila and sherry.",
+    lines: [
+      {
+        es: 'Valentina, Valentina,',
+        en: 'Valentina, Valentina,',
+        similar: ['Valentina, Adelina,', 'Adelita, Valentina,'],
+      },
+      {
+        es: 'yo te quisiera decir',
+        en: 'I would like to tell you',
+        similar: ['yo te quisiera pedir', 'yo te pudiera decir'],
+      },
+      {
+        es: 'que una pasión me domina',
+        en: 'that a passion rules me',
+        similar: ['que una ilusión me domina', 'que una pasión me ilumina'],
+      },
+      {
+        es: 'y es la que me hizo venir.',
+        en: 'and it is what made me come.',
+        similar: ['y es la que me hizo sufrir.', 'y es la que me hace venir.'],
+      },
+      {
+        es: 'Dicen que por tus amores',
+        en: 'They say that because of your love',
+        similar: ['Dicen que por tus errores', 'Creen que por tus amores'],
+      },
+      {
+        es: 'un mal me van a seguir;',
+        en: 'some harm will follow me;',
+        similar: ['un mal me van a pedir;', 'un bien me van a seguir;'],
+      },
+      {
+        es: 'no le hace que sean el diablo,',
+        en: "it doesn't matter if they are the devil,",
+        similar: ['no le hace que sean mil diablos,', 'no creo que sean el diablo,'],
+      },
+      {
+        es: 'yo también me sé morir.',
+        en: 'I know how to die too.',
+        similar: ['yo también me sé reír.', 'yo tampoco sé morir.'],
+      },
+      {
+        es: 'Si porque tomo tequila,',
+        en: 'If it is because I drink tequila,',
+        similar: ['Si porque bebo tequila,', 'Si porque compro tequila,'],
+      },
+      {
+        es: 'mañana tomo jerez;',
+        en: 'tomorrow I will drink sherry;',
+        similar: ['mañana tomo café;', 'mañana compro jerez;'],
+      },
+      {
+        es: 'si porque me ves borracho,',
+        en: 'if it is because you see me drunk,',
+        similar: ['si porque me ves muchacho,', 'si porque me ven borracho,'],
+      },
+      {
+        es: 'mañana ya no me ves.',
+        en: 'tomorrow you will not see me any more.',
+        similar: ['mañana ya no me crees.', 'mañana ya no te ves.'],
+      },
+      {
+        es: 'Valentina, Valentina,',
+        en: 'Valentina, Valentina,',
+        similar: ['Valentina, Adelina,', 'Adelita, Valentina,'],
+      },
+      {
+        es: 'rendido estoy a tus pies;',
+        en: 'I am at your feet, surrendered;',
+        similar: ['rendido caigo a tus pies;', 'dormido estoy a tus pies;'],
+      },
+      {
+        es: 'si me han de matar mañana,',
+        en: 'if they are to kill me tomorrow,',
+        similar: ['si me han de buscar mañana,', 'si me quieren matar mañana,'],
+      },
+      {
+        es: 'que me maten de una vez.',
+        en: 'let them kill me right now.',
+        similar: ['que me maten otra vez.', 'que me manden de una vez.'],
+      },
+    ],
+    grammar: {
+      title: 'Haber de… / que + subjunctive',
+      explain:
+        "HABER DE + infinitive means 'to be (destined) to': si me han de matar (if they are to kill me). QUE + subjunctive, with no main verb, means 'let…': que me maten de una vez (let them do it right now). You use the same pattern in wishes: ¡Que te vaya bien!",
+      examples: [
+        {
+          es: 'Si ha de llover, que llueva.',
+          en: 'If it has to rain, let it rain.',
+        },
+        {
+          es: 'Que pasen todos.',
+          en: 'Let everybody come in.',
+        },
+      ],
+      check: {
+        q: "'If they want to come, let them come' is…",
+        options: [
+          'Si quieren venir, que vengan',
+          'Si quieren venir, que vienen',
+          'Si quieran venir, que vengan',
+        ],
+        answer: 0,
+        explain: 'QUE + subjunctive = let them…: que vengan.',
+      },
+    },
+    questions: [
+      {
+        q: 'What brought the singer to Valentina?',
+        options: ['His passion for her', 'A letter', 'The war'],
+        answer: 0,
+        explain: "'Una pasión me domina y es la que me hizo venir'.",
+      },
+      {
+        q: "What does 'de una vez' mean here?",
+        options: ['Right now, once and for all', 'Once a year', 'Some other time'],
+        answer: 0,
+        explain: "'De una vez' = now, without waiting any longer.",
+      },
+    ],
+  },
+  {
+    id: 'morillas-de-jaen',
+    title: 'Las morillas de Jaén',
+    performer: 'Ana Belén',
+    origin: 'Traditional (Spain, 15th century)',
+    country: 'espana',
+    genre: 'Canción antigua',
+    level: 'B2',
+    youtubeId: 'Yz62kJ--f3c',
+    emoji: '🫒',
+    color: '#6B7B3A',
+    intro:
+      'Three girls, an olive grove and a mystery, sung in Spanish from more than 500 years ago. Learn to read old word order.',
+    culture:
+      "This song comes from the time when Muslims, Jews and Christians lived in Jaén, in Andalusia, today the olive oil capital of the world. Axa, Fátima and Marién are Arabic names, and the girls explain that they were once Moorish and are now Christian. 'Morica' and 'morilla' both mean 'little Moorish girl'; they are old words, and 'moro' can be offensive today. Federico García Lorca collected and arranged the song, and Ana Belén sings his version with the jazz pianist Chano Domínguez.",
+    lines: [
+      {
+        es: 'Tres moricas me enamoran en Jaén:',
+        en: 'Three Moorish girls make me fall in love in Jaén:',
+        similar: ['Tres moricas me acompañan en Jaén:', 'Dos moricas me enamoran en Jaén:'],
+      },
+      {
+        es: 'Axa y Fátima y Marién.',
+        en: 'Axa and Fátima and Marién.',
+        similar: ['Axa y Fátima también.', 'Marta y Fátima y Marién.'],
+      },
+      {
+        es: 'Tres moricas tan garridas',
+        en: 'Three Moorish girls, so graceful,',
+        similar: ['Tres moricas tan queridas', 'Tres vecinas tan garridas'],
+      },
+      {
+        es: 'iban a coger olivas',
+        en: 'were going to pick olives',
+        similar: ['iban a vender olivas', 'iban a coger espigas'],
+      },
+      {
+        es: 'y hallábanlas cogidas en Jaén.',
+        en: 'and found them already picked in Jaén.',
+        similar: ['y hallábanlas caídas en Jaén.', 'y dejábanlas cogidas en Jaén.'],
+      },
+      {
+        es: 'Tres moricas tan lozanas',
+        en: 'Three Moorish girls, so full of life,',
+        similar: ['Tres moricas tan gitanas', 'Tres hermanas tan lozanas'],
+      },
+      {
+        es: 'iban a coger manzanas',
+        en: 'were going to pick apples',
+        similar: ['iban a comer manzanas', 'iban a coger castañas'],
+      },
+      {
+        es: 'y hallábanlas tomadas en Jaén.',
+        en: 'and found them already taken in Jaén.',
+        similar: ['y hallábanlas doradas en Jaén.', 'y hallábanlas tiradas en Jaén.'],
+      },
+      {
+        es: 'Díjeles: «¿Quién sois, señoras,',
+        en: 'I said to them: "Who are you, ladies,',
+        similar: ['Díjeles: «¿Dónde vais, señoras,', 'Díjeme: «¿Quién sois, señoras,'],
+      },
+      {
+        es: 'de mi vida robadoras?»',
+        en: 'thieves of my life?"',
+        similar: ['de mi alma robadoras?»', 'de mi vida salvadoras?»'],
+      },
+      {
+        es: '«Cristianas que éramos moras en Jaén».',
+        en: '"Christians who used to be Moors in Jaén."',
+        similar: ['«Cristianas que amamos moras en Jaén».', '«Hermanas que éramos moras en Jaén».'],
+      },
+    ],
+    grammar: {
+      title: 'Old word order: díjeles, hallábanlas',
+      explain:
+        'In old Spanish the pronoun was often joined to the end of a conjugated verb: díjeles = les dije (I said to them); hallábanlas = las hallaban (they found them). Today this only happens with infinitives, gerunds and affirmative commands: decirles, hallándolas, diles. You will still meet the old order in literature.',
+      examples: [
+        {
+          es: 'Díjeles la verdad. → Les dije la verdad.',
+          en: 'I told them the truth.',
+        },
+        {
+          es: 'Mirábanlo todos. → Todos lo miraban.',
+          en: 'Everybody was looking at him.',
+        },
+      ],
+      check: {
+        q: "How do we say 'hallábanlas' today?",
+        options: ['Las hallaban', 'Hallaban ellas', 'Las hallan'],
+        answer: 0,
+        explain: 'Imperfect of hallar, with the pronoun in front: las hallaban.',
+      },
+    },
+    questions: [
+      {
+        q: 'What happened to the olives?',
+        options: ['Somebody had already picked them', 'The girls ate them', 'They were too small'],
+        answer: 0,
+        explain: "'Hallábanlas cogidas' = they found them already picked.",
+      },
+      {
+        q: 'What does the singer call the girls?',
+        options: ['Thieves of his life', 'Queens of Jaén', 'His sisters'],
+        answer: 0,
+        explain: "'De mi vida robadoras': they have stolen his heart.",
+      },
+    ],
+  },
 ];
 
 export const findSong = (id) => SONGS.find((song) => song.id === id);

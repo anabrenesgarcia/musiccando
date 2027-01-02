@@ -615,8 +615,8 @@ export const UI = {
     en: 'Intermediate — classics from Spain and Latin America with real-life grammar.',
   },
   'level.B2': {
-    es: 'Intermedio alto: poesía hecha música de México y España.',
-    en: 'Upper-intermediate — poetry in music from Mexico and Spain.',
+    es: 'Intermedio alto: poesía hecha música de España, México y Cuba.',
+    en: 'Upper-intermediate — poetry in music from Spain, Mexico and Cuba.',
   },
   'listen.slow': {
     es: 'Escuchar despacio',
