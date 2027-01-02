@@ -3507,6 +3507,124 @@ export const SONGS = [
       },
     ],
   },
+  {
+    id: 'la-isla',
+    title: 'La Isla',
+    performer: 'Alfonso Gardi ft. Antonio Lizana',
+    origin: 'Lyrics: Ana Brenes & Alfonso Gardi · Music: Alfonso Gardi (Spain)',
+    country: 'espana',
+    genre: 'Canción de autor',
+    level: 'B2',
+    youtubeId: '-Yqn0ENq0NM',
+    emoji: '⛵',
+    color: '#2A7F9E',
+    intro:
+      "A love song to a place by the sea. There are bigger and richer ones, but only this one is home. You'll learn to talk about what is always on your mind.",
+    culture:
+      "'La Isla' is what local people call San Fernando, a town in the Bay of Cádiz, in the south of Spain. It is surrounded by sea, channels and salt pans (salinas), so the song calls it both 'marinera' (of the sea) and 'salinera' (of the salt pans). The great flamenco singer Camarón de la Isla was born there. The words were written by Ana Brenes, the teacher who created Musiccando, together with Alfonso Gardi. Antonio Lizana plays the saxophone.",
+    lines: [
+      {
+        es: 'Marinera navega,',
+        en: 'Woman of the sea, sail,',
+        similar: ['Marinera espera,', 'Marinero navega,'],
+      },
+      {
+        es: 've surcando mis mares.',
+        en: 'go sailing across my seas.',
+        similar: ['ve cruzando mis mares.', 've surcando mis aires.'],
+      },
+      {
+        es: 'Salinera navega,',
+        en: 'Woman of the salt pans, sail,',
+        similar: ['Salinera regresa,', 'Salinero navega,'],
+      },
+      {
+        es: 'Hay otras más firmes que tú,',
+        en: 'There are others steadier than you,',
+        similar: ['Hay otras más libres que tú,', 'No hay otras más firmes que tú,'],
+      },
+      {
+        es: 'con menos cadenas que tú,',
+        en: 'with fewer chains than you,',
+        similar: ['con menos condenas que tú,', 'con muchas cadenas, no tú,'],
+      },
+      {
+        es: 'más oro en sus arcas que tú,',
+        en: 'more gold in their coffers than you,',
+        similar: ['más oro en sus barcas que tú,', 'menos oro en sus arcas que tú,'],
+      },
+      {
+        es: 'pero tú, tú eres mi fuente.',
+        en: 'but you, you are my source.',
+        similar: ['pero tú, tú eres mi puente.', 'pero tú, tú eres mi suerte.'],
+      },
+      {
+        es: 'Voy surcando tus mares.',
+        en: 'I go sailing across your seas.',
+        similar: ['Voy buscando tus mares.', 'Voy surcando tus calles.'],
+      },
+      {
+        es: 'Hay otras más grandes que tú,',
+        en: 'There are others bigger than you,',
+        similar: ['Hay otras más bellas que tú,', 'No hay otras más grandes que tú,'],
+      },
+      {
+        es: 'con menos laberintos que tú,',
+        en: 'with fewer labyrinths than you,',
+        similar: ['con más laberintos que tú,', 'con menos recintos que tú,'],
+      },
+      {
+        es: 'con más titulitos que tú,',
+        en: 'with more little titles than you,',
+        similar: ['con más pajaritos que tú,', 'con menos titulitos que tú,'],
+      },
+      {
+        es: 'Siempre pensando en volver',
+        en: 'Always thinking about',
+        similar: ['Nunca pensando en volver', 'Siempre soñando con volver'],
+      },
+      {
+        es: 'a marcharme de tus costas.',
+        en: 'leaving your shores again.',
+        similar: ['a acercarme a tus costas.', 'a marcharme de tus cosas.'],
+      },
+    ],
+    grammar: {
+      title: 'Pensar en + infinitive, volver a + infinitive',
+      explain:
+        'After a preposition, Spanish uses the infinitive, never the gerund: pensar EN volver (to think about returning). VOLVER A + infinitive means to do something again: volver a marcharse = to leave again. The pronoun goes at the end of the infinitive and changes with the person: marcharME, marcharTE, marcharSE.',
+      examples: [
+        {
+          es: 'Siempre pienso en volver a mi pueblo.',
+          en: 'I always think about going back to my home town.',
+        },
+        {
+          es: 'No quiero volver a marcharme.',
+          en: "I don't want to leave again.",
+        },
+      ],
+      check: {
+        q: 'Complete: Estoy pensando ____ de trabajo.',
+        options: ['en cambiar', 'en cambiando', 'cambiando'],
+        answer: 0,
+        explain: 'Pensar EN + infinitive: pensando en cambiar.',
+      },
+    },
+    questions: [
+      {
+        q: 'What do the other places have that this one does not?',
+        options: ['More gold', 'More sea', 'More chains'],
+        answer: 0,
+        explain: "'Más oro en sus arcas que tú': arcas are the chests where treasure is kept.",
+      },
+      {
+        q: "What does 'volver a marcharme' mean here?",
+        options: ['To leave again', 'To come back and stay', 'To walk slowly'],
+        answer: 0,
+        explain: 'VOLVER A + infinitive = to do something again.',
+      },
+    ],
+  },
 ];
 
 export const findSong = (id) => SONGS.find((song) => song.id === id);
