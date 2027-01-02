@@ -2394,6 +2394,385 @@ export const SONGS = [
     ],
   },
   {
+    id: 'la-guanena',
+    title: 'La guaneña',
+    performer: 'Grupo nariñense (canal Música Nariñense y del sur)',
+    origin: 'Traditional (Colombia, Nariño)',
+    country: 'colombia',
+    genre: 'Bambuco',
+    level: 'B1',
+    youtubeId: 'wx1v8sJrf_M',
+    emoji: '🌋',
+    color: '#B03A2E',
+    intro:
+      'He gave her his money, and she never came back. Dance to the anthem of Pasto and learn to say how you do something while you do something else.',
+    culture:
+      "La guaneña is the unofficial anthem of Nariño, in the south of Colombia, and you hear it everywhere at the Carnival of Blacks and Whites in Pasto every January. Legend says the guaneñas were the women who went to war with the soldiers. 'Riales' is how people said reales, old coins, and Pandiaco is a neighbourhood in Pasto. In the video, other songs from Nariño follow this one.",
+    lines: [
+      {
+        es: 'Guay que sí, guay que no,',
+        en: 'Oh yes, oh no,',
+        similar: ['Guay que sí, guay que sí,', 'Guay que no, guay que no,'],
+      },
+      {
+        es: 'la guaneña me engañó.',
+        en: 'the guaneña deceived me.',
+        similar: ['la guaneña me abrazó.', 'la guaneña me cantó.'],
+      },
+      {
+        es: 'Con un peso y cuatro riales',
+        en: 'With one peso and four reales',
+        similar: ['Con un beso y cuatro riales', 'Con un peso y cinco riales'],
+      },
+      {
+        es: 'se me fue y nunca volvió.',
+        en: 'she left me and never came back.',
+        similar: ['se me fue y luego volvió.', 'se me fue y nunca llamó.'],
+      },
+      {
+        es: 'A Pandiaco me voy',
+        en: "I'm off to Pandiaco",
+        similar: ['A Pandiaco volvió', 'De Pandiaco me voy'],
+      },
+      {
+        es: 'con los aires de mi canción,',
+        en: 'with the tunes of my song,',
+        similar: ['con los versos de mi canción,', 'con los aires de mi región,'],
+      },
+      {
+        es: 'llevándome la guaneña',
+        en: 'taking the guaneña with me',
+        similar: ['buscándome la guaneña', 'llamándome la guaneña'],
+      },
+      {
+        es: 'aquí dentro del corazón.',
+        en: 'here inside my heart.',
+        similar: ['aquí cerca del corazón.', 'aquí dentro de mi canción.'],
+      },
+    ],
+    grammar: {
+      title: 'Llevándome: -ando / -iendo + pronoun',
+      explain:
+        'The gerund can say HOW you do something: me voy llevándome la guaneña (I leave taking her with me). Verbs in -ar take -ando; verbs in -er / -ir take -iendo. The pronoun is joined to the end, and you need an accent: llevándome.',
+      examples: [
+        {
+          es: 'Salió de casa cantando.',
+          en: 'He left the house singing.',
+        },
+        {
+          es: 'Aprendo español escuchándolo.',
+          en: 'I learn Spanish by listening to it.',
+        },
+      ],
+      check: {
+        q: 'Complete: Se despidió ____ un beso.',
+        options: ['dándome', 'me dando', 'darme'],
+        answer: 0,
+        explain: 'Gerund of dar + me, in one word and with an accent: dándome.',
+      },
+    },
+    questions: [
+      {
+        q: 'What did the guaneña do?',
+        options: ['She tricked him and left', 'She married him', 'She asked him to dance'],
+        answer: 0,
+        explain:
+          "'Me engañó… se me fue y nunca volvió' = she deceived me, left and never came back.",
+      },
+      {
+        q: 'Where does he carry her now?',
+        options: ['In his heart', 'On his horse', 'In a letter'],
+        answer: 0,
+        explain: "'Aquí dentro del corazón' = here inside my heart.",
+      },
+    ],
+  },
+  {
+    id: 'adios-pueblo-de-ayacucho',
+    title: 'Adiós, pueblo de Ayacucho',
+    performer: 'Nelly Munguía',
+    origin: 'Traditional (Peru, Ayacucho)',
+    country: 'peru',
+    genre: 'Huayno',
+    level: 'B1',
+    youtubeId: 'HFPSomZEDoo',
+    emoji: '🏔️',
+    color: '#5B6C9E',
+    intro:
+      'Leaving the town you love is hard. This Andean goodbye will teach you to say that something makes somebody do something.',
+    culture:
+      "This huayno is almost an anthem in Ayacucho, in the Andes of Peru. Nobody knows who wrote it; it was first recorded in 1930. People often sing it half in Spanish and half in Quechua, and in the video you will also hear verses in Quechua that are not in this lesson. 'Perlaschallay' mixes both languages: perla (pearl) plus Quechua endings that mean 'my dear little…'.",
+    lines: [
+      {
+        es: 'Adiós, pueblo de Ayacucho, perlaschallay,',
+        en: 'Goodbye, town of Ayacucho, my little pearl,',
+        similar: [
+          'Adiós, tierra de Ayacucho, perlaschallay,',
+          'Adiós, pueblo de Huamanga, perlaschallay,',
+        ],
+      },
+      {
+        es: 'donde he padecido tanto, perlaschallay.',
+        en: 'where I have suffered so much, my little pearl.',
+        similar: [
+          'donde he trabajado tanto, perlaschallay.',
+          'donde he padecido poco, perlaschallay.',
+        ],
+      },
+      {
+        es: 'Ciertas malas voluntades, perlaschallay,',
+        en: "Certain people's ill will, my little pearl,",
+        similar: [
+          'Muchas malas voluntades, perlaschallay,',
+          'Ciertas buenas voluntades, perlaschallay,',
+        ],
+      },
+      {
+        es: 'hacen que yo me retire, perlaschallay.',
+        en: 'makes me go away, my little pearl.',
+        similar: [
+          'quieren que yo me retire, perlaschallay.',
+          'hacen que yo me despida, perlaschallay.',
+        ],
+      },
+      {
+        es: 'Por más lejos que me vaya, perlaschallay,',
+        en: 'However far away I go, my little pearl,',
+        similar: [
+          'Por más tarde que me vaya, perlaschallay,',
+          'Por más lejos que te vayas, perlaschallay,',
+        ],
+      },
+      {
+        es: 'no creas que te olvide, perlaschallay.',
+        en: "don't think that I'll forget you, my little pearl.",
+        similar: [
+          'no pienses que te olvide, perlaschallay.',
+          'no creas que te deje, perlaschallay.',
+        ],
+      },
+    ],
+    grammar: {
+      title: 'Hacer que + subjunctive',
+      explain:
+        'To say that something makes somebody do something, use HACER QUE + subjunctive: hacen que yo me retire (they make me go away). Retirar: que me retire, que te retires, que se retire…',
+      examples: [
+        {
+          es: 'Esta canción hace que yo piense en mi pueblo.',
+          en: 'This song makes me think of my town.',
+        },
+        {
+          es: 'El profesor hace que los alumnos canten.',
+          en: 'The teacher makes the students sing.',
+        },
+      ],
+      check: {
+        q: 'Complete: La lluvia hace que nosotros ____ en casa.',
+        options: ['nos quedemos', 'nos quedamos', 'quedarnos'],
+        answer: 0,
+        explain: 'HACER QUE + subjunctive: que nos quedemos.',
+      },
+    },
+    questions: [
+      {
+        q: 'Why is the singer leaving?',
+        options: ['Because of ill will', 'To look for gold', 'To get married'],
+        answer: 0,
+        explain:
+          "'Ciertas malas voluntades hacen que yo me retire': some people's ill will makes the singer go.",
+      },
+      {
+        q: 'What does the singer promise?',
+        options: ['Not to forget', 'To come back tomorrow', 'To write a letter'],
+        answer: 0,
+        explain: "'No creas que te olvide' = don't think that I'll forget you.",
+      },
+    ],
+  },
+  {
+    id: 'tristezas',
+    title: 'Tristezas',
+    performer: 'Dúo Voces Latinas',
+    origin: 'José «Pepe» Sánchez (Cuba, 1883)',
+    country: 'cuba',
+    genre: 'Bolero',
+    level: 'B1',
+    youtubeId: 'SlEMQuFfAcE',
+    emoji: '💌',
+    color: '#8E5572',
+    intro:
+      'The first bolero ever: slow, clear and full of feeling. Learn to say that something you need or look for does not exist.',
+    culture:
+      'Pepe Sánchez, a tailor from Santiago de Cuba who never studied music, wrote it around 1883, and it is considered the first bolero. From Cuba the bolero travelled to Mexico and the rest of Latin America. In 2023 UNESCO added the bolero to its list of cultural heritage. The video shows the Dúo Voces Latinas, from the trova tradition of Santiago.',
+    lines: [
+      {
+        es: 'Tristezas me dan tus quejas, mujer,',
+        en: 'Your complaints make me sad, woman,',
+        similar: ['Tristezas me dan tus cartas, mujer,', 'Tristezas me dan tus penas, mujer,'],
+      },
+      {
+        es: 'profundo dolor que dudes de mí;',
+        en: 'deep pain that you doubt me;',
+        similar: ['profundo dolor que huyas de mí;', 'profundo temor que dudes de mí;'],
+      },
+      {
+        es: 'no hay prueba de amor que deje entrever',
+        en: 'there is no proof of love that gives a glimpse of',
+        similar: [
+          'no hay carta de amor que deje entrever',
+          'no hay prueba de amor que pueda ofrecer',
+        ],
+      },
+      {
+        es: 'cuánto sufro y padezco por ti.',
+        en: 'how much I suffer and ache for you.',
+        similar: ['cuánto lloro y padezco por ti.', 'cuánto sufro y suspiro por ti.'],
+      },
+      {
+        es: 'La suerte es adversa conmigo,',
+        en: 'Luck is against me,',
+        similar: ['La vida es adversa conmigo,', 'La suerte es amable conmigo,'],
+      },
+      {
+        es: 'no deja ensanchar mi pasión;',
+        en: 'it does not let my passion grow;',
+        similar: ['no deja mostrar mi pasión;', 'no deja ensanchar mi ilusión;'],
+      },
+      {
+        es: 'un beso me diste un día',
+        en: 'you gave me a kiss one day',
+        similar: ['un beso te di yo un día', 'un verso me diste un día'],
+      },
+      {
+        es: 'y lo guardo en mi corazón.',
+        en: 'and I keep it in my heart.',
+        similar: ['y lo llevo en mi corazón.', 'y lo guardo en mi habitación.'],
+      },
+    ],
+    grammar: {
+      title: 'No hay… que + subjunctive',
+      explain:
+        'When you say that something does not exist, the verb after QUE goes in the subjunctive: no hay prueba que deje entrever… (there is no proof that gives a glimpse). If it does exist, use the indicative: hay una prueba que deja ver…',
+      examples: [
+        {
+          es: 'No hay nadie que me entienda.',
+          en: 'There is nobody who understands me.',
+        },
+        {
+          es: 'No hay ningún bolero que sea más antiguo.',
+          en: 'There is no bolero that is older.',
+        },
+      ],
+      check: {
+        q: 'Complete: No hay ninguna canción que me ____ más.',
+        options: ['guste', 'gusta', 'gustar'],
+        answer: 0,
+        explain: 'It does not exist, so use the subjunctive: que me guste.',
+      },
+    },
+    questions: [
+      {
+        q: 'What makes him sad?',
+        options: ['Her complaints and doubts', 'The rain', 'Leaving Cuba'],
+        answer: 0,
+        explain: "'Tristezas me dan tus quejas… que dudes de mí'.",
+      },
+      {
+        q: 'What does he keep in his heart?',
+        options: ['A kiss', 'A secret', 'A song'],
+        answer: 0,
+        explain: "'Un beso me diste un día y lo guardo en mi corazón'.",
+      },
+    ],
+  },
+  {
+    id: 'temporal',
+    title: 'Temporal',
+    performer: 'Neftalí Rivera y Grupo Borikuas',
+    origin: 'Traditional (Puerto Rico)',
+    country: 'puerto-rico',
+    genre: 'Plena',
+    level: 'B1',
+    youtubeId: 'ur1sxP5niT8',
+    emoji: '🌀',
+    color: '#2E7D8C',
+    intro:
+      'A hurricane is coming! Sing the chorus of this famous plena and learn to talk about what will happen when…',
+    culture:
+      "The plena is called 'the sung newspaper' because it told the news of the neighbourhood. This one is usually linked to San Felipe, the huge hurricane of September 1928, and people sang it again after Hurricane María in 2017. Borinquen is the Taíno name of the island. A soloist sings and the chorus answers. This lesson uses the chorus; the video may have more verses.",
+    lines: [
+      {
+        es: 'Temporal, temporal,',
+        en: 'Storm, storm,',
+        similar: ['Carnaval, carnaval,', 'Temporal, vendaval,'],
+      },
+      {
+        es: 'allá viene el temporal.',
+        en: 'here comes the storm.',
+        similar: ['allá viene el vendaval.', 'ya se marcha el temporal.'],
+      },
+      {
+        es: '¿Qué será de mi Borinquen cuando llegue el temporal?',
+        en: 'What will become of my Borinquen when the storm arrives?',
+        short: {
+          es: 'cuando llegue el temporal',
+          en: 'when the storm arrives',
+        },
+        similar: [
+          '¿Qué será de mi Borinquen cuando pase el temporal?',
+          '¿Qué será de mi familia cuando llegue el temporal?',
+        ],
+      },
+      {
+        es: '¿Qué será de Puerto Rico cuando llegue el temporal?',
+        en: 'What will become of Puerto Rico when the storm arrives?',
+        short: {
+          es: 'Qué será de Puerto Rico',
+          en: 'What will become of Puerto Rico',
+        },
+        similar: [
+          '¿Qué será de Puerto Rico cuando vuelva el temporal?',
+          '¿Qué se sabe en Puerto Rico cuando llega el temporal?',
+        ],
+      },
+    ],
+    grammar: {
+      title: 'Cuando + subjunctive',
+      explain:
+        'To talk about the future, CUANDO takes the subjunctive, never the future: cuando llegue el temporal (when the storm arrives). The other verb can go in the future: ¿qué será de mi isla? For habits, use the indicative: cuando llega el verano, hace calor.',
+      examples: [
+        {
+          es: 'Cuando termine la clase, te llamaré.',
+          en: 'When the class ends, I will call you.',
+        },
+        {
+          es: 'Cuando vayas a Puerto Rico, escucha plena.',
+          en: 'When you go to Puerto Rico, listen to plena.',
+        },
+      ],
+      check: {
+        q: 'Complete: Cuando ____ a casa, cenaremos.',
+        options: ['llegues', 'llegarás', 'llegas'],
+        answer: 0,
+        explain: 'CUANDO + future idea = subjunctive: cuando llegues.',
+      },
+    },
+    questions: [
+      {
+        q: "What is a 'temporal' in this song?",
+        options: ['A hurricane, a big storm', 'A short job', 'A clock'],
+        answer: 0,
+        explain: 'In Puerto Rico, un temporal is a hurricane or a big storm.',
+      },
+      {
+        q: "What is 'Borinquen'?",
+        options: ['Another name for Puerto Rico', 'The name of the hurricane', 'A dance'],
+        answer: 0,
+        explain: 'It comes from the Taíno name of the island.',
+      },
+    ],
+  },
+  {
     id: 'la-golondrina',
     title: 'La golondrina',
     performer: 'Guadalupe Pineda',
